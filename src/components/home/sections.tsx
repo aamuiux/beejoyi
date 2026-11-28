@@ -33,9 +33,13 @@ export function TrustStrip() {
 /* ---------- How it works (a real sequence, so it is numbered) ---------- */
 export function HowItWorks() {
   const { tr, lang } = useHome();
-  // Each step shows the real moment (recognition over recall); colours follow the hero stages,
-  // with honey on the last step because it is the reward.
-  const panels = ["#DCDBFD", "#CDEBDA", "#FFE3A1"];
+  // Three pinned notes, tilted like they were stuck up by hand. Colours follow the
+  // hero stages, with honey on the last step because it is the reward.
+  const notes = [
+    { panel: "#DCDBFD", pin: "#6563F1", tilt: "-rotate-1 md:-rotate-2", drop: "" },
+    { panel: "#CDEBDA", pin: "#1F8A5B", tilt: "rotate-1 md:rotate-2", drop: "md:mt-24" },
+    { panel: "#FFE3A1", pin: "#FFC329", tilt: "-rotate-1 md:-rotate-[1.5deg]", drop: "" },
+  ];
   const art = [
     <JoinArt key="join" cta={tr(t.how.art.join)} />,
     <SubmitArt key="submit" done={tr(t.how.art.uploaded)} />,
@@ -45,83 +49,83 @@ export function HowItWorks() {
     <section className="bg-indigo-wash py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <h2 className="display text-4xl font-bold sm:text-5xl">{tr(t.how.title)}</h2>
-        {/* @container: the wave's height follows the card width, so its dips always land at the art's bottom edge */}
-        <div className="@container relative mt-14">
-          <StepWave />
-          <ol className="grid gap-16 md:grid-cols-3 md:gap-12">
-            {t.how.steps.map((s, i) => (
-              <li key={i} className="relative">
-                {/* Phones: a short wave runs down between the stacked cards */}
-                {i < t.how.steps.length - 1 && <StepLink />}
-                <div className="relative z-10 h-full overflow-hidden rounded-3xl bg-white">
-                  <div className="relative aspect-[16/10] p-4 sm:p-6 md:aspect-[4/3]" style={{ backgroundColor: panels[i] }}>
-                    {art[i]}
-                    <span className="display absolute top-4 left-4 grid size-12 place-items-center rounded-full bg-indigo text-xl font-bold text-white shadow-[0_6px_16px_-6px_rgba(36,34,110,0.6)]">
-                      {num(i + 1, lang)}
-                    </span>
-                  </div>
-                  <div className="p-5 sm:p-6">
-                    <h3 className="font-display text-2xl font-semibold">{tr(s.t)}</h3>
-                    <p className="mt-1.5 text-ink-soft">{tr(s.d)}</p>
+        <ol className="mt-16 grid gap-20 md:grid-cols-3 md:gap-10 lg:gap-16">
+          {t.how.steps.map((s, i) => {
+            const n = notes[i];
+            return (
+              <li key={i} className={`relative ${n.drop}`}>
+                {/* A dashed thread to the next note: down then up on desktop, straight down on phones */}
+                {i < t.how.steps.length - 1 && <NoteLink down={i === 0} />}
+                <div
+                  className={`relative z-10 rounded-[28px] bg-white p-3 shadow-[0_24px_48px_-24px_rgba(36,34,110,0.35),0_2px_6px_rgba(36,34,110,0.06)] ${n.tilt}`}
+                >
+                  <Pin color={n.pin} />
+                  <div className="overflow-hidden rounded-[20px]" style={{ backgroundColor: n.panel }}>
+                    <div className="relative aspect-[16/10] p-4 sm:p-6">{art[i]}</div>
+                    <div className="px-5 pt-1 pb-6 sm:px-6">
+                      <span
+                        aria-hidden
+                        className="display grid size-12 place-items-center rounded-full bg-indigo text-xl font-bold text-white shadow-[0_6px_16px_-6px_rgba(36,34,110,0.6)]"
+                      >
+                        {num(i + 1, lang)}
+                      </span>
+                      <h3 className="mt-3 font-display text-2xl font-semibold">
+                        <span className="sr-only">{num(i + 1, lang)}. </span>
+                        {tr(s.t)}
+                      </h3>
+                      <p className="mt-1.5 text-ink">{tr(s.d)}</p>
+                    </div>
                   </div>
                 </div>
               </li>
-            ))}
-          </ol>
-        </div>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );
 }
 
-const dotted = {
-  fill: "none",
-  stroke: "#6563F1",
-  strokeWidth: 4,
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
-  strokeDasharray: "0.5 10",
-};
-const arrowHead = { fill: "none", stroke: "#6563F1", strokeWidth: 4, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-
-/** Samples y = f(x) into a polyline path. */
-function plot(f: (u: number) => [number, number], steps = 160) {
-  const pts: string[] = [];
-  for (let k = 0; k <= steps; k++) {
-    const [x, y] = f(k / steps);
-    pts.push(`${x.toFixed(1)} ${y.toFixed(1)}`);
-  }
-  return `M${pts.join(" L")}`;
-}
-
-/*
- * Desktop: one big sine wave sweeping across all three steps, 1.5 periods:
- * low at card 1's art, up over the gap to step 2, down through card 2, up again to step 3.
- */
-const BIG_WAVE = plot((u) => [u * 900, 50 + 46 * Math.cos((2 * Math.PI * u * 0.9) / 0.6)]);
-
-function StepWave() {
+/** A glossy push-pin holding the note up: head, rim highlight and a soft shadow on the paper. */
+function Pin({ color }: { color: string }) {
   return (
-    <svg
-      aria-hidden
-      viewBox="0 0 1000 100"
-      preserveAspectRatio="none"
-      className="pointer-events-none absolute -top-14 left-0 z-0 hidden h-[calc(25cqw+2rem)] w-full overflow-visible md:block"
-    >
-      <path d={BIG_WAVE} {...dotted} vectorEffect="non-scaling-stroke" />
+    <svg aria-hidden viewBox="0 0 48 52" className="absolute -top-5 left-1/2 z-20 w-14 -translate-x-1/2 drop-shadow-[0_6px_8px_rgba(36,34,110,0.25)]">
+      <ellipse cx="27" cy="44" rx="13" ry="4.5" fill="rgba(36,34,110,0.18)" />
+      <path d="M24 30 L26 44" stroke="#9A99B8" strokeWidth="2.5" strokeLinecap="round" />
+      <circle cx="24" cy="20" r="15" fill={color} />
+      <ellipse cx="24" cy="26" rx="12" ry="7" fill="rgba(0,0,0,0.14)" />
+      <circle cx="24" cy="18" r="11.5" fill={color} />
+      <ellipse cx="19" cy="13" rx="4.5" ry="3" fill="rgba(255,255,255,0.55)" transform="rotate(-25 19 13)" />
     </svg>
   );
 }
 
-/* Phones: a vertical sine between stacked cards, ending in an arrow */
-const PHONE_WAVE = plot((u) => [30 + 14 * Math.sin(2 * Math.PI * 1.5 * u) * Math.sin(Math.PI * u), u * 64], 60);
-
-function StepLink() {
+/** The dashed thread between notes, tucked behind them. */
+function NoteLink({ down }: { down: boolean }) {
+  const dash = {
+    fill: "none",
+    stroke: "#8E8DB0",
+    strokeWidth: 2,
+    strokeLinecap: "round" as const,
+    strokeDasharray: "7 7",
+    vectorEffect: "non-scaling-stroke" as const,
+  };
   return (
-    <svg aria-hidden viewBox="0 0 60 80" className="pointer-events-none absolute -bottom-16 left-1/2 z-20 h-20 w-16 -translate-x-1/2 md:hidden">
-      <path d={PHONE_WAVE} {...dotted} />
-      <path d="M21 64 L30 74 L39 64" {...arrowHead} />
-    </svg>
+    <>
+      {/* desktop: across the gap, sagging down to the dropped middle note or rising back up */}
+      <svg
+        aria-hidden
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        className={`pointer-events-none absolute left-[calc(100%-2rem)] z-0 hidden h-28 w-[6.5rem] lg:w-[8rem] md:block ${down ? "top-28" : "top-8"}`}
+      >
+        <path d={down ? "M0 6 C 55 2, 45 96, 100 94" : "M0 94 C 55 98, 45 6, 100 4"} {...dash} />
+      </svg>
+      {/* phones: a gentle S down the gap between stacked notes */}
+      <svg aria-hidden viewBox="0 0 40 80" className="pointer-events-none absolute -bottom-20 left-1/2 z-0 h-20 w-10 -translate-x-1/2 md:hidden">
+        <path d="M20 0 C 2 26, 38 52, 20 80" {...dash} vectorEffect={undefined} />
+      </svg>
+    </>
   );
 }
 
