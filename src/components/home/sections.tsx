@@ -566,8 +566,9 @@ export function SiteFooter() {
   const { tr } = useHome();
   return (
     <footer className="border-t border-line bg-white pb-24 lg:pb-0">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div>
+      {/* Phones: brand on its own row, then the three link groups side by side */}
+      <div className="mx-auto grid max-w-7xl grid-cols-3 gap-x-4 gap-y-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-10">
+        <div className="col-span-3 md:col-span-1">
           <Logo className="h-9" />
           <p className="mt-3 max-w-xs text-ink-soft">{tr(t.footer.tag)}</p>
           <p className="mt-5 text-sm font-semibold text-ink">{tr(t.footer.follow)}</p>
@@ -591,10 +592,10 @@ export function SiteFooter() {
         {t.footer.cols.map((c, i) => (
           <nav key={i} aria-label={tr(c.t)}>
             <h3 className="font-semibold">{tr(c.t)}</h3>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-2 space-y-1 sm:mt-3">
               {c.links.map((l, j) => (
                 <li key={j}>
-                  <a href="#" className="text-ink-soft hover:text-ink">
+                  <a href="#" className="block py-1 text-sm leading-snug text-ink-soft hover:text-ink sm:text-base">
                     {tr(l)}
                   </a>
                 </li>
