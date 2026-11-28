@@ -3,14 +3,15 @@
 import { Dialog } from "@base-ui/react/dialog";
 import Link from "next/link";
 import { useState } from "react";
-import { ClockIcon, TrophyIcon } from "@/components/icons";
-import { GameArt } from "@/components/home/sections";
+import { BotIcon, ClockIcon, SoloIcon, TeamIcon, TrophyIcon } from "@/components/icons";
+import { GameArt, ModeChips } from "@/components/home/sections";
 import { gamesPage as p, leaderboard, num, t } from "@/lib/content";
 import { useHome } from "@/lib/home-state";
 
 export function GamesPage() {
   const { tr, lang, user } = useHome();
   const [open, setOpen] = useState<string | null>(null);
+  const [mode, setMode] = useState<string | null>(null);
   const game = t.games.list.find((g) => g.key === open);
 
   return (
@@ -46,6 +47,28 @@ export function GamesPage() {
         </div>
       </section>
 
+      <section aria-labelledby="modes-title" className="mx-auto mt-10 max-w-7xl px-4 sm:px-6">
+        <h2 id="modes-title" className="sr-only">
+          {tr(p.modesTitle)}
+        </h2>
+        <ul className="grid gap-4 md:grid-cols-2">
+          {(["bot", "friends"] as const).map((m) => {
+            const I = m === "bot" ? BotIcon : TeamIcon;
+            return (
+              <li key={m} className="flex gap-4 rounded-3xl bg-indigo-wash p-5 sm:p-6">
+                <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-indigo text-white">
+                  <I className="size-7" />
+                </span>
+                <span>
+                  <span className="block font-display text-xl font-semibold">{tr(p.modes[m].t)}</span>
+                  <span className="mt-1 block text-ink/80">{tr(p.modes[m].d)}</span>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
       <div className="mx-auto mt-14 grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_22rem]">
         {/* All games */}
         <section aria-labelledby="all-title">
@@ -63,6 +86,7 @@ export function GamesPage() {
                 <div className="flex min-w-0 flex-1 flex-col">
                   <h3 className="font-display text-xl font-semibold">{tr(g.name)}</h3>
                   <p className="text-sm text-ink-soft">{tr(g.d)}</p>
+                  <ModeChips k={g.key} />
                   <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-soft">
                     <span className="rounded-full bg-indigo-wash px-2 py-0.5 font-semibold text-indigo-ink">{tr(p.skills[g.key])}</span>
                     <span className="inline-flex items-center gap-1">
@@ -132,7 +156,15 @@ export function GamesPage() {
       </section>
 
       {/* Honest placeholder until the game screens are built */}
-      <Dialog.Root open={!!open} onOpenChange={(o) => !o && setOpen(null)}>
+      <Dialog.Root
+        open={!!open}
+        onOpenChange={(o) => {
+          if (!o) {
+            setOpen(null);
+            setTimeout(() => setMode(null), 200);
+          }
+        }}
+      >
         <Dialog.Portal>
           <Dialog.Backdrop className="fixed inset-0 z-50 bg-ink/50 transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
           <Dialog.Popup className="fixed top-1/2 left-1/2 z-50 w-[min(24rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-3xl bg-white p-6 text-center transition-all data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0">
@@ -141,11 +173,36 @@ export function GamesPage() {
                 <div className="mx-auto w-40 rounded-2xl bg-paper p-3">
                   <GameArt k={game.key} />
                 </div>
-                <Dialog.Title className="mt-4 font-display text-2xl font-semibold">{tr(p.soonTitle)}</Dialog.Title>
-                <Dialog.Description className="mt-2 text-ink-soft">
-                  {tr(game.name)}: {tr(p.soonBody)}
-                </Dialog.Description>
-                <Dialog.Close className="mt-6 min-h-12 w-full rounded-full bg-indigo font-semibold text-white hover:bg-indigo-ink">{tr(p.ok)}</Dialog.Close>
+                {!mode && p.gameModes[game.key].length > 1 ? (
+                  <>
+                    <Dialog.Title className="mt-4 font-display text-2xl font-semibold">{tr(game.name)}</Dialog.Title>
+                    <Dialog.Description className="mt-1 text-ink-soft">{tr(p.pick)}</Dialog.Description>
+                    <div className="mt-5 grid gap-2">
+                      {p.gameModes[game.key].map((m) => {
+                        const I = m === "bot" ? BotIcon : m === "friends" ? TeamIcon : SoloIcon;
+                        return (
+                          <button
+                            key={m}
+                            type="button"
+                            onClick={() => setMode(m)}
+                            className="flex min-h-14 items-center gap-3 rounded-2xl border-2 border-line px-4 text-left font-semibold hover:border-indigo hover:bg-indigo-wash"
+                          >
+                            <I className="size-6 text-indigo-ink" />
+                            {m === "solo" ? tr(t.games.modes.solo) : tr(p.modes[m].t)}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <Dialog.Title className="mt-4 font-display text-2xl font-semibold">{tr(p.soonTitle)}</Dialog.Title>
+                    <Dialog.Description className="mt-2 text-ink-soft">
+                      {tr(game.name)}: {tr(p.soonBody)}
+                    </Dialog.Description>
+                    <Dialog.Close className="mt-6 min-h-12 w-full rounded-full bg-indigo font-semibold text-white hover:bg-indigo-ink">{tr(p.ok)}</Dialog.Close>
+                  </>
+                )}
               </>
             )}
           </Dialog.Popup>

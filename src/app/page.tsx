@@ -1,5 +1,6 @@
 import { ContestsSection } from "@/components/home/contests-section";
 import { Hero } from "@/components/home/hero";
+import { MentorsSection, TestimonialsSection } from "@/components/home/mentors";
 import {
   B2BBand,
   FaqSection,
@@ -22,8 +23,10 @@ export default function Home() {
       <ContestsSection />
       <HowItWorks />
       <ParentsSection />
+      <MentorsSection />
       <GamesSection />
       <ShowcaseSection />
+      <TestimonialsSection />
       <B2BBand />
       <FaqSection />
       <FinalCta />

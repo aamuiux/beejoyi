@@ -71,5 +71,10 @@ Contests · Games · Showcase · Pricing. "Results" left the menu (results live 
 ## Multi-round contests (contest page)
 Modelled on the live competition page: a round stepper (progress line, state on each round), and a panel per round with what to submit, who moves on, the timeline (submission, judging, results), learning resources and judges. Opens on the round running now. Dates and judges are samples.
 
+## Homepage additions (29 Nov 2026)
+- **Judges and mentors:** four drawn-portrait cards (subject, education, roles) with a profile dialog (contests judged, years, bio, subjects) and a "see all" link to `/mentors`, which filters by subject. Samples until real, consented photos.
+- **Why trust Beejoyi + parents' stories:** an indigo panel with four reasons (names-hidden judging, a certificate for everyone, safe with parents in control, most contests free); a white story card overlaps it with a short quote and a video-style cover (the video is a "coming soon" dialog for now). Arrows on the card's edges, dots below, auto-advance every 8 s that pauses on hover or focus.
+- **Games:** every game says how it's played (solo, vs bot, with friends); the Games page explains the two ways to play, and Play asks which mode first.
+
 ## Out of scope
 Real authentication, payment verification, playable games, the parent dashboard `/me`.

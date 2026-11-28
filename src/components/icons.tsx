@@ -40,6 +40,20 @@ export const MicIcon = ({ className = "size-4" }: P) => (
     <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
   </svg>
 );
+export const BotIcon = ({ className = "size-4" }: P) => (
+  <svg {...base} className={className}>
+    <rect x="5" y="8" width="14" height="11" rx="3" />
+    <path d="M12 4v4M9.5 13h.01M14.5 13h.01M9.5 16h5M3 12v3M21 12v3" />
+  </svg>
+);
+
+export const SoloIcon = ({ className = "size-4" }: P) => (
+  <svg {...base} className={className}>
+    <circle cx="12" cy="8" r="3.5" />
+    <path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" />
+  </svg>
+);
+
 export const TeamIcon = ({ className = "size-4" }: P) => (
   <svg {...base} className={className}>
     <circle cx="9" cy="8" r="3" />

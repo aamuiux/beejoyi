@@ -3,8 +3,8 @@
 import { Accordion } from "@base-ui/react/accordion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { leaderboard, num, showcaseEntries, t, type L } from "@/lib/content";
-import { BookIcon, CheckIcon, ClockIcon, LockIcon, ScorecardIcon, TeamIcon, TrophyIcon } from "@/components/icons";
+import { gamesPage, leaderboard, num, showcaseEntries, t, type L } from "@/lib/content";
+import { BookIcon, BotIcon, CheckIcon, ClockIcon, LockIcon, ScorecardIcon, SoloIcon, TeamIcon, TrophyIcon } from "@/components/icons";
 import { useHome } from "@/lib/home-state";
 import { LangToggle, Logo } from "./site-header";
 import { CertificateArt, JoinArt, SubmitArt, WinnerArt } from "./step-art";
@@ -222,6 +222,25 @@ export function GameArt({ k }: { k: string }) {
   );
 }
 
+/** How a game can be played: solo, against the bot, or live with friends. */
+export function ModeChips({ k, className = "mt-2" }: { k: string; className?: string }) {
+  const { tr } = useHome();
+  const icon = { solo: SoloIcon, bot: BotIcon, friends: TeamIcon };
+  return (
+    <span className={`flex flex-wrap gap-1.5 ${className}`}>
+      {gamesPage.gameModes[k].map((m) => {
+        const I = icon[m];
+        return (
+          <span key={m} className="inline-flex items-center gap-1 rounded-full bg-indigo-wash px-2 py-0.5 text-xs font-semibold text-indigo-ink">
+            <I className="size-3.5" />
+            {tr(t.games.modes[m])}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
 export function GamesSection() {
   const { tr, lang } = useHome();
   return (
@@ -251,6 +270,7 @@ export function GamesSection() {
                   </div>
                   <h3 className="mt-3 font-display text-lg font-semibold">{tr(g.name)}</h3>
                   <p className="text-sm text-ink-soft">{tr(g.d)}</p>
+                  <ModeChips k={g.key} />
                   <span className="mt-3 inline-flex min-h-11 items-center justify-center rounded-full bg-honey font-semibold text-ink group-hover:bg-[#ffb800]">
                     {tr(t.games.play)}
                   </span>
@@ -535,18 +555,38 @@ export function FinalCta() {
   );
 }
 
+const socials = [
+  { name: "Facebook", href: "#", d: "M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12Z" },
+  { name: "YouTube", href: "#", d: "M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" },
+  { name: "Instagram", href: "#", d: "M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2Zm0 4.6a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4Zm0 8.6a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8Zm5.4-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z" },
+  { name: "LinkedIn", href: "#", d: "M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1a3.8 3.8 0 0 1 3.4-1.9c3.6 0 4.3 2.4 4.3 5.5v6.3ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.6V9h3.5v11.5Z" },
+];
+
 export function SiteFooter() {
-  const { tr, lang } = useHome();
+  const { tr } = useHome();
   return (
     <footer className="border-t border-line bg-white pb-24 lg:pb-0">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo className="h-9" />
           <p className="mt-3 max-w-xs text-ink-soft">{tr(t.footer.tag)}</p>
-          <p className="mt-5 text-sm text-ink-soft">{tr(t.footer.call)}</p>
-          <a href="tel:+8801737525434" className="font-display text-xl font-semibold hover:text-indigo-ink">
-            {num("+880 1737-525434", lang)}
-          </a>
+          <p className="mt-5 text-sm font-semibold text-ink">{tr(t.footer.follow)}</p>
+          {/* Links are placeholders until the founder shares the official pages */}
+          <ul className="mt-2 flex gap-2">
+            {socials.map((so) => (
+              <li key={so.name}>
+                <a
+                  href={so.href}
+                  aria-label={so.name}
+                  className="grid size-11 place-items-center rounded-full bg-indigo-wash text-indigo-ink hover:bg-indigo hover:text-white"
+                >
+                  <svg viewBox="0 0 24 24" className="size-5" aria-hidden>
+                    <path d={so.d} fill="currentColor" />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         {t.footer.cols.map((c, i) => (
           <nav key={i} aria-label={tr(c.t)}>

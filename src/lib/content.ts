@@ -484,7 +484,12 @@ export const t = {
   },
   games: {
     title: { bn: "একটু খেলে নাও", en: "Take a game break" },
-    sub: { bn: "সাইন-আপ ছাড়াই খেলো। স্কোর সেভ করতে চাইলে তবেই অ্যাকাউন্ট।", en: "Play without signing up. Create an account only if you want to save your score." },
+    sub: { bn: "বটের সাথে বা বন্ধুদের সাথে, সাইন-আপ ছাড়াই খেলো। স্কোর সেভ করতে চাইলে তবেই অ্যাকাউন্ট।", en: "Play against the bot or with friends, no sign-up needed. Create an account only if you want to save your score." },
+    modes: {
+      solo: { bn: "একা", en: "Solo" },
+      bot: { bn: "বটের সাথে", en: "vs bot" },
+      friends: { bn: "বন্ধুর সাথে", en: "with friends" },
+    },
     play: { bn: "খেলো", en: "Play" },
     board: { bn: "এই সপ্তাহের সেরা ৬", en: "This week's top 6" },
     all: { bn: "সব গেম দেখো", en: "See all games" },
@@ -578,7 +583,7 @@ export const t = {
     legal: { bn: "© ২০২৬ বিজয়ী ফাউন্ডেশন", en: "© 2026 Beejoyi Foundation" },
     terms: { bn: "শর্তাবলি", en: "Terms" },
     privacy: { bn: "গোপনীয়তা", en: "Privacy" },
-    call: { bn: "কল বা হোয়াটসঅ্যাপ", en: "Call or WhatsApp" },
+    follow: { bn: "আমাদের সাথে থাকো", en: "Follow us" },
   },
 } as const;
 
@@ -1184,9 +1189,27 @@ export const showcasePage = {
 export const gamesPage = {
   title: { bn: "গেম", en: "Games" },
   sub: {
-    bn: "সাইন-আপ ছাড়াই খেলো, দুই মিনিটেই এক রাউন্ড। প্রতি শনিবার লিডারবোর্ড নতুন করে শুরু হয়।",
-    en: "Play without signing up; one round takes two minutes. The leaderboard restarts every Saturday.",
+    bn: "বটের সাথে একা, বা বন্ধুদের সাথে লাইভ খেলো, সাইন-আপ ছাড়াই। দুই মিনিটেই এক রাউন্ড; প্রতি শনিবার লিডারবোর্ড নতুন করে শুরু হয়।",
+    en: "Play solo against the bot or live with friends, no sign-up needed. One round takes two minutes; the leaderboard restarts every Saturday.",
   },
+  modesTitle: { bn: "দুইভাবে খেলো", en: "Two ways to play" },
+  modes: {
+    bot: {
+      t: { bn: "বটের সাথে খেলো", en: "Play the bot" },
+      d: { bn: "যখন খুশি একা খেলো। সহজ, মাঝারি আর কঠিন, তিন লেভেলের বট তোমার সাথে মিলিয়ে খেলবে।", en: "Play solo any time. The bot has three levels (easy, medium, hard) to match you." },
+    },
+    friends: {
+      t: { bn: "বন্ধুদের সাথে খেলো", en: "Play with friends" },
+      d: { bn: "একটা রুম খোলো, লিংক বা ৬ সংখ্যার কোড বন্ধুকে পাঠাও, আর লাইভ খেলো। ক্লাসের সবাই মিলে টুর্নামেন্টও করা যায়।", en: "Open a room, send the link or 6-digit code to a friend and play live. A whole class can run a tournament too." },
+    },
+  },
+  pick: { bn: "কীভাবে খেলবে?", en: "How do you want to play?" },
+  gameModes: {
+    "2048": ["solo"],
+    gomoku: ["bot", "friends"],
+    mancala: ["bot", "friends"],
+    rps: ["bot", "friends"],
+  } as Record<string, ("solo" | "bot" | "friends")[]>,
   challenge: { bn: "এই সপ্তাহের চ্যালেঞ্জ", en: "This week's challenge" },
   challengeBody: {
     bn: "২০৪৮ টাইল বানাও আর সপ্তাহের লিডারবোর্ডে নাম তোলো। সেরা ৩ জন পাবে ডিজিটাল ব্যাজ।",
@@ -2016,4 +2039,195 @@ export const studioPage = {
   newDone: { bn: "খসড়া তৈরি হয়েছে", en: "Draft created" },
   cancel: { bn: "বাতিল", en: "Cancel" },
   soon: { bn: "এই অংশটা পরের ধাপে তৈরি হবে (প্রোটোটাইপ)।", en: "This part comes in the next build (prototype)." },
+} as const;
+
+/* ======================================================================
+ * Judges & mentors, and parents' testimonials (samples)
+ * ==================================================================== */
+
+export type Portrait = { skin: string; hair: "long" | "short" | "hijab" | "bun"; top: string; glasses?: boolean };
+
+export const mentors: {
+  id: string;
+  name: L;
+  field: L;
+  edu: L;
+  roles: L;
+  judged: number;
+  years: number;
+  bio: L;
+  topics: L[];
+  look: Portrait;
+}[] = [
+  {
+    id: "m1",
+    name: { bn: "নাসরিন আক্তার", en: "Nasrin Akter" },
+    field: { bn: "চিত্রকলা", en: "Fine art" },
+    edu: { bn: "চারুকলা অনুষদ, ঢাকা বিশ্ববিদ্যালয়", en: "Faculty of Fine Arts, University of Dhaka" },
+    roles: { bn: "শিল্পী · শিশুদের আঁকার শিক্ষক · প্রধান বিচারক", en: "Artist · Children's art teacher · Head judge" },
+    judged: 24,
+    years: 12,
+    bio: { bn: "বারো বছর ধরে শিশুদের আঁকা শেখান। বিশ্বাস করেন, প্রতিটি ছবির পেছনে একটা গল্প থাকে, আর নম্বরের চেয়ে মন্তব্য বেশি শেখায়।", en: "Has taught children to draw for twelve years. Believes every picture has a story, and that comments teach more than scores." },
+    topics: [{ bn: "আঁকা", en: "Drawing" }, { bn: "রঙ", en: "Colour" }, { bn: "কম্পোজিশন", en: "Composition" }],
+    look: { skin: "#C68E62", hair: "long", top: "#1F5A3E" },
+  },
+  {
+    id: "m2",
+    name: { bn: "তারেক হাসান", en: "Tareq Hasan" },
+    field: { bn: "ফটোগ্রাফি", en: "Photography" },
+    edu: { bn: "ফটোগ্রাফিতে স্নাতক, পাঠশালা সাউথ এশিয়ান মিডিয়া ইনস্টিটিউট", en: "Photography graduate, Pathshala South Asian Media Institute" },
+    roles: { bn: "আলোকচিত্রী · কিউরেটর · বিচারক", en: "Photographer · Curator · Judge" },
+    judged: 18,
+    years: 9,
+    bio: { bn: "প্রকৃতি আর মানুষের ছবি তোলেন। শিক্ষার্থীদের শেখান কীভাবে ফোনের ক্যামেরাতেই আলো আর ফ্রেম দিয়ে গল্প বলা যায়।", en: "Photographs nature and people. Teaches students to tell stories with light and framing, even on a phone camera." },
+    topics: [{ bn: "আলো", en: "Light" }, { bn: "ফ্রেম", en: "Framing" }, { bn: "ফোন ফটোগ্রাফি", en: "Phone photography" }],
+    look: { skin: "#8D5B3C", hair: "short", top: "#24226E", glasses: true },
+  },
+  {
+    id: "m3",
+    name: { bn: "ফারহানা ইসলাম", en: "Farhana Islam" },
+    field: { bn: "বিজ্ঞান ও আইসিটি", en: "Science & ICT" },
+    edu: { bn: "কম্পিউটার বিজ্ঞানে স্নাতকোত্তর, বুয়েট", en: "MSc in Computer Science, BUET" },
+    roles: { bn: "সফটওয়্যার প্রকৌশলী · রোবোটিক্স মেন্টর", en: "Software engineer · Robotics mentor" },
+    judged: 15,
+    years: 7,
+    bio: { bn: "স্কুলের রোবোটিক্স ক্লাবগুলোর সাথে কাজ করেন। ভালোবাসেন সেই ভাবনাগুলো, যা ছোট খরচে বড় সমস্যার সমাধান করে।", en: "Works with school robotics clubs. Loves ideas that solve big problems on a small budget." },
+    topics: [{ bn: "রোবোটিক্স", en: "Robotics" }, { bn: "কোডিং", en: "Coding" }, { bn: "বিজ্ঞান মেলা", en: "Science fairs" }],
+    look: { skin: "#B9825A", hair: "hijab", top: "#6563F1", glasses: true },
+  },
+  {
+    id: "m4",
+    name: { bn: "রাশেদুল করিম", en: "Rashedul Karim" },
+    field: { bn: "বিতর্ক ও বক্তৃতা", en: "Debate & speech" },
+    edu: { bn: "ইংরেজি সাহিত্যে স্নাতক, রাজশাহী বিশ্ববিদ্যালয়", en: "BA in English Literature, University of Rajshahi" },
+    roles: { bn: "জাতীয় বিতর্ক প্রশিক্ষক · বিচারক", en: "National debate coach · Judge" },
+    judged: 31,
+    years: 14,
+    bio: { bn: "চৌদ্দ বছর ধরে বিতর্ক শেখাচ্ছেন। তাঁর মতে, ভালো বক্তা আগে ভালো শ্রোতা।", en: "Has coached debate for fourteen years. His rule: a good speaker is first a good listener." },
+    topics: [{ bn: "বিতর্ক", en: "Debate" }, { bn: "যুক্তি", en: "Argument" }, { bn: "উপস্থাপনা", en: "Presentation" }],
+    look: { skin: "#A06A45", hair: "short", top: "#99133A" },
+  },
+  {
+    id: "m5",
+    name: { bn: "সুমাইয়া রহমান", en: "Sumaiya Rahman" },
+    field: { bn: "আবৃত্তি ও সংগীত", en: "Recitation & music" },
+    edu: { bn: "সংগীতে স্নাতক, ছায়ানট", en: "Music graduate, Chhayanaut" },
+    roles: { bn: "আবৃত্তিশিল্পী · কণ্ঠ প্রশিক্ষক", en: "Reciter · Voice coach" },
+    judged: 20,
+    years: 10,
+    bio: { bn: "রেডিও আর মঞ্চে আবৃত্তি করেন। শিক্ষার্থীদের শেখান শ্বাস, বিরতি আর আবেগের ব্যবহার।", en: "Recites on radio and stage. Teaches breath, pauses and feeling." },
+    topics: [{ bn: "আবৃত্তি", en: "Recitation" }, { bn: "কণ্ঠ", en: "Voice" }, { bn: "উচ্চারণ", en: "Pronunciation" }],
+    look: { skin: "#D9A27A", hair: "bun", top: "#F28AA8" },
+  },
+  {
+    id: "m6",
+    name: { bn: "মাহমুদ হাসান", en: "Mahmud Hasan" },
+    field: { bn: "গণিত ও কুইজ", en: "Maths & quiz" },
+    edu: { bn: "গণিতে স্নাতকোত্তর, চট্টগ্রাম বিশ্ববিদ্যালয়", en: "MSc in Mathematics, University of Chittagong" },
+    roles: { bn: "গণিত অলিম্পিয়াড প্রশিক্ষক · কুইজমাস্টার", en: "Maths olympiad coach · Quizmaster" },
+    judged: 27,
+    years: 11,
+    bio: { bn: "কুইজের প্রশ্ন বানান যাতে মুখস্থ নয়, ভাবনা জেতে। গণিতকে খেলার মতো মজার করে তোলেন।", en: "Writes quiz questions that reward thinking, not memorising, and makes maths feel like a game." },
+    topics: [{ bn: "গণিত", en: "Maths" }, { bn: "কুইজ", en: "Quiz" }, { bn: "যুক্তির ধাঁধা", en: "Logic puzzles" }],
+    look: { skin: "#C68E62", hair: "short", top: "#1F8A5B", glasses: true },
+  },
+  {
+    id: "m7",
+    name: { bn: "তাহমিনা চৌধুরী", en: "Tahmina Chowdhury" },
+    field: { bn: "সৃজনশীল লেখা", en: "Creative writing" },
+    edu: { bn: "বাংলা সাহিত্যে স্নাতকোত্তর, জাহাঙ্গীরনগর বিশ্ববিদ্যালয়", en: "MA in Bangla Literature, Jahangirnagar University" },
+    roles: { bn: "শিশুসাহিত্যিক · সম্পাদক", en: "Children's author · Editor" },
+    judged: 16,
+    years: 13,
+    bio: { bn: "শিশুদের জন্য সাতটি বই লিখেছেন। গল্পে খোঁজেন নিজের গলা, নিখুঁত বানান নয়।", en: "Has written seven books for children. Looks for a writer's own voice, not perfect spelling." },
+    topics: [{ bn: "গল্প", en: "Stories" }, { bn: "কবিতা", en: "Poetry" }, { bn: "রচনা", en: "Essays" }],
+    look: { skin: "#B9825A", hair: "long", top: "#0B4F5C" },
+  },
+  {
+    id: "m8",
+    name: { bn: "ইমরান হোসেন", en: "Imran Hossain" },
+    field: { bn: "খেলাধুলা", en: "Sports" },
+    edu: { bn: "শারীরিক শিক্ষায় স্নাতক, বিকেএসপি", en: "BPEd, BKSP" },
+    roles: { bn: "জাতীয় পর্যায়ের কোচ · বিচারক", en: "National-level coach · Judge" },
+    judged: 12,
+    years: 8,
+    bio: { bn: "বিকেএসপিতে প্রশিক্ষণ নিয়েছেন। স্কিল ভিডিওতে দেখেন কৌশল, পরিশ্রম আর খেলোয়াড়সুলভ আচরণ।", en: "Trained at BKSP. In skills videos he looks for technique, effort and sportsmanship." },
+    topics: [{ bn: "ফুটবল", en: "Football" }, { bn: "ক্রিকেট", en: "Cricket" }, { bn: "ফিটনেস", en: "Fitness" }],
+    look: { skin: "#8D5B3C", hair: "short", top: "#4846D2" },
+  },
+];
+
+export const mentorsSection = {
+  title: { bn: "আমাদের বিচারক ও মেন্টর", en: "Our judges and mentors" },
+  sub: { bn: "অভিজ্ঞ শিল্পী, শিক্ষক আর বিশেষজ্ঞরা নাম না দেখে বিচার করেন, আর প্রতিটি কাজে মন্তব্য দেন। (নমুনা)", en: "Experienced artists, teachers and experts judge without seeing names, and comment on every entry. (Samples)" },
+  view: { bn: "প্রোফাইল দেখো", en: "View profile" },
+  all: { bn: "সব মেন্টর দেখো", en: "See all mentors" },
+  judged: { bn: "কনটেস্টে বিচারক", en: "contests judged" },
+  years: { bn: "বছরের অভিজ্ঞতা", en: "years' experience" },
+  topics: { bn: "যে বিষয়ে বিচার করেন", en: "Judges in" },
+  close: { bn: "বন্ধ করো", en: "Close" },
+  pageTitle: { bn: "বিচারক ও মেন্টর", en: "Judges and mentors" },
+  pageSub: { bn: "প্রতিটি কনটেস্টে অন্তত দুজন বিচারক থাকেন। তাঁরা ১–৭ রুব্রিকে নম্বর দেন, নাম আর স্কুল না দেখে। (নমুনা)", en: "Every contest has at least two judges. They score on the 1–7 rubric without seeing names or schools. (Samples)" },
+  all_: { bn: "সব", en: "All" },
+} as const;
+
+export const testimonials: { quote: L; short: L; story: L; name: L; rel: L; child: L; tone: { bg: string; adult: string; kid: string } }[] = [
+  {
+    quote: {
+      bn: "আমার মেয়ে আগে ছবি আঁকত শুধু খাতার পেছনে। বিজয়ীর কনটেস্টে প্রথমবার বিচারকের মন্তব্য পেয়ে এখন প্রতিদিন আঁকে, আর নিজেই বলে কোথায় আরও ভালো করতে হবে। সার্টিফিকেট পেয়ে ওর আত্মবিশ্বাস অনেক বেড়েছে।",
+      en: "My daughter used to draw only at the back of her exercise books. After her first judge's comments on Beejoyi she draws every day, and tells me herself what to improve. The certificate gave her so much confidence.",
+    },
+    short: { bn: "বিচারকের মন্তব্য পেয়ে আমার মেয়ে এখন প্রতিদিন আঁকে, আর নিজেই বলে কোথায় আরও ভালো করতে হবে।", en: "After the judges' comments my daughter draws every day, and tells me herself what to improve." },
+    story: { bn: "খাতার পেছন থেকে প্রথম সার্টিফিকেট: আয়েশার গল্প", en: "From the back of an exercise book to a first certificate: Ayesha's story" },
+    name: { bn: "শাহানা পারভীন", en: "Shahana Parvin" },
+    rel: { bn: "মা", en: "Mother" },
+    child: { bn: "শিক্ষার্থী: আয়েশা, ২য় শ্রেণি", en: "Student: Ayesha, Class 2" },
+    tone: { bg: "#FFE3A1", adult: "#F28AA8", kid: "#6563F1" },
+  },
+  {
+    quote: {
+      bn: "ছেলে বিতর্কে নাম লেখাবে, শুনে প্রথমে ভয় পেয়েছিলাম। দলের সাথে তিন রাউন্ড অনলাইনে লড়ে ও এখন ক্লাসে প্রশ্ন করতে আর ভয় পায় না। ফি দেওয়া থেকে ফলাফল, সব ফোনেই হয়েছে।",
+      en: "I was nervous when my son signed up for debate. After three online rounds with his team he's no longer afraid to ask questions in class. From paying the fee to the results, everything happened on my phone.",
+    },
+    short: { bn: "তিন রাউন্ড বিতর্কের পর আমার ছেলে এখন ক্লাসে প্রশ্ন করতে আর ভয় পায় না।", en: "After three rounds of debate, my son is no longer afraid to ask questions in class." },
+    story: { bn: "ভয় থেকে মঞ্চে: আরিয়ানের বিতর্কের গল্প", en: "From nerves to the stage: Ariyan's debate story" },
+    name: { bn: "রেজাউল করিম", en: "Rezaul Karim" },
+    rel: { bn: "বাবা", en: "Father" },
+    child: { bn: "শিক্ষার্থী: আরিয়ান, ৮ম শ্রেণি", en: "Student: Ariyan, Class 8" },
+    tone: { bg: "#CDEBDA", adult: "#24226E", kid: "#1F8A5B" },
+  },
+  {
+    quote: {
+      bn: "দুই সন্তানের প্রোফাইল এক অ্যাকাউন্টে, কার কোন কনটেস্টের শেষ সময় কবে, সব এক জায়গায় দেখি। সবচেয়ে ভালো লাগে স্কোরকার্ড: জিতুক বা না জিতুক, ওরা জানে পরের বার কী করতে হবে।",
+      en: "Both my children's profiles are on one account, and I can see every deadline in one place. Best of all is the scorecard: win or not, they know what to do next time.",
+    },
+    short: { bn: "জিতুক বা না জিতুক, স্কোরকার্ড দেখে ওরা জানে পরের বার কী করতে হবে।", en: "Win or not, the scorecard shows them what to do next time." },
+    story: { bn: "এক অ্যাকাউন্টে দুই সন্তান: রাফি আর তাসনিমের গল্প", en: "Two children, one account: Rafi and Tasnim's story" },
+    name: { bn: "নাজমা বেগম", en: "Nazma Begum" },
+    rel: { bn: "মা", en: "Mother" },
+    child: { bn: "শিক্ষার্থী: রাফি ও তাসনিম", en: "Students: Rafi and Tasnim" },
+    tone: { bg: "#DCDBFD", adult: "#1F5A3E", kid: "#F28AA8" },
+  },
+];
+
+export const testimonialsSection = {
+  title: { bn: "অভিভাবকেরা যা বলছেন", en: "What parents say" },
+  whyTitle: { bn: "কেন বিজয়ী-তে আস্থা রাখবেন?", en: "Why parents trust Beejoyi" },
+  whySub: {
+    bn: "অভিজ্ঞ বিচারক, ন্যায্য নিয়ম আর অভিভাবকের নিয়ন্ত্রণ: প্রি-স্কুল থেকে এইচএসসি পর্যন্ত সারা দেশের শিক্ষার্থীদের নিরাপদ কনটেস্ট প্ল্যাটফর্ম।",
+    en: "Experienced judges, fair rules and parents in control: a safe contest platform for students across Bangladesh, from preschool to HSC.",
+  },
+  why: [
+    { key: "fair", t: { bn: "নাম না দেখে বিচার", en: "Names-hidden judging" } },
+    { key: "cert", t: { bn: "সবার জন্য সার্টিফিকেট", en: "A certificate for everyone" } },
+    { key: "safe", t: { bn: "অভিভাবকের নিয়ন্ত্রণে নিরাপদ", en: "Safe, with parents in control" } },
+    { key: "free", t: { bn: "বেশিরভাগ কনটেস্ট ফ্রি", en: "Most contests are free" } },
+  ],
+  watch: { bn: "গল্পটা দেখো", en: "Watch the story" },
+  videoSoon: { bn: "ভিডিওটা শিগগিরই যোগ হবে (প্রোটোটাইপ)।", en: "The video is coming soon (prototype)." },
+  close: { bn: "বন্ধ করো", en: "Close" },
+  sample: { bn: "নমুনা মন্তব্য", en: "Sample quotes" },
+  prev: { bn: "আগের মন্তব্য", en: "Previous quote" },
+  next: { bn: "পরের মন্তব্য", en: "Next quote" },
+  goTo: { bn: "মন্তব্য {n}", en: "Quote {n}" },
 } as const;
