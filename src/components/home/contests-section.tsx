@@ -39,7 +39,7 @@ function Shelf({ title, items }: { title: string; items: Contest[] }) {
           {tr(t.contests.seeAll)}
         </a>
       </div>
-      <ul className="no-scrollbar -mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+      <ul className="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
         {items.map((c) => (
           <li key={c.id} className="w-[78%] shrink-0 snap-start sm:w-auto">
             <ContestCard c={c} />
