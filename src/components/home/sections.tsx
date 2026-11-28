@@ -15,7 +15,7 @@ import { WinnerCard } from "./winner-card";
 export function MissionSection() {
   const { tr } = useHome();
   return (
-    <section aria-labelledby="mission-title" className="relative overflow-hidden bg-white pt-16 pb-10 sm:pt-20 sm:pb-12">
+    <section aria-labelledby="mission-title" className="relative overflow-hidden bg-white pt-12 pb-10 sm:pt-14 sm:pb-12">
       {/* hand-drawn doodles at the edges, purely decorative */}
       <svg aria-hidden viewBox="0 0 80 180" className="pointer-events-none absolute top-10 -left-2 hidden w-16 sm:block lg:w-20">
         <path d="M76 6 C 30 0, 50 50, 30 70 S 0 110, 30 130 S 40 172, 4 176" fill="none" stroke="#1F8A5B" strokeWidth="4" strokeLinecap="round" strokeDasharray="1 0" opacity="0.7" />
@@ -23,11 +23,11 @@ export function MissionSection() {
       <svg aria-hidden viewBox="0 0 60 60" className="pointer-events-none absolute top-8 -right-3 hidden w-14 rotate-12 sm:block lg:w-16">
         <path d="M30 4 L37 21 L56 22 L41 34 L46 53 L30 42 L14 53 L19 34 L4 22 L23 21Z" fill="#DCDBFD" stroke="#6563F1" strokeWidth="3" strokeLinejoin="round" />
       </svg>
-      <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
         <h2 id="mission-title" className="display text-balance text-4xl font-bold text-indigo-ink sm:text-5xl">
           {tr(t.mission.title)}
         </h2>
-        <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-ink/80 sm:text-xl">{tr(t.mission.body)}</p>
+        <p className="mx-auto mt-5 max-w-5xl text-lg leading-relaxed text-ink/80 sm:text-xl">{tr(t.mission.body)}</p>
       </div>
     </section>
   );

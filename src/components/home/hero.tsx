@@ -43,7 +43,7 @@ export function Hero() {
 
   return (
     <section id="top" className="relative overflow-hidden transition-colors duration-700" style={{ backgroundColor: stage.wash }}>
-      <div className="mx-auto max-w-7xl px-4 pt-14 pb-16 text-center sm:px-6 lg:pt-20 lg:pb-24">
+      <div className="mx-auto max-w-7xl px-4 pt-12 pb-12 text-center sm:px-6 lg:pt-16 lg:pb-16">
         <h1>
           <span className="sr-only">
             {verbs.join(", ")}: {tr(t.hero.line2)}
@@ -59,7 +59,7 @@ export function Hero() {
           >
             {/* Colour block: as wide as the longest word, so the layout never jumps */}
             <span
-              className="display inline-grid -rotate-2 rounded-[1.75rem] px-6 pt-1 pb-2 text-[clamp(2.9rem,10vw,6.75rem)] font-bold transition-colors duration-500 sm:rounded-[2.25rem] sm:px-10"
+              className="display inline-grid -rotate-2 rounded-[1.75rem] px-6 pt-1 pb-2 text-[clamp(2.7rem,9vw,5.75rem)] font-bold transition-colors duration-500 sm:rounded-[2.25rem] sm:px-10"
               style={{ backgroundColor: stage.bg, color: stage.ink }}
             >
               {verbs.map((v, n) => (
@@ -76,7 +76,7 @@ export function Hero() {
 
             {/* Matching art tile */}
             <span
-              className="relative grid size-20 shrink-0 rotate-3 place-items-center rounded-[1.5rem] transition-colors duration-500 sm:size-28 lg:size-36 lg:rounded-[2rem]"
+              className="relative grid size-20 shrink-0 rotate-3 place-items-center rounded-[1.5rem] transition-colors duration-500 sm:size-24 lg:size-32 lg:rounded-[2rem]"
               style={{ backgroundColor: stage.bg }}
             >
               {stages.map((st, n) => (
@@ -92,7 +92,7 @@ export function Hero() {
 
           <span
             aria-hidden
-            className="display mt-5 block text-[clamp(1.6rem,4vw,2.9rem)] font-semibold text-balance text-ink"
+            className="display mt-4 block text-[clamp(1.5rem,3.6vw,2.6rem)] font-semibold text-balance text-ink"
             style={{ fontVariationSettings: '"wdth" 100' }}
           >
             {tr(t.hero.line2)}
@@ -110,7 +110,7 @@ export function Hero() {
           }}
           onFocus={() => setPaused(true)}
           onBlur={() => setPaused(false)}
-          className="mx-auto mt-9 flex max-w-xl items-center gap-2 rounded-full border border-line bg-white p-1.5 shadow-[0_10px_30px_-14px_rgba(36,34,110,0.3)] focus-within:border-indigo"
+          className="mx-auto mt-6 flex max-w-xl items-center gap-2 rounded-full border border-line bg-white p-1.5 shadow-[0_10px_30px_-14px_rgba(36,34,110,0.3)] focus-within:border-indigo"
         >
           <label htmlFor="hero-search" className="sr-only">
             {tr(t.hero.searchBtn)}
@@ -131,7 +131,7 @@ export function Hero() {
           </button>
         </form>
 
-        <div className="mt-6">
+        <div className="mt-5">
           <p id="age-label" className="sr-only">
             {tr(t.hero.iam)}
           </p>
