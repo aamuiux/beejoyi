@@ -187,7 +187,7 @@ export function TestimonialsSection() {
   );
 
   return (
-    <section aria-labelledby="why-title" className="px-4 pb-16 sm:px-6 sm:pb-20">
+    <section aria-labelledby="why-title" className="px-4 pt-16 pb-4 sm:px-6 sm:pt-20">
       <div className="mx-auto max-w-7xl">
         {/* Why trust us */}
         <div className="grid gap-8 rounded-[2rem] bg-indigo px-6 pt-10 pb-40 text-white sm:px-12 sm:pt-14 sm:pb-44 lg:grid-cols-[1.1fr_1fr] lg:items-start">
@@ -263,7 +263,6 @@ export function TestimonialsSection() {
           </div>
           <span className="lg:hidden">{arrow(1, "size-11")}</span>
         </div>
-        <p className="mt-1 text-center text-xs text-ink-soft">{tr(ts.sample)}</p>
       </div>
     </section>
   );

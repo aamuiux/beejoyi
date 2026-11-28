@@ -23,10 +23,10 @@ export default function Home() {
       <ContestsSection />
       <HowItWorks />
       <ParentsSection />
+      <TestimonialsSection />
       <MentorsSection />
       <GamesSection />
       <ShowcaseSection />
-      <TestimonialsSection />
       <B2BBand />
       <FaqSection />
       <FinalCta />

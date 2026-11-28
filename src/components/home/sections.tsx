@@ -330,7 +330,7 @@ export function ShowcaseSection() {
         <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {showcaseEntries.slice(0, 4).map((e) => (
             <li key={e.id}>
-              <WinnerCard e={e} />
+              <WinnerCard e={e} showScore />
             </li>
           ))}
         </ul>

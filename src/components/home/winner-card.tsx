@@ -105,9 +105,9 @@ export function WinnerCard({ e, showScore = false }: { e: Entry; showScore?: boo
             <p className="text-sm text-ink-soft">{tr(e.cls)}</p>
           </div>
           {showScore && (
-            <span className="shrink-0 rounded-xl bg-indigo-wash px-2 py-1 text-center font-display leading-none font-bold text-indigo-ink">
-              {num(e.score, lang)}
-              <span className="block text-[10px] font-semibold opacity-70">/{num(100, lang)}</span>
+            <span className="shrink-0 rounded-2xl bg-indigo-wash px-3 py-1.5 text-center font-display leading-none font-bold text-indigo-ink">
+              <span className="text-xl sm:text-2xl">{num(e.score, lang)}</span>
+              <span className="block text-xs font-semibold opacity-70">/{num(100, lang)}</span>
             </span>
           )}
         </div>

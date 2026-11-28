@@ -2226,7 +2226,6 @@ export const testimonialsSection = {
   watch: { bn: "গল্পটা দেখো", en: "Watch the story" },
   videoSoon: { bn: "ভিডিওটা শিগগিরই যোগ হবে (প্রোটোটাইপ)।", en: "The video is coming soon (prototype)." },
   close: { bn: "বন্ধ করো", en: "Close" },
-  sample: { bn: "নমুনা মন্তব্য", en: "Sample quotes" },
   prev: { bn: "আগের মন্তব্য", en: "Previous quote" },
   next: { bn: "পরের মন্তব্য", en: "Next quote" },
   goTo: { bn: "মন্তব্য {n}", en: "Quote {n}" },
