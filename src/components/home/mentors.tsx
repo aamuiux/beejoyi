@@ -87,9 +87,10 @@ export function MentorsSection() {
           </h2>
           <p className="mt-3 text-lg text-ink-soft">{tr(ms.sub)}</p>
         </div>
-        <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        {/* Swipe on phones (the next card peeks in); a grid from tablet up */}
+        <ul className="no-scrollbar -mx-4 mt-10 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4 lg:gap-6">
           {mentors.slice(0, 4).map((m) => (
-            <li key={m.id}>
+            <li key={m.id} className="w-[78%] shrink-0 snap-start sm:w-auto">
               <MentorCard m={m} />
             </li>
           ))}
