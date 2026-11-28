@@ -576,7 +576,7 @@ export const t = {
   footer: {
     tag: { bn: "বাংলাদেশের শিক্ষার্থীদের কনটেস্ট প্ল্যাটফর্ম", en: "The contest platform for students in Bangladesh" },
     cols: [
-      { t: { bn: "শিক্ষার্থী", en: "Students" }, links: [{ bn: "কনটেস্ট", en: "Contests" }, { bn: "গেম", en: "Games" }, { bn: "শোকেস", en: "Showcase" }, { bn: "ফলাফল", en: "Results" }] },
+      { t: { bn: "শিক্ষার্থী", en: "Students" }, links: [{ bn: "কনটেস্ট", en: "Contests" }, { bn: "গেম", en: "Games" }, { bn: "শোকেস", en: "Showcase" }] },
       { t: { bn: "প্রতিষ্ঠান", en: "Organisations" }, links: [{ bn: "প্রতিষ্ঠানের জন্য", en: "For institutions" }, { bn: "পার্টনার হোন", en: "Become a partner" }, { bn: "মূল্য", en: "Pricing" }, { bn: "ইমপ্যাক্ট ও বিনিয়োগকারী", en: "Impact & investors" }] },
       { t: { bn: "বিজয়ী", en: "Beejoyi" }, links: [{ bn: "আমাদের সম্পর্কে", en: "About us" }, { bn: "শপ", en: "Shop" }, { bn: "প্রশ্নোত্তর", en: "FAQ" }, { bn: "যোগাযোগ", en: "Contact" }] },
     ],
