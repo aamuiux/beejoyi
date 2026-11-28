@@ -141,3 +141,115 @@ export function CertificateArt({ name, title }: { name: string; title: string })
     </svg>
   );
 }
+
+/**
+ * The final call to action: a girl in school uniform on the top step, trophy raised,
+ * two friends cheering from the lower steps. Same flat style as the steps above.
+ */
+export function WinnerArt({ label, places }: { label: string; places: [string, string, string] }) {
+  const skin = ["#B9825A", "#8D5B3C", "#C68E62"];
+  const confetti: [number, number, number, string][] = [
+    [70, 60, 20, HONEY],
+    [120, 30, -30, WHITE],
+    [160, 90, 45, "#CDEBDA"],
+    [330, 40, 15, "#FFD3DD"],
+    [380, 90, -40, HONEY],
+    [420, 40, 60, WHITE],
+    [300, 120, -15, "#CDEBDA"],
+    [60, 140, 35, "#FFD3DD"],
+    [420, 170, -20, HONEY],
+    [190, 30, 70, "#FFD3DD"],
+  ];
+  return (
+    <svg viewBox="0 0 480 400" preserveAspectRatio="xMidYMax meet" className="h-full w-full" role="img" aria-label={label}>
+      {/* spotlight on the winner */}
+      <path d="M240 -10 L130 300 H350Z" fill={WHITE} opacity="0.08" />
+      <ellipse cx="240" cy="200" rx="150" ry="170" fill={WHITE} opacity="0.06" />
+      {confetti.map(([x, y, r, c], i) =>
+        i % 3 === 0 ? (
+          <circle key={i} cx={x} cy={y} r="5" fill={c} />
+        ) : (
+          <rect key={i} x={x} y={y} width="8" height="16" rx="2" fill={c} transform={`rotate(${r} ${x + 4} ${y + 8})`} />
+        ),
+      )}
+
+      {/* podium */}
+      <rect x="170" y="290" width="140" height="110" fill={WHITE} />
+      <rect x="60" y="330" width="110" height="70" fill="#DCDBFD" />
+      <rect x="310" y="345" width="110" height="55" fill="#DCDBFD" />
+      <text x="240" y="362" textAnchor="middle" fontSize="48" fill={INDIGO} style={font}>
+        {places[0]}
+      </text>
+      <text x="115" y="381" textAnchor="middle" fontSize="34" fill={INDIGO} style={font}>
+        {places[1]}
+      </text>
+      <text x="365" y="388" textAnchor="middle" fontSize="30" fill={INDIGO} style={font}>
+        {places[2]}
+      </text>
+
+      {/* friend on step 2, clapping */}
+      <path d="M98 330 L101 266 Q115 258 129 266 L132 330Z" fill="#1F8A5B" />
+      <path d="M102 274 L113 294 M128 274 L117 294" stroke="#1F8A5B" strokeWidth="9" strokeLinecap="round" />
+      <circle cx="115" cy="296" r="6" fill={skin[1]} />
+      <rect x="110" y="246" width="10" height="12" fill={skin[1]} />
+      <circle cx="115" cy="236" r="18" fill={skin[1]} />
+      <path d="M97 234 Q98 214 115 214 Q133 214 133 234 Q127 223 115 223 Q103 223 97 234Z" fill={INK} />
+      <circle cx="109" cy="236" r="2" fill={INK} />
+      <circle cx="121" cy="236" r="2" fill={INK} />
+      <path d="M109 244 Q115 249 121 244" stroke={INK} strokeWidth="2" fill="none" strokeLinecap="round" />
+
+      {/* friend on step 3, waving both arms */}
+      <path d="M346 345 L349 283 Q365 275 381 283 L384 345Z" fill="#F28AA8" />
+      <path d="M350 290 L334 258 M380 290 L396 258" stroke="#F28AA8" strokeWidth="9" strokeLinecap="round" />
+      <circle cx="333" cy="254" r="6" fill={skin[2]} />
+      <circle cx="397" cy="254" r="6" fill={skin[2]} />
+      <rect x="360" y="263" width="10" height="12" fill={skin[2]} />
+      <path d="M347 252 Q346 280 352 284 H378 Q384 280 383 252Z" fill={INK} />
+      <circle cx="365" cy="253" r="18" fill={skin[2]} />
+      <path d="M347 250 Q348 231 365 231 Q382 231 383 250 Q377 240 365 240 Q353 240 347 250Z" fill={INK} />
+      <path d="M349 243 Q365 229 381 243" stroke={HONEY} strokeWidth="4" fill="none" strokeLinecap="round" />
+      <circle cx="359" cy="254" r="2" fill={INK} />
+      <circle cx="371" cy="254" r="2" fill={INK} />
+      <path d="M359 262 Q365 267 371 262" stroke={INK} strokeWidth="2" fill="none" strokeLinecap="round" />
+
+      {/* the winner */}
+      <rect x="223" y="250" width="12" height="38" fill={skin[0]} />
+      <rect x="245" y="250" width="12" height="38" fill={skin[0]} />
+      <rect x="219" y="284" width="20" height="8" rx="4" fill={INK} />
+      <rect x="241" y="284" width="20" height="8" rx="4" fill={INK} />
+      {/* white school shirt under a navy pinafore */}
+      <path d="M214 178 Q240 166 266 178 L270 214 H210Z" fill={WHITE} />
+      <path d="M220 182 H260 L276 258 H204Z" fill="#24226E" />
+      {/* arms up, holding the trophy */}
+      <path d="M216 184 L227 108 M264 184 L253 108" stroke={WHITE} strokeWidth="14" strokeLinecap="round" />
+      <circle cx="228" cy="104" r="8" fill={skin[0]} />
+      <circle cx="252" cy="104" r="8" fill={skin[0]} />
+      {/* trophy */}
+      <path d="M222 66 q-14 0 -12 13 q2 9 14 9" stroke={HONEY} strokeWidth="5" fill="none" />
+      <path d="M258 66 q14 0 12 13 q-2 9 -14 9" stroke={HONEY} strokeWidth="5" fill="none" />
+      <path d="M220 58 H260 Q260 94 240 100 Q220 94 220 58Z" fill={HONEY} />
+      <path d="M240 68 l3.2 6.6 l7.3 1 l-5.3 5 l1.3 7.2 l-6.5 -3.5 l-6.5 3.5 l1.3 -7.2 l-5.3 -5 l7.3 -1z" fill={WHITE} />
+      <rect x="236" y="99" width="8" height="6" fill="#E0A800" />
+      <rect x="226" y="104" width="28" height="7" rx="2" fill="#C99400" />
+      {/* sparkles around the trophy */}
+      <path d="M196 52 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z" fill={HONEY} />
+      <path d="M284 40 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2z" fill={WHITE} />
+      {/* head, two braids with white ribbons */}
+      <rect x="234" y="158" width="12" height="14" fill={skin[0]} />
+      <ellipse cx="216" cy="160" rx="6" ry="14" fill={INK} />
+      <ellipse cx="264" cy="160" rx="6" ry="14" fill={INK} />
+      <circle cx="216" cy="174" r="4" fill={WHITE} />
+      <circle cx="264" cy="174" r="4" fill={WHITE} />
+      <circle cx="240" cy="140" r="22" fill={skin[0]} />
+      <path d="M218 140 Q217 112 240 112 Q263 112 262 140 Q256 124 240 124 Q224 124 218 140Z" fill={INK} />
+      <circle cx="232" cy="141" r="2.4" fill={INK} />
+      <circle cx="248" cy="141" r="2.4" fill={INK} />
+      <circle cx="226" cy="149" r="4" fill="#F28AA8" opacity="0.5" />
+      <circle cx="254" cy="149" r="4" fill="#F28AA8" opacity="0.5" />
+      <path d="M231 150 Q240 159 249 150" stroke={INK} strokeWidth="2.5" fill="none" strokeLinecap="round" />
+      {/* medal */}
+      <path d="M232 178 L240 198 L248 178" stroke="#4DA3FF" strokeWidth="5" fill="none" strokeLinejoin="round" />
+      <circle cx="240" cy="203" r="8" fill={HONEY} stroke="#E0A800" strokeWidth="2" />
+    </svg>
+  );
+}

@@ -1,13 +1,14 @@
 "use client";
 
 import { Accordion } from "@base-ui/react/accordion";
+import { Tabs } from "@base-ui/react/tabs";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ContestCard } from "@/components/home/contest-card";
 import { PosterArt } from "@/components/home/poster-art";
-import { ages, contests, detail, num, statusOf, formatGuides, t, type Contest } from "@/lib/content";
+import { ages, contests, detail, formats, num, roundInfo, statusOf, formatGuides, t, type Contest } from "@/lib/content";
 import { useHome } from "@/lib/home-state";
-import { HandshakeIcon, HeadphonesIcon, ScorecardIcon } from "@/components/icons";
+import { BookIcon, ClockIcon, FormatIcon, HandshakeIcon, HeadphonesIcon, PlayIcon, ScorecardIcon, TrophyIcon } from "@/components/icons";
 import { JoinDialog, joinLabel } from "./join-dialog";
 import { Scorecard } from "./scorecard";
 import { Winners } from "./winner-entry";
@@ -337,31 +338,40 @@ function Rubric({ guide }: { guide: (typeof formatGuides)[keyof typeof formatGui
   );
 }
 
-/** Multi-round journey: inquiry, then feedback and improvement, then the finale. */
+/**
+ * Multi-round journey: inquiry, then feedback and improvement, then the finale.
+ * A stepper picks the round (it opens on the one running now); the panel shows everything
+ * about that round: what to submit, the timeline, who moves on, learning resources and judges.
+ */
 function Rounds({ c }: { c: Contest }) {
   const { tr, lang } = useHome();
   const status = statusOf(c);
   const now = c.round!.now;
+  const stateOf = (n: number) => (status === "ended" || n < now ? "done" : n === now && status === "open" ? "now" : "next");
+  const [value, setValue] = useState(String(Math.min(now, detail.rounds.length) - 1));
+
   return (
-    <ol className="grid gap-4 md:grid-cols-3">
-      {detail.rounds.map((r, i) => {
-        const n = i + 1;
-        const state = status === "ended" || n < now ? "done" : n === now && status === "open" ? "now" : "next";
-        return (
-          <li
-            key={i}
-            className={`flex flex-col rounded-2xl border p-5 ${
-              state === "now" ? "border-indigo bg-white ring-4 ring-indigo/10" : state === "done" ? "border-line bg-white" : "border-dashed border-line bg-paper"
-            }`}
-          >
-            <div className="flex items-center justify-between gap-3">
+    <Tabs.Root value={value} onValueChange={(v) => setValue(String(v))}>
+      <Tabs.List aria-label={tr(detail.sections.rounds)} className="relative grid grid-cols-3 gap-2">
+        {/* the track that joins the round markers */}
+        <span aria-hidden className="absolute top-5 right-[16.6%] left-[16.6%] h-1 rounded-full bg-line" />
+        <span
+          aria-hidden
+          className="absolute top-5 left-[16.6%] h-1 rounded-full bg-indigo transition-all"
+          style={{ width: `${(Math.min(status === "ended" ? 3 : now, 3) - 1) * 33.4}%` }}
+        />
+        {detail.rounds.map((r, i) => {
+          const state = stateOf(i + 1);
+          return (
+            <Tabs.Tab key={i} value={String(i)} className="group relative z-10 flex flex-col items-center gap-2 rounded-2xl px-1 pb-3 text-center outline-none">
               <span
-                className={`grid size-10 place-items-center rounded-full font-display font-bold ${
-                  state === "next" ? "border-2 border-line text-ink-soft" : "bg-indigo text-white"
-                }`}
+                className={`grid size-11 place-items-center rounded-full font-display text-lg font-bold ring-4 ring-paper transition-transform group-data-[active]:scale-110 ${
+                  state === "next" ? "border-2 border-line bg-white text-ink-soft" : "bg-indigo text-white"
+                } group-data-[active]:shadow-[0_0_0_4px_rgba(101,99,241,0.25)]`}
               >
-                {num(n, lang)}
+                {num(i + 1, lang)}
               </span>
+              <span className="font-display leading-tight font-semibold group-data-[active]:text-indigo-ink">{tr(r.t)}</span>
               <span
                 className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                   state === "now" ? "bg-honey text-ink" : state === "done" ? "bg-leaf/10 text-leaf-ink" : "bg-line text-ink-soft"
@@ -369,19 +379,112 @@ function Rounds({ c }: { c: Contest }) {
               >
                 {tr(detail.roundState[state])}
               </span>
+              <span aria-hidden className="absolute right-3 bottom-0 left-3 h-[3px] rounded-full bg-indigo opacity-0 group-data-[active]:opacity-100" />
+            </Tabs.Tab>
+          );
+        })}
+      </Tabs.List>
+
+      {detail.rounds.map((r, i) => {
+        const info = roundInfo.list[i];
+        const state = stateOf(i + 1);
+        return (
+          <Tabs.Panel key={i} value={String(i)} className="mt-5 rounded-3xl border border-line bg-white p-5 sm:p-7">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="mr-2 font-display text-2xl font-semibold">
+                {tr(roundInfo.round)} {num(i + 1, lang)}: {tr(r.t)}
+              </h3>
+              <span className="inline-flex items-center gap-1 rounded-full bg-indigo-wash px-2.5 py-0.5 text-sm font-semibold text-indigo-ink">
+                <FormatIcon format={c.format} className="size-3.5" />
+                {tr(formats[c.format].label)}
+              </span>
+              <span className="rounded-full bg-paper px-2.5 py-0.5 text-sm font-semibold text-ink-soft">{tr(roundInfo.judgedHow)}</span>
             </div>
-            <h3 className="mt-3 font-display text-xl font-semibold">{tr(r.t)}</h3>
-            <p className="mt-1 text-ink-soft">{tr(r.d)}</p>
-            {i === 1 && (
-              <p className="mt-3 flex gap-2 rounded-xl bg-indigo-wash p-3 text-sm text-indigo-ink">
-                <HeadphonesIcon className="mt-0.5 size-4 shrink-0" />
-                {tr(detail.clinic)}
-              </p>
-            )}
-          </li>
+            <p className="mt-2 max-w-[65ch] text-ink-soft">{tr(r.d)}</p>
+
+            <div className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_1fr]">
+              <div className="space-y-5">
+                <div>
+                  <p className="text-sm font-semibold text-ink-soft">{tr(roundInfo.submitWhat)}</p>
+                  <p className="mt-1 text-lg font-medium">{tr(info.what)}</p>
+                </div>
+                <div className="flex items-center gap-3 rounded-2xl bg-honey-wash p-4">
+                  <TrophyIcon className="size-6 shrink-0 text-honey-ink" />
+                  <p>
+                    <span className="block text-sm text-honey-ink">{tr(roundInfo.advance)}</span>
+                    <span className="font-display text-xl font-semibold">{tr(info.advance)}</span>
+                  </p>
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-ink-soft">{tr(roundInfo.resources)}</p>
+                  <ul className="mt-2 space-y-2">
+                    {info.resources.map((res, k) => (
+                      <li key={k} className="flex items-center gap-3 rounded-xl border border-line p-3">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-indigo-wash text-indigo-ink">
+                          {res.kind === "video" ? <PlayIcon className="size-4" /> : <BookIcon className="size-4" />}
+                        </span>
+                        <span className="font-medium">{tr(res.t)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {i === 1 && (
+                    <p className="mt-3 flex gap-2 rounded-xl bg-indigo-wash p-3 text-sm text-indigo-ink">
+                      <HeadphonesIcon className="mt-0.5 size-4 shrink-0" />
+                      {tr(detail.clinic)}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div className="space-y-5">
+                <div>
+                  <p className="text-sm font-semibold text-ink-soft">{tr(roundInfo.timeline)}</p>
+                  <ol className="mt-2 space-y-2">
+                    {(
+                      [
+                        [roundInfo.submit, info.submit],
+                        [roundInfo.judging, info.judging],
+                        [roundInfo.results, info.results],
+                      ] as const
+                    ).map(([k, v], j) => (
+                      <li
+                        key={j}
+                        className={`flex items-center gap-3 rounded-xl border-l-4 bg-paper px-3 py-2.5 ${
+                          state === "done" || (state === "now" && j === 0) ? "border-indigo" : "border-line"
+                        }`}
+                      >
+                        <ClockIcon className="size-4 shrink-0 text-indigo-ink" />
+                        <span>
+                          <span className="block text-xs text-ink-soft">{tr(k)}</span>
+                          <span className="font-semibold">{tr(v)}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-ink-soft">{tr(roundInfo.judges)}</p>
+                  <ul className="mt-2 space-y-2">
+                    {info.judges.map((j, k) => (
+                      <li key={k} className="flex items-center gap-3">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-indigo-wash font-display font-bold text-indigo-ink">
+                          {tr(j.name).slice(0, 1)}
+                        </span>
+                        <span>
+                          <span className="block font-semibold">{tr(j.name)}</span>
+                          <span className="block text-sm text-ink-soft">{tr(j.role)}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <p className="mt-5 text-xs text-ink-soft">{tr(roundInfo.sample)}</p>
+          </Tabs.Panel>
         );
       })}
-    </ol>
+    </Tabs.Root>
   );
 }
 

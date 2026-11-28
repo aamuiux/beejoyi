@@ -5,11 +5,12 @@ import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
 import Link from "next/link";
 import { useState } from "react";
-import { ages, childProfiles, detail, num, t, type Contest } from "@/lib/content";
-import { TrophyIcon } from "@/components/icons";
+import { ages, childProfiles, detail, joinFlow as jf, num, t, type Contest } from "@/lib/content";
+import { ClockIcon, TrophyIcon } from "@/components/icons";
+import { PhoneOtp } from "@/components/pages/phone-otp";
 import { useHome } from "@/lib/home-state";
 
-type Step = "who" | "team" | "pay" | "done";
+type Step = "who" | "team" | "pay" | "pending" | "done";
 type Member = { name: string; phone: string };
 
 const BN = "০১২৩৪৫৬৭৮৯";
@@ -27,13 +28,13 @@ export function joinLabel(c: Contest, tr: (l: { bn: string; en: string }) => str
   if (c.fee === 0) return tr(detail.cta.joinFree);
   return lang === "bn" ? `${fee} ${tr(detail.cta.joinPaid)}` : `Pay ${fee} ${tr(detail.cta.joinPaid)}`;
 }
-type Method = "bkash" | "nagad" | "card";
+type Method = "bkash" | "nagad";
 
 const methodStyle: Record<Method, string> = {
   bkash: "bg-[#E2136E] text-white",
   nagad: "bg-[#F6921E] text-white",
-  card: "bg-ink text-white",
 };
+const trxOk = (v: string) => /^[A-Za-z0-9]{8,12}$/.test(v.trim());
 
 export function JoinDialog({
   c,
@@ -44,7 +45,7 @@ export function JoinDialog({
   open: boolean;
   onOpenChange: (o: boolean) => void;
 }) {
-  const { tr, lang } = useHome();
+  const { tr, lang, user, signIn } = useHome();
   const paid = c.fee > 0;
   const fits = (p: (typeof childProfiles)[number]) => c.ages.includes(p.age);
   const firstFit = childProfiles.find(fits)?.id ?? "";
@@ -63,9 +64,17 @@ export function JoinDialog({
   const [tried, setTried] = useState(false);
   const [who, setWho] = useState<string>(firstFit);
   const [method, setMethod] = useState<Method>("bkash");
+  const [pay, setPay] = useState({ sender: "", trx: "" });
+  const [payTried, setPayTried] = useState(false);
+  const [copied, setCopied] = useState(false);
+  // Log in comes first; remember it happened in this dialog so the step count stays steady
+  const [loggedHere, setLoggedHere] = useState(false);
+  const needLogin = !user;
+  const offset = needLogin || loggedHere ? 1 : 0;
 
-  const total = paid ? 3 : 2;
-  const index = step === "who" || step === "team" ? 1 : step === "pay" ? 2 : total;
+  const total = offset + 1 + (paid ? 1 : 0);
+  const index = needLogin ? 1 : step === "who" || step === "team" ? 1 + offset : 2 + offset;
+  const m = tr(detail.join.methods[method]);
 
   // Team form: errors appear only after the first attempt, next to the field that needs fixing.
   const errs = {
@@ -86,7 +95,15 @@ export function JoinDialog({
       open={open}
       onOpenChange={(o) => {
         onOpenChange(o);
-        if (!o) setTimeout(() => (setStep(first), setTried(false)), 200); // reset after the close animation
+        // reset after the close animation
+        if (!o)
+          setTimeout(() => {
+            setStep(first);
+            setTried(false);
+            setPayTried(false);
+            setPay({ sender: "", trx: "" });
+            setLoggedHere(false);
+          }, 200);
       }}
     >
       <Dialog.Portal>
@@ -94,7 +111,7 @@ export function JoinDialog({
         <Dialog.Popup className="fixed inset-x-0 bottom-0 z-50 max-h-[90dvh] overflow-y-auto rounded-t-3xl bg-white p-6 transition-all data-[ending-style]:translate-y-full data-[starting-style]:translate-y-full sm:inset-x-auto sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:w-[28rem] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-3xl sm:data-[ending-style]:translate-y-[-45%] sm:data-[ending-style]:opacity-0 sm:data-[starting-style]:translate-y-[-45%] sm:data-[starting-style]:opacity-0">
           <div className="flex items-start justify-between gap-4">
             <div>
-              {step !== "done" && (
+              {step !== "done" && step !== "pending" && (
                 <p className="text-sm text-ink-soft">
                   {lang === "bn"
                     ? `${tr(detail.join.step)} ${num(index, lang)} / ${num(total, lang)}`
@@ -102,7 +119,17 @@ export function JoinDialog({
                 </p>
               )}
               <Dialog.Title className="font-display text-2xl font-semibold">
-                {step === "who" ? tr(detail.join.title) : step === "team" ? tr(tm.title) : step === "pay" ? tr(detail.join.payTitle) : tr(detail.join.doneTitle)}
+                {needLogin
+                  ? tr(jf.loginTitle)
+                  : step === "who"
+                    ? tr(detail.join.title)
+                    : step === "team"
+                      ? tr(tm.title)
+                      : step === "pay"
+                        ? tr(detail.join.payTitle)
+                        : step === "pending"
+                          ? tr(jf.pendingTitle)
+                          : tr(detail.join.doneTitle)}
               </Dialog.Title>
             </div>
             <Dialog.Close aria-label="Close" className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-indigo-wash">
@@ -112,8 +139,23 @@ export function JoinDialog({
             </Dialog.Close>
           </div>
 
-          {/* Step 1 (debate): register a team of three. Wins go to the whole team. */}
-          {step === "team" && (
+          {/* Step 1: log in, so we know who is joining and whose name goes on the certificate */}
+          {needLogin && (
+            <div className="mt-4">
+              <p className="mb-5 text-ink-soft">{tr(jf.loginBody)}</p>
+              <PhoneOtp
+                idPrefix="join"
+                submitLabel={tr(detail.join.next)}
+                onVerified={(phone) => {
+                  setLoggedHere(true);
+                  signIn({ phone, role: "parent" });
+                }}
+              />
+            </div>
+          )}
+
+          {/* Debate: register a team of three. Wins go to the whole team. */}
+          {!needLogin && step === "team" && (
             <form
               noValidate
               onSubmit={(ev) => {
@@ -190,7 +232,7 @@ export function JoinDialog({
           )}
 
           {/* Step 1: who is joining. Ineligible profiles are disabled with the reason. */}
-          {step === "who" && (
+          {!needLogin && step === "who" && (
             <>
               <RadioGroup value={who} onValueChange={(v) => setWho(v as string)} aria-label={tr(detail.join.title)} className="mt-5 space-y-2.5">
                 {childProfiles.map((p) => {
@@ -237,9 +279,18 @@ export function JoinDialog({
             </>
           )}
 
-          {/* Step 2: payment (paid contests only) */}
-          {step === "pay" && (
-            <>
+          {/* Payment (paid contests only): Send Money by bKash or Nagad, then the TrxID */}
+          {!needLogin && step === "pay" && (
+            <form
+              noValidate
+              onSubmit={(e) => {
+                e.preventDefault();
+                setPayTried(true);
+                if (!phoneOk(pay.sender)) return document.getElementById("pay-sender")?.focus();
+                if (!trxOk(pay.trx)) return document.getElementById("pay-trx")?.focus();
+                setStep("pending");
+              }}
+            >
               <div className="mt-5 flex items-baseline justify-between rounded-2xl bg-paper p-4">
                 <span className="text-ink-soft">
                   {lang === "bn"
@@ -248,42 +299,121 @@ export function JoinDialog({
                 </span>
                 <span className="font-display text-2xl font-semibold">{fee}</span>
               </div>
-              <RadioGroup value={method} onValueChange={(v) => setMethod(v as Method)} className="mt-4 grid grid-cols-3 gap-2.5">
-                {(["bkash", "nagad", "card"] as const).map((m) => (
+
+              <p className="mt-5 font-semibold">{tr(jf.method)}</p>
+              <RadioGroup value={method} onValueChange={(v) => setMethod(v as Method)} aria-label={tr(jf.method)} className="mt-2 grid grid-cols-2 gap-2.5">
+                {(["bkash", "nagad"] as const).map((k) => (
                   <label
-                    key={m}
-                    className="flex min-h-20 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-line p-2 has-[[data-checked]]:border-indigo"
+                    key={k}
+                    className="flex min-h-16 cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-line p-2 has-[[data-checked]]:border-indigo has-[[data-checked]]:bg-indigo-wash"
                   >
-                    <Radio.Root value={m} className="sr-only">
+                    <Radio.Root value={k} className="sr-only">
                       <Radio.Indicator />
                     </Radio.Root>
-                    <span className={`grid h-8 min-w-14 place-items-center rounded-lg px-2 text-sm font-bold ${methodStyle[m]}`}>
-                      {tr(detail.join.methods[m])}
+                    <span className={`grid h-9 min-w-20 place-items-center rounded-lg px-3 font-bold ${methodStyle[k]}`}>
+                      {tr(detail.join.methods[k])}
                     </span>
                   </label>
                 ))}
               </RadioGroup>
+
+              {/* A real sequence, so it is numbered */}
+              <ol className="mt-4 space-y-2.5 rounded-2xl border border-line p-4">
+                {jf.how.map((h, i) => (
+                  <li key={i} className="flex gap-3">
+                    <span className="grid size-7 shrink-0 place-items-center rounded-full bg-indigo text-sm font-bold text-white">{num(i + 1, lang)}</span>
+                    <span className="pt-0.5">{tr(h).replace("{m}", m).replace("{fee}", fee)}</span>
+                  </li>
+                ))}
+                <li className="flex items-center justify-between gap-3 rounded-xl bg-paper p-3">
+                  <span>
+                    <span className="block text-xs text-ink-soft">{tr(jf.numberNote).replace("{m}", m)}</span>
+                    <span className="font-display text-xl font-semibold tracking-wide tabular-nums">{jf.number}</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(jf.number.replace(/\D/g, ""));
+                      } catch {
+                        /* clipboard blocked: the number is still on screen */
+                      }
+                      setCopied(true);
+                      setTimeout(() => setCopied(false), 2000);
+                    }}
+                    className="min-h-11 shrink-0 rounded-full border border-indigo px-4 text-sm font-semibold text-indigo-ink hover:bg-indigo-wash"
+                  >
+                    <span aria-live="polite">{copied ? tr(jf.copied) : tr(jf.copy)}</span>
+                  </button>
+                </li>
+              </ol>
+
+              <div className="mt-4 space-y-3">
+                <Field
+                  id="pay-sender"
+                  label={tr(jf.sender)}
+                  value={pay.sender}
+                  onChange={(v) => setPay((x) => ({ ...x, sender: v }))}
+                  type="tel"
+                  placeholder="01XXXXXXXXX"
+                  error={payTried && !phoneOk(pay.sender) ? tr(jf.errSender) : undefined}
+                />
+                <Field
+                  id="pay-trx"
+                  label={tr(jf.trx)}
+                  hint={tr(jf.trxHint)}
+                  value={pay.trx}
+                  onChange={(v) => setPay((x) => ({ ...x, trx: v.toUpperCase() }))}
+                  error={payTried && !trxOk(pay.trx) ? tr(jf.errTrx) : undefined}
+                />
+              </div>
               <p className="mt-3 text-xs text-ink-soft">{tr(detail.join.mock)}</p>
-              <div className="mt-6 flex gap-3">
+              <div className="mt-5 flex gap-3">
                 <button type="button" onClick={() => setStep(first)} className="min-h-13 rounded-full px-5 font-semibold text-ink-soft hover:text-ink">
                   {tr(detail.join.back)}
                 </button>
-                {/* The amount and method are repeated on the button */}
-                <button
-                  type="button"
-                  onClick={() => setStep("done")}
-                  className="min-h-13 flex-1 rounded-full bg-indigo text-lg font-semibold text-white hover:bg-indigo-ink"
-                >
-                  {lang === "bn"
-                    ? `${tr(detail.join.methods[method])}ে ${fee} ${tr(detail.join.pay)}`
-                    : `${tr(detail.join.pay)} ${fee} with ${tr(detail.join.methods[method])}`}
+                <button type="submit" className="min-h-13 flex-1 rounded-full bg-indigo text-lg font-semibold text-white hover:bg-indigo-ink">
+                  {tr(jf.submit)}
                 </button>
               </div>
-            </>
+            </form>
+          )}
+
+          {/* Paid: the place is held until the payment is verified */}
+          {step === "pending" && (
+            <div className="mt-2 text-center" role="status">
+              <div aria-hidden className="mx-auto my-4 grid size-20 place-items-center rounded-full bg-indigo-wash text-indigo-ink">
+                <ClockIcon className="size-10" />
+              </div>
+              <p className="text-ink-soft">{tr(jf.pendingBody)}</p>
+              <dl className="mt-5 divide-y divide-line rounded-2xl border border-line text-left">
+                {(
+                  [
+                    [jf.rows.who, payer],
+                    [jf.rows.contest, tr(c.title)],
+                    [jf.rows.amount, fee],
+                    [jf.rows.via, m],
+                    [jf.rows.trx, pay.trx.trim()],
+                  ] as const
+                ).map(([k, v], i) => (
+                  <div key={i} className="flex justify-between gap-4 px-4 py-2.5">
+                    <dt className="shrink-0 text-ink-soft">{tr(k)}</dt>
+                    <dd className="text-right font-semibold">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-indigo-wash px-3 py-1 text-sm font-semibold text-indigo-ink">
+                <span className="size-2 animate-pulse rounded-full bg-indigo motion-reduce:animate-none" />
+                {tr(jf.status)}
+              </p>
+              <Dialog.Close className="mt-6 min-h-13 w-full rounded-full bg-indigo text-lg font-semibold text-white hover:bg-indigo-ink">
+                {tr(detail.join.ok)}
+              </Dialog.Close>
+            </div>
           )}
 
           {/* Step 3: celebrate, then exactly one next step (peak-end) */}
-          {step === "done" && (
+          {!needLogin && step === "done" && (
             <div className="mt-2 text-center">
               <div aria-hidden className="mx-auto my-4 grid size-24 place-items-center rounded-full bg-honey text-ink">
                 <TrophyIcon className="size-12" />

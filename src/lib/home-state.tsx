@@ -13,7 +13,13 @@ type HomeState = {
   setCat: (c: CatKey) => void;
   query: string;
   setQuery: (q: string) => void;
+  /** Prototype sign-in: no backend, kept in localStorage so every page agrees. */
+  user: User | null;
+  signIn: (u: User) => void;
+  signOut: () => void;
 };
+
+export type User = { phone: string; role: "parent" | "student"; name?: string };
 
 const Ctx = createContext<HomeState | null>(null);
 
@@ -22,6 +28,7 @@ export function HomeProvider({ children }: { children: React.ReactNode }) {
   const [age, setAgeState] = useState<AgeKey | null>(null);
   const [cat, setCat] = useState<CatKey>("all");
   const [query, setQuery] = useState("");
+  const [user, setUser] = useState<User | null>(null);
 
   // Remember language and age choice between visits.
   useEffect(() => {
@@ -31,6 +38,12 @@ export function HomeProvider({ children }: { children: React.ReactNode }) {
     if (l === "en" || l === "bn") setLangState(l);
     // Only restore ages that still exist (e.g. "uni" was removed).
     if (a && ages.some((x) => x.key === a)) setAgeState(a as AgeKey);
+    try {
+      const u = JSON.parse(localStorage.getItem("bj-user") ?? "null");
+      if (u?.phone) setUser(u);
+    } catch {
+      /* ignore a broken saved session */
+    }
   }, []);
 
   useEffect(() => {
@@ -47,9 +60,18 @@ export function HomeProvider({ children }: { children: React.ReactNode }) {
     else localStorage.removeItem("bj-age");
   };
 
+  const signIn = (u: User) => {
+    setUser(u);
+    localStorage.setItem("bj-user", JSON.stringify(u));
+  };
+  const signOut = () => {
+    setUser(null);
+    localStorage.removeItem("bj-user");
+  };
+
   return (
     <Ctx.Provider
-      value={{ lang, setLang, tr: (s) => s[lang], age, setAge, cat, setCat, query, setQuery }}
+      value={{ lang, setLang, tr: (s) => s[lang], age, setAge, cat, setCat, query, setQuery, user, signIn, signOut }}
     >
       {children}
     </Ctx.Provider>

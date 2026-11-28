@@ -379,7 +379,8 @@ export const t = {
     contests: { bn: "কনটেস্ট", en: "Contests" },
     games: { bn: "গেম", en: "Games" },
     showcase: { bn: "শোকেস", en: "Showcase" },
-    results: { bn: "ফলাফল", en: "Results" },
+    pricing: { bn: "প্রাইসিং", en: "Pricing" },
+    logout: { bn: "লগ আউট", en: "Log out" },
     forInst: { bn: "প্রতিষ্ঠানের জন্য", en: "For institutions" },
     login: { bn: "লগ ইন", en: "Log in" },
     // Account sign-up. Kept distinct from "join a contest" so one label = one action.
@@ -401,6 +402,13 @@ export const t = {
     searchPh: { bn: "আঁকা, কুইজ, আবৃত্তি… খুঁজে দেখো", en: "Search drawing, quiz, recitation…" },
     searchBtn: { bn: "কনটেস্ট খোঁজো", en: "Find contests" },
     iam: { bn: "কার জন্য:", en: "For:" },
+  },
+  mission: {
+    title: { bn: "প্রতিযোগিতায় শেখা, আত্মবিশ্বাসে এগিয়ে চলা", en: "Learn through contests, grow in confidence" },
+    body: {
+      bn: "বিজয়ী-তে প্রি-স্কুল থেকে এইচএসসি পর্যন্ত প্রতিটি শিক্ষার্থী নিজের প্রতিভা দেখানোর মঞ্চ পায়। শেখার কার্ড দিয়ে শুরু, বিচারকদের ১–৭ নম্বর আর মন্তব্যে প্রতি রাউন্ডে উন্নতি, আর শেষে সার্টিফিকেট ও স্কিল স্কোরকার্ড। জিতুক বা না জিতুক, প্রতিটি কনটেস্ট থেকে সে ফেরে নতুন দক্ষতা আর বাড়তি আত্মবিশ্বাস নিয়ে।",
+      en: "On Beejoyi, every student from preschool to HSC gets a stage to show their talent. It starts with a learning card, improves round by round with judges' 1–7 scores and comments, and ends with a certificate and a Skill Scorecard. Win or not, every contest sends them home with new skills and more confidence.",
+    },
   },
   trust: {
     note: { bn: "সংখ্যাগুলো যাচাইয়ের অপেক্ষায় (নমুনা)", en: "Numbers awaiting verification (sample)" },
@@ -492,12 +500,7 @@ export const t = {
   showcase: {
     title: { bn: "বিজয়ীদের কাজ", en: "Winning entries" },
     sub: { bn: "আগের কনটেস্টের সেরা কাজগুলো। (নমুনা; আসল কাজ অভিভাবকের অনুমতি নিয়ে দেখানো হবে)", en: "Top entries from past contests. (Samples; real work shown with parent consent)" },
-    items: [
-      { who: { bn: "আয়েশা, ২য় শ্রেণি", en: "Ayesha, Class 2" }, what: { bn: "চিত্রাঙ্কন: আমার প্রিয় গ্রাম", en: "Drawing: My favourite village" }, place: { bn: "প্রথম", en: "1st" } },
-      { who: { bn: "সামির, ৭ম শ্রেণি", en: "Samir, Class 7" }, what: { bn: "বিজ্ঞান মেলা: সৌর পাম্প", en: "Science fair: Solar pump" }, place: { bn: "প্রথম", en: "1st" } },
-      { who: { bn: "ঋতু, এইচএসসি", en: "Ritu, HSC" }, what: { bn: "গল্প: নদীর ওপারে", en: "Story: Across the river" }, place: { bn: "দ্বিতীয়", en: "2nd" } },
-      { who: { bn: "তাহমিদ, প্রি-স্কুল", en: "Tahmid, Preschool" }, what: { bn: "রঙ করো: সূর্যমুখী", en: "Colouring: Sunflower" }, place: { bn: "বিশেষ পুরস্কার", en: "Special mention" } },
-    ],
+    all: { bn: "সব কাজ দেখো", en: "See all entries" },
   },
   parents: {
     title: { bn: "বাবা-মায়ের জন্য", en: "For parents" },
@@ -559,6 +562,12 @@ export const t = {
   final: {
     title: { bn: "পরের বিজয়ী হতে পারো তুমি", en: "The next winner could be you" },
     sub: { bn: "ফ্রি অ্যাকাউন্ট খোলো, আজই প্রথম কনটেস্টে যোগ দাও।", en: "Create a free account and join your first contest today." },
+    points: [
+      { bn: "যে শেষ করে, সে-ই পায় সার্টিফিকেট", en: "Everyone who finishes gets a certificate" },
+      { bn: "বেশিরভাগ কনটেস্ট ফ্রি", en: "Most contests are free" },
+      { bn: "প্রি-স্কুল থেকে এইচএসসি, সবার জন্য", en: "For everyone, preschool to HSC" },
+    ],
+    alt: { bn: "বিজয়ী মঞ্চের সবার উপরে এক ছাত্রী ট্রফি তুলে ধরেছে, দুই বন্ধু হাততালি দিচ্ছে", en: "A schoolgirl on the top step of a podium holds up a trophy while two friends cheer" },
   },
   footer: {
     tag: { bn: "বাংলাদেশের শিক্ষার্থীদের কনটেস্ট প্ল্যাটফর্ম", en: "The contest platform for students in Bangladesh" },
@@ -1096,4 +1105,434 @@ export const submit = {
       body: { bn: "বিতর্ক হবে লাইভ অনলাইন রাউন্ডে। বিষয় আর সময়সূচি দলের সবার ফোনে এসএমএসে যাবে।", en: "Debates happen in live online rounds. The motion and schedule go to every team member by SMS." },
     },
   },
+} as const;
+
+/* ======================================================================
+ * New pages (27 Nov 2026): showcase, games, pricing, partners, auth,
+ * the join-and-pay flow, and per-round details.
+ * ==================================================================== */
+
+export type Place = "1st" | "2nd" | "3rd" | "special";
+export const places: Record<Place, L> = {
+  "1st": { bn: "প্রথম", en: "1st" },
+  "2nd": { bn: "দ্বিতীয়", en: "2nd" },
+  "3rd": { bn: "তৃতীয়", en: "3rd" },
+  special: { bn: "বিশেষ পুরস্কার", en: "Special mention" },
+};
+
+export type ShowcaseArt =
+  | { bg: string; ink: string; shape: Contest["poster"]["shape"] }
+  | "village"
+  | "pump"
+  | "story"
+  | "sunflower";
+
+/** Winning entries for /showcase. Samples until real, consented work arrives. */
+export const showcaseEntries: {
+  id: string;
+  name: L;
+  cls: L;
+  contest: L;
+  place: Place;
+  cat: Exclude<CatKey, "all">;
+  format: Format;
+  score: number;
+  art: ShowcaseArt;
+}[] = [
+  { id: "s1", name: { bn: "আয়েশা", en: "Ayesha" }, cls: { bn: "২য় শ্রেণি", en: "Class 2" }, contest: { bn: "চিত্রাঙ্কন: আমার প্রিয় গ্রাম", en: "Drawing: My favourite village" }, place: "1st", cat: "art", format: "photo", score: 94, art: "village" },
+  { id: "s2", name: { bn: "সামির", en: "Samir" }, cls: { bn: "৭ম শ্রেণি", en: "Class 7" }, contest: { bn: "বিজ্ঞান মেলা: সৌর পাম্প", en: "Science fair: Solar pump" }, place: "1st", cat: "sci", format: "video", score: 91, art: "pump" },
+  { id: "s3", name: { bn: "ঋতু", en: "Ritu" }, cls: { bn: "এইচএসসি", en: "HSC" }, contest: { bn: "গল্প: নদীর ওপারে", en: "Story: Across the river" }, place: "2nd", cat: "writing", format: "photo", score: 88, art: "story" },
+  { id: "s4", name: { bn: "তাহমিদ", en: "Tahmid" }, cls: { bn: "প্রি-স্কুল", en: "Preschool" }, contest: { bn: "রঙ করো: সূর্যমুখী", en: "Colouring: Sunflower" }, place: "special", cat: "art", format: "photo", score: 82, art: "sunflower" },
+  { id: "s5", name: { bn: "নাবিলা", en: "Nabila" }, cls: { bn: "৯ম শ্রেণি", en: "Class 9" }, contest: { bn: "বিজয় দিবস আবৃত্তি", en: "Victory Day recitation" }, place: "1st", cat: "speech", format: "audio", score: 93, art: { bg: "#FFD3DD", ink: "#99133A", shape: "mic" } },
+  { id: "s6", name: { bn: "আদনান", en: "Adnan" }, cls: { bn: "৫ম শ্রেণি", en: "Class 5" }, contest: { bn: "প্রকৃতির ছবি: পাখি ও ফুল", en: "Nature photos: Birds and flowers" }, place: "2nd", cat: "nature", format: "photo", score: 87, art: { bg: "#CDEBDA", ink: "#1F5A3E", shape: "leaf" } },
+  { id: "s7", name: { bn: "মেহজাবিন", en: "Mehjabin" }, cls: { bn: "৮ম শ্রেণি", en: "Class 8" }, contest: { bn: "ছোটদের গান: দেশের গান", en: "Children's songs: Songs of the land" }, place: "1st", cat: "speech", format: "audio", score: 90, art: { bg: "#DCDBFD", ink: "#4846D2", shape: "note" } },
+  { id: "s8", name: { bn: "রাইয়ান", en: "Rayan" }, cls: { bn: "১০ম শ্রেণি", en: "Class 10" }, contest: { bn: "জুনিয়র সায়েন্স কুইজ", en: "Junior science quiz" }, place: "1st", cat: "sci", format: "quiz", score: 96, art: { bg: "#C9E8F4", ink: "#0B4F5C", shape: "atom" } },
+  { id: "s9", name: { bn: "ফাইজা", en: "Faiza" }, cls: { bn: "৪র্থ শ্রেণি", en: "Class 4" }, contest: { bn: "আমার স্কুল: রচনা", en: "My school: Essay" }, place: "3rd", cat: "writing", format: "photo", score: 84, art: { bg: "#FFE3A1", ink: "#5C4200", shape: "pen" } },
+  { id: "s10", name: { bn: "তানভীর", en: "Tanvir" }, cls: { bn: "এইচএসসি", en: "HSC" }, contest: { bn: "ফুটবল স্কিল ভিডিও", en: "Football skills video" }, place: "2nd", cat: "sports", format: "video", score: 86, art: { bg: "#E8F2EC", ink: "#166B46", shape: "ball" } },
+];
+
+export const showcasePage = {
+  title: { bn: "শোকেস", en: "Showcase" },
+  sub: {
+    bn: "সারা দেশের শিক্ষার্থীদের সেরা কাজ, বিচারকদের নম্বরে বাছাই করা। (নমুনা)",
+    en: "The best work from students across Bangladesh, chosen by judges' scores. (Samples)",
+  },
+  consent: { bn: "প্রতিটি কাজ অভিভাবকের অনুমতি নিয়ে দেখানো হয়।", en: "Every entry is shown with a parent's consent." },
+  featured: { bn: "এই মাসের সেরা", en: "Pick of the month" },
+  judgeNote: { bn: "বিচারকের মন্তব্য", en: "Judge's note" },
+  /** Slider at the top: this month's first-place entries, each with a judge's note. */
+  slides: ["s1", "s2", "s5", "s8", "s7"],
+  notes: {
+    s1: { bn: "“রঙের ব্যবহার সাহসী, আর গ্রামের গল্পটা ছবিতেই বলা হয়ে গেছে। কম্পোজিশনে দারুণ ভারসাম্য।”", en: "“Bold use of colour, and the village tells its own story. Lovely balance in the composition.”" },
+    s2: { bn: "“সমস্যা থেকে সমাধান পর্যন্ত পরিষ্কার ভাবনা। পরীক্ষার ফল ভিডিওতে খুব সহজে বোঝানো হয়েছে।”", en: "“Clear thinking from problem to solution. The test results are explained simply on video.”" },
+    s5: { bn: "“কণ্ঠে আবেগ আর উচ্চারণে যত্ন। শেষ লাইনে বিরতিটা শ্রোতাকে থামিয়ে দেয়।”", en: "“Feeling in the voice and care in every word. The pause before the last line stops the listener.”" },
+    s8: { bn: "“দ্রুত আর নির্ভুল। কঠিন প্রশ্নগুলোতেও যুক্তি দিয়ে উত্তর।”", en: "“Fast and accurate, with reasoning even on the hardest questions.”" },
+    s7: { bn: "“সুর ঠিক রেখে নিজের মতো করে গাওয়া। গানের ভাবটা পুরোটা ধরা পড়েছে।”", en: "“In tune, and sung in her own way. The feeling of the song comes through.”" },
+  } as Record<string, L>,
+  prev: { bn: "আগের কাজ", en: "Previous entry" },
+  next: { bn: "পরের কাজ", en: "Next entry" },
+  goTo: { bn: "কাজ {n}", en: "Entry {n}" },
+  score: { bn: "নম্বর", en: "Score" },
+  count: { bn: "টি কাজ", en: " entries" },
+  empty: { bn: "এই বিষয়ে এখনো কোনো কাজ নেই", en: "No entries in this subject yet" },
+  emptyBtn: { bn: "সব কাজ দেখো", en: "Show all entries" },
+  ctaTitle: { bn: "তোমার কাজও এখানে থাকতে পারে", en: "Your work could be here next" },
+  ctaSub: { bn: "একটা কনটেস্টে যোগ দাও। প্রতিটি কনটেস্টের সেরা কাজগুলো এখানে দেখানো হয়।", en: "Join a contest. The top entries from every contest appear here." },
+} as const;
+
+export const gamesPage = {
+  title: { bn: "গেম", en: "Games" },
+  sub: {
+    bn: "সাইন-আপ ছাড়াই খেলো, দুই মিনিটেই এক রাউন্ড। প্রতি শনিবার লিডারবোর্ড নতুন করে শুরু হয়।",
+    en: "Play without signing up; one round takes two minutes. The leaderboard restarts every Saturday.",
+  },
+  challenge: { bn: "এই সপ্তাহের চ্যালেঞ্জ", en: "This week's challenge" },
+  challengeBody: {
+    bn: "২০৪৮ টাইল বানাও আর সপ্তাহের লিডারবোর্ডে নাম তোলো। সেরা ৩ জন পাবে ডিজিটাল ব্যাজ।",
+    en: "Reach the 2048 tile and get on this week's leaderboard. The top 3 win a digital badge.",
+  },
+  playedToday: { bn: "জন আজ খেলেছে", en: "played today" },
+  minutes: { bn: "মিনিট", en: "min" },
+  skills: {
+    "2048": { bn: "গণনা", en: "Numbers" },
+    gomoku: { bn: "কৌশল", en: "Strategy" },
+    mancala: { bn: "পরিকল্পনা", en: "Planning" },
+    rps: { bn: "দ্রুততা", en: "Speed" },
+  } as Record<string, L>,
+  played: { "2048": 1240, gomoku: 530, mancala: 410, rps: 2210 } as Record<string, number>,
+  length: { "2048": 3, gomoku: 4, mancala: 5, rps: 1 } as Record<string, number>,
+  soonTitle: { bn: "গেমটা খুব শিগগিরই এখানে", en: "This game is coming soon" },
+  soonBody: {
+    bn: "এই প্রোটোটাইপে গেমের স্ক্রিন এখনো তৈরি হয়নি। পরের ধাপে খেলা যাবে।",
+    en: "The game screen isn't built in this prototype yet. It's the next step.",
+  },
+  ok: { bn: "ঠিক আছে", en: "OK" },
+  saveTitle: { bn: "স্কোর সেভ করে লিডারবোর্ডে ওঠো", en: "Save your score and climb the board" },
+  saveBody: { bn: "ফ্রি অ্যাকাউন্টে তোমার সেরা স্কোর মনে থাকে, আর নাম ওঠে সপ্তাহের তালিকায়।", en: "A free account keeps your best score and puts your name on the weekly board." },
+  bridgeTitle: { bn: "খেলতে ভালো লাগে? এবার আসল পুরস্কার জেতো", en: "Enjoy playing? Now win real prizes" },
+  bridgeBody: { bn: "কুইজ কনটেস্টে একই রকম দ্রুত ভাবনা, সাথে সার্টিফিকেট আর পুরস্কার।", en: "Quiz contests use the same quick thinking, with certificates and prizes." },
+  bridgeBtn: { bn: "কনটেস্ট দেখো", en: "See contests" },
+} as const;
+
+export const pricingPage = {
+  title: { bn: "সহজ, স্বচ্ছ দাম", en: "Simple, clear pricing" },
+  sub: {
+    bn: "শিক্ষার্থী আর অভিভাবকদের জন্য বিজয়ী ফ্রি। প্রতিষ্ঠান তার আয়োজনের মাপে প্ল্যান বেছে নেয়।",
+    en: "Beejoyi is free for students and parents. Institutions choose a plan that fits their event.",
+  },
+  tabs: {
+    families: { bn: "শিক্ষার্থী ও অভিভাবক", en: "Students & parents" },
+    institutions: { bn: "প্রতিষ্ঠান", en: "Institutions" },
+  },
+  sample: { bn: "দামগুলো নমুনা; চূড়ান্ত দাম শিগগির জানানো হবে।", en: "Prices are samples; final prices are coming soon." },
+  popular: { bn: "সবচেয়ে বেশি নেওয়া", en: "Most chosen" },
+  families: [
+    {
+      name: { bn: "ফ্রি অ্যাকাউন্ট", en: "Free account" },
+      price: { bn: "৳০", en: "৳0" },
+      unit: { bn: "সবসময়", en: "forever" },
+      d: { bn: "খেলা, শেখা আর ফ্রি কনটেস্টে যোগ দেওয়ার জন্য যা লাগে, সব।", en: "Everything you need to play, learn and join free contests." },
+      points: [
+        { bn: "অ্যাকাউন্ট আর একাধিক সন্তানের প্রোফাইল", en: "An account with several child profiles" },
+        { bn: "সব গেম আর সাপ্তাহিক লিডারবোর্ড", en: "All games and the weekly leaderboard" },
+        { bn: "যেকোনো ফ্রি কনটেস্টে যোগ", en: "Join any free contest" },
+        { bn: "সার্টিফিকেট আর স্কিল স্কোরকার্ড", en: "Certificates and Skill Scorecards" },
+      ],
+      cta: { bn: "ফ্রি সাইন আপ", en: "Sign up free" },
+      href: "/signup",
+    },
+    {
+      name: { bn: "পেইড কনটেস্ট", en: "Paid contests" },
+      price: { bn: "৳৫০–৳৩০০", en: "৳50–৳300" },
+      unit: { bn: "প্রতি এন্ট্রি", en: "per entry" },
+      d: { bn: "কিছু কনটেস্টে ছোট এন্ট্রি ফি থাকে; আয়োজক ঠিক করেন, কার্ডেই লেখা থাকে।", en: "Some contests have a small entry fee, set by the organiser and shown on the card." },
+      points: [
+        { bn: "ফি কনটেস্ট কার্ডেই লেখা, লুকানো খরচ নেই", en: "The fee is on the card; no hidden costs" },
+        { bn: "বিকাশ বা নগদে পেমেন্ট", en: "Pay with bKash or Nagad" },
+        { bn: "আয়োজক বাতিল করলে পুরো টাকা ফেরত", en: "Full refund if the organiser cancels" },
+      ],
+      cta: { bn: "কনটেস্ট দেখো", en: "See contests" },
+      href: "/contests",
+    },
+  ],
+  plans: [
+    {
+      key: "starter",
+      name: { bn: "শুরু", en: "Starter" },
+      price: { bn: "ফ্রি", en: "Free" },
+      unit: { bn: "", en: "" },
+      d: { bn: "প্রথম কনটেস্টটা চালিয়ে দেখুন।", en: "Try your first contest." },
+      points: [
+        { bn: "একসাথে ১টি কনটেস্ট", en: "1 contest at a time" },
+        { bn: "কনটেস্টপ্রতি ১০০ এন্ট্রি পর্যন্ত", en: "Up to 100 entries per contest" },
+        { bn: "তৈরি টেমপ্লেট আর ১–৭ রুব্রিক", en: "Ready templates and 1–7 rubrics" },
+        { bn: "ডিজিটাল সার্টিফিকেট", en: "Digital certificates" },
+      ],
+      cta: { bn: "ফ্রিতে শুরু করুন", en: "Start free" },
+      href: "/signup?as=org",
+    },
+    {
+      key: "school",
+      name: { bn: "স্কুল", en: "School" },
+      price: { bn: "৳২,৪৯৯", en: "৳2,499" },
+      unit: { bn: "/মাস", en: "/month" },
+      d: { bn: "নিয়মিত কনটেস্ট চালানো স্কুল আর ক্লাবের জন্য।", en: "For schools and clubs that run contests often." },
+      points: [
+        { bn: "যত খুশি কনটেস্ট", en: "Unlimited contests" },
+        { bn: "মাসে ২,০০০ এন্ট্রি পর্যন্ত", en: "Up to 2,000 entries a month" },
+        { bn: "একাধিক রাউন্ড আর বিচারক প্যানেল", en: "Multiple rounds and a judge panel" },
+        { bn: "বিকাশ/নগদে এন্ট্রি ফি সংগ্রহ", en: "Collect entry fees by bKash or Nagad" },
+        { bn: "সার্টিফিকেটে আপনার লোগো", en: "Your logo on certificates" },
+      ],
+      cta: { bn: "১৪ দিন ফ্রি চালান", en: "Try free for 14 days" },
+      href: "/signup?as=org",
+    },
+    {
+      key: "enterprise",
+      name: { bn: "বড় আয়োজন", en: "Enterprise" },
+      price: { bn: "আলোচনা সাপেক্ষে", en: "Custom" },
+      unit: { bn: "", en: "" },
+      d: { bn: "শিক্ষা বোর্ড, ব্র্যান্ড আর জাতীয় পর্যায়ের আয়োজনের জন্য।", en: "For education boards, brands and national events." },
+      points: [
+        { bn: "জেলা থেকে জাতীয় পর্যায়ের রাউন্ড", en: "District-to-national rounds" },
+        { bn: "যত খুশি এন্ট্রি", en: "Unlimited entries" },
+        { bn: "সিএসআর ইমপ্যাক্ট রিপোর্ট", en: "CSR impact report" },
+        { bn: "নিজস্ব অ্যাকাউন্ট ম্যানেজার", en: "A dedicated account manager" },
+      ],
+      cta: { bn: "কথা বলুন", en: "Talk to us" },
+      href: "/partners?interest=host#form",
+    },
+  ],
+  faqTitle: { bn: "দাম নিয়ে প্রশ্ন", en: "Pricing questions" },
+  faq: [
+    { q: { bn: "শুরু করতে কি কার্ড লাগবে?", en: "Do I need a card to start?" }, a: { bn: "না। ফ্রি প্ল্যান আর ১৪ দিনের ট্রায়াল কোনো পেমেন্ট তথ্য ছাড়াই শুরু হয়।", en: "No. The free plan and the 14-day trial start without any payment details." } },
+    { q: { bn: "এন্ট্রি ফি-র টাকা কে পায়?", en: "Who receives the entry fees?" }, a: { bn: "আয়োজক। বিজয়ী শুধু ছোট একটা লেনদেন ফি রাখে, যা চুক্তিতে লেখা থাকে।", en: "The organiser. Beejoyi keeps only a small transaction fee, written in the agreement." } },
+    { q: { bn: "পরে কি প্ল্যান বদলানো যাবে?", en: "Can we change plans later?" }, a: { bn: "যেকোনো সময়। বাড়ালে সাথে সাথে চালু হয়, কমালে পরের মাস থেকে।", en: "Any time. Upgrades start at once; downgrades from the next month." } },
+  ],
+} as const;
+
+export type Interest = "sponsor" | "prize" | "learning" | "host";
+export const partnersPage = {
+  title: { bn: "বিজয়ীর পার্টনার হোন", en: "Become a Beejoyi partner" },
+  sub: {
+    bn: "আপনার নামে কনটেস্ট স্পন্সর করুন, আর সারা দেশের শিক্ষার্থীদের শেখায় সত্যিকারের অবদান রাখুন।",
+    en: "Sponsor contests under your name and make a real difference to how students across Bangladesh learn.",
+  },
+  cta: { bn: "পার্টনারশিপ নিয়ে কথা বলুন", en: "Talk about a partnership" },
+  stats: [
+    { n: { bn: "৪২,০০০+", en: "42,000+" }, l: { bn: "শিক্ষার্থী", en: "students" } },
+    { n: { bn: "৬৪", en: "64" }, l: { bn: "জেলায় পৌঁছানো", en: "districts reached" } },
+    { n: { bn: "১২০+", en: "120+" }, l: { bn: "স্কুল ও ক্লাব", en: "schools & clubs" } },
+  ],
+  statsNote: { bn: "সংখ্যাগুলো নমুনা", en: "Numbers are samples" },
+  waysTitle: { bn: "যেভাবে পাশে থাকতে পারেন", en: "Ways to partner" },
+  ways: [
+    { key: "sponsor" as Interest, t: { bn: "সিএসআর স্পন্সর", en: "CSR sponsor" }, d: { bn: "একটা কনটেস্টের খরচ দিন, যাতে সবাই ফ্রিতে অংশ নিতে পারে। আপনার নাম থাকবে কনটেস্ট কার্ড, সার্টিফিকেট আর ফলাফলে।", en: "Fund a contest so everyone can take part free. Your name appears on the contest card, certificates and results." } },
+    { key: "prize" as Interest, t: { bn: "পুরস্কার পার্টনার", en: "Prize partner" }, d: { bn: "বিজয়ীদের জন্য বই, গ্যাজেট বা বৃত্তি দিন। বিজয়ীদের পোস্টে আপনার নাম যাবে।", en: "Give books, gadgets or scholarships to winners. Your name goes on the winners' posts." } },
+    { key: "learning" as Interest, t: { bn: "শেখার পার্টনার", en: "Learning partner" }, d: { bn: "শেখার কার্ড আর মেন্টর ক্লিনিক তৈরি করুন। আপনার বিশেষজ্ঞরা শিক্ষার্থীদের সরাসরি শেখাবেন।", en: "Create learning cards and mentor clinics. Your experts teach students directly." } },
+  ],
+  getTitle: { bn: "আপনি যা পাবেন", en: "What you get" },
+  get: [
+    { bn: "জেলাভিত্তিক অংশগ্রহণের হিসাব", en: "Participation by district" },
+    { bn: "স্কিল স্কোরে শিক্ষার্থীদের উন্নতি", en: "Students' skill score growth" },
+    { bn: "সার্টিফিকেট আর ফলাফলে আপনার নাম", en: "Your name on certificates and results" },
+    { bn: "বোর্ডে দেখানোর মতো সিএসআর রিপোর্ট", en: "A CSR report ready for your board" },
+  ],
+  reportTitle: { bn: "সিএসআর রিপোর্ট (নমুনা)", en: "CSR report (sample)" },
+  reportOf: { bn: "বিজ্ঞান মেলা ২০২৬, আলো ব্যাংকের সৌজন্যে", en: "Science Fair 2026, sponsored by Alo Bank" },
+  report: [
+    { n: { bn: "৩,২১০", en: "3,210" }, l: { bn: "অংশগ্রহণকারী", en: "participants" } },
+    { n: { bn: "৪১", en: "41" }, l: { bn: "জেলা", en: "districts" } },
+    { n: { bn: "+১.৪", en: "+1.4" }, l: { bn: "গড় স্কিল স্কোর বৃদ্ধি (১–৭)", en: "avg. skill score gain (1–7)" } },
+  ],
+  bars: [
+    { l: { bn: "ঢাকা", en: "Dhaka" }, v: 82 },
+    { l: { bn: "চট্টগ্রাম", en: "Chattogram" }, v: 64 },
+    { l: { bn: "রাজশাহী", en: "Rajshahi" }, v: 47 },
+    { l: { bn: "সিলেট", en: "Sylhet" }, v: 38 },
+  ],
+  stepsTitle: { bn: "শুরু থেকে রিপোর্ট পর্যন্ত", en: "From first call to report" },
+  steps: [
+    { t: { bn: "আমাদের লিখুন", en: "Write to us" }, d: { bn: "নিচের ফর্মটা পূরণ করুন।", en: "Fill in the form below." } },
+    { t: { bn: "৩০ মিনিটের কল", en: "A 30-minute call" }, d: { bn: "আপনার লক্ষ্য আর বাজেট বুঝে নিই।", en: "We learn your goals and budget." } },
+    { t: { bn: "কনটেস্ট ডিজাইন", en: "Contest design" }, d: { bn: "বিষয়, বয়স, রাউন্ড আর পুরস্কার ঠিক করি।", en: "We set the topic, ages, rounds and prizes." } },
+    { t: { bn: "লাইভ, তারপর রিপোর্ট", en: "Live, then report" }, d: { bn: "কনটেস্ট চলে, শেষে আপনি রিপোর্ট পান।", en: "The contest runs; you get the report at the end." } },
+  ],
+  form: {
+    title: { bn: "পার্টনারশিপ নিয়ে লিখুন", en: "Write to us about a partnership" },
+    sub: { bn: "১ কার্যদিবসের মধ্যে আমরা ফোন করব।", en: "We'll call you within 1 working day." },
+    name: { bn: "আপনার নাম", en: "Your name" },
+    org: { bn: "প্রতিষ্ঠানের নাম", en: "Organisation" },
+    phone: { bn: "মোবাইল নম্বর", en: "Mobile number" },
+    email: { bn: "ইমেইল (ঐচ্ছিক)", en: "Email (optional)" },
+    interest: { bn: "কী নিয়ে আগ্রহী?", en: "What are you interested in?" },
+    interests: {
+      sponsor: { bn: "সিএসআর স্পন্সর", en: "CSR sponsorship" },
+      prize: { bn: "পুরস্কার দেওয়া", en: "Giving prizes" },
+      learning: { bn: "শেখার কনটেন্ট", en: "Learning content" },
+      host: { bn: "বড় কনটেস্ট আয়োজন", en: "Hosting a large contest" },
+    } as Record<Interest, L>,
+    message: { bn: "আর কিছু জানাতে চান? (ঐচ্ছিক)", en: "Anything else? (optional)" },
+    send: { bn: "পাঠান", en: "Send" },
+    errName: { bn: "আপনার নাম লিখুন।", en: "Please enter your name." },
+    errOrg: { bn: "প্রতিষ্ঠানের নাম লিখুন।", en: "Please enter your organisation." },
+    errPhone: { bn: "১১ সংখ্যার মোবাইল নম্বর দিন (01XXXXXXXXX)।", en: "Enter an 11-digit mobile number (01XXXXXXXXX)." },
+    doneTitle: { bn: "ধন্যবাদ!", en: "Thank you!" },
+    doneBody: { bn: "আপনার বার্তা পেয়েছি। ১ কার্যদিবসের মধ্যে আমরা ফোন করব।", en: "We've got your message and will call you within 1 working day." },
+    again: { bn: "আরেকটা পাঠান", en: "Send another" },
+  },
+} as const;
+
+export const auth = {
+  phone: { bn: "মোবাইল নম্বর", en: "Mobile number" },
+  sendCode: { bn: "কোড পাঠাও", en: "Send code" },
+  codeSent: { bn: "এই নম্বরে ৬ সংখ্যার কোড পাঠানো হয়েছে:", en: "We sent a 6-digit code to" },
+  code: { bn: "৬ সংখ্যার কোড", en: "6-digit code" },
+  change: { bn: "নম্বর বদলাও", en: "Change number" },
+  resendIn: { bn: "{s} সেকেন্ড পরে আবার পাঠানো যাবে", en: "Resend in {s}s" },
+  resend: { bn: "আবার পাঠাও", en: "Resend code" },
+  demo: { bn: "প্রোটোটাইপ: যেকোনো ৬ সংখ্যা দিলেই চলবে।", en: "Prototype: any 6 digits will work." },
+  errPhone: { bn: "১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দাও (01XXXXXXXXX)।", en: "Enter an 11-digit Bangladeshi mobile number (01XXXXXXXXX)." },
+  errCode: { bn: "৬ সংখ্যার কোডটা দাও।", en: "Enter the 6-digit code." },
+  or: { bn: "অথবা", en: "or" },
+  google: { bn: "Google দিয়ে চালিয়ে যাও", en: "Continue with Google" },
+  back: { bn: "পেছনে", en: "Back" },
+  login: {
+    title: { bn: "আবার স্বাগতম", en: "Welcome back" },
+    sub: { bn: "ফোন নম্বর দাও, একটা কোড পাঠাব। পাসওয়ার্ড মনে রাখার ঝামেলা নেই।", en: "Enter your phone number and we'll send a code. No password to remember." },
+    submit: { bn: "লগ ইন", en: "Log in" },
+    noAccount: { bn: "অ্যাকাউন্ট নেই?", en: "New to Beejoyi?" },
+    asideTitle: { bn: "তোমার কনটেস্ট, স্কোরকার্ড আর সার্টিফিকেট অপেক্ষা করছে", en: "Your contests, scorecards and certificates are waiting" },
+  },
+  signup: {
+    title: { bn: "ফ্রি অ্যাকাউন্ট খোলো", en: "Create your free account" },
+    sub: { bn: "দুই মিনিট লাগবে। বাকি তথ্য পরে দিলেও চলবে।", en: "Takes two minutes. Everything else can wait." },
+    whoTitle: { bn: "অ্যাকাউন্টটা কার জন্য?", en: "Who is this account for?" },
+    roles: {
+      parent: { t: { bn: "আমি অভিভাবক", en: "I'm a parent" }, d: { bn: "প্রি-স্কুল থেকে ৫ম শ্রেণি: সন্তানের প্রোফাইল আপনি চালাবেন।", en: "Preschool to Class 5: you manage your child's profile." } },
+      student: { t: { bn: "আমি শিক্ষার্থী", en: "I'm a student" }, d: { bn: "৬ষ্ঠ শ্রেণি থেকে এইচএসসি: নিজের অ্যাকাউন্ট।", en: "Class 6 to HSC: your own account." } },
+      org: { t: { bn: "আমরা প্রতিষ্ঠান", en: "We're an institution" }, d: { bn: "স্কুল, ক্লাব বা ব্র্যান্ড: কনটেস্ট আয়োজন করুন।", en: "School, club or brand: host contests." } },
+    },
+    name: { bn: "তোমার নাম", en: "Your name" },
+    parentName: { bn: "আপনার নাম", en: "Your name" },
+    orgName: { bn: "প্রতিষ্ঠানের নাম", en: "Institution name" },
+    errName: { bn: "নামটা লেখো।", en: "Please enter a name." },
+    next: { bn: "পরের ধাপ", en: "Next" },
+    childTitle: { bn: "প্রথম সন্তানের প্রোফাইল", en: "Your first child's profile" },
+    childSub: { bn: "পরে আরও সন্তান যোগ করা যাবে।", en: "You can add more children later." },
+    childName: { bn: "সন্তানের নাম", en: "Child's name" },
+    childClass: { bn: "শ্রেণি", en: "Class" },
+    errChild: { bn: "সন্তানের নাম লিখুন।", en: "Please enter your child's name." },
+    skip: { bn: "পরে যোগ করব", en: "Add later" },
+    finish: { bn: "অ্যাকাউন্ট খোলো", en: "Create account" },
+    doneTitle: { bn: "অ্যাকাউন্ট তৈরি!", en: "You're all set!" },
+    doneBody: { bn: "এবার প্রথম কনটেস্টটা খুঁজে নাও।", en: "Now find your first contest." },
+    orgDone: { bn: "২৪ ঘণ্টার মধ্যে আমরা যাচাই করে জানাব। ততক্ষণ প্ল্যানগুলো দেখে নিন।", en: "We'll verify you within 24 hours. Meanwhile, look over the plans." },
+    seePlans: { bn: "প্ল্যান দেখুন", en: "See plans" },
+    terms: { bn: "সাইন আপ করে তুমি আমাদের শর্তাবলি আর গোপনীয়তা নীতিতে সম্মত হচ্ছ।", en: "By signing up you agree to our terms and privacy policy." },
+    have: { bn: "অ্যাকাউন্ট আছে?", en: "Already have an account?" },
+    perksTitle: { bn: "ফ্রি অ্যাকাউন্টে যা পাবে", en: "What your free account includes" },
+    perks: [
+      { bn: "সব গেম আর সাপ্তাহিক লিডারবোর্ড", en: "All games and the weekly leaderboard" },
+      { bn: "ফ্রি কনটেস্টে এক ট্যাপে যোগ", en: "Join free contests in one tap" },
+      { bn: "সার্টিফিকেট আর স্কোরকার্ড এক জায়গায়", en: "Certificates and scorecards in one place" },
+      { bn: "একাধিক সন্তানের প্রোফাইল", en: "Profiles for several children" },
+    ],
+    step: { bn: "ধাপ", en: "Step" },
+  },
+} as const;
+
+/** Join-and-pay: log in, pick who's joining, pay by bKash/Nagad Send Money, enter the TrxID, wait for approval. */
+export const joinFlow = {
+  loginTitle: { bn: "আগে লগ ইন করো", en: "Log in first" },
+  loginBody: { bn: "কে যোগ দিচ্ছে আর কার নামে সার্টিফিকেট যাবে, তা মনে রাখতে অ্যাকাউন্ট লাগে।", en: "An account remembers who is joining and whose name goes on the certificate." },
+  method: { bn: "কোন মাধ্যমে পাঠাবে?", en: "How will you pay?" },
+  how: [
+    { bn: "{m} অ্যাপে “সেন্ড মানি” খোলো", en: "Open “Send Money” in the {m} app" },
+    { bn: "নিচের নম্বরে {fee} পাঠাও", en: "Send {fee} to the number below" },
+    { bn: "মেসেজে পাওয়া ট্রানজ্যাকশন আইডি (TrxID) নিচে লেখো", en: "Enter the transaction ID (TrxID) from the confirmation message" },
+  ],
+  number: "01712-345678",
+  numberNote: { bn: "বিজয়ীর {m} নম্বর (নমুনা)", en: "Beejoyi's {m} number (sample)" },
+  copy: { bn: "কপি", en: "Copy" },
+  copied: { bn: "কপি হয়েছে", en: "Copied" },
+  sender: { bn: "যে নম্বর থেকে পাঠিয়েছ", en: "The number you sent from" },
+  trx: { bn: "ট্রানজ্যাকশন আইডি (TrxID)", en: "Transaction ID (TrxID)" },
+  trxHint: { bn: "যেমন: 9C7A1B2D3E", en: "For example: 9C7A1B2D3E" },
+  errTrx: { bn: "সঠিক TrxID দাও: ৮–১২ অক্ষর, ইংরেজি বর্ণ আর সংখ্যা।", en: "Enter a valid TrxID: 8–12 letters and numbers." },
+  errSender: { bn: "১১ সংখ্যার মোবাইল নম্বর দাও।", en: "Enter an 11-digit mobile number." },
+  submit: { bn: "জমা দাও", en: "Submit" },
+  pendingTitle: { bn: "অনুমোদনের অপেক্ষায়", en: "Waiting for approval" },
+  pendingBody: {
+    bn: "পেমেন্ট যাচাই হলেই যোগদান নিশ্চিত হবে, সাধারণত ২–৬ ঘণ্টার মধ্যে। নিশ্চিত হলে এসএমএস পাবে।",
+    en: "Your place is confirmed once we verify the payment, usually within 2–6 hours. You'll get an SMS.",
+  },
+  status: { bn: "যাচাই চলছে", en: "Being verified" },
+  rows: {
+    who: { bn: "কে যোগ দিচ্ছে", en: "Joining" },
+    contest: { bn: "কনটেস্ট", en: "Contest" },
+    amount: { bn: "পরিমাণ", en: "Amount" },
+    via: { bn: "মাধ্যম", en: "Paid with" },
+    trx: { bn: "TrxID", en: "TrxID" },
+  },
+} as const;
+
+/** Per-round details for multi-round contests (sample dates and judges). */
+export const roundInfo = {
+  round: { bn: "রাউন্ড", en: "Round" },
+  submit: { bn: "জমার সময়", en: "Submissions" },
+  judging: { bn: "বিচারের সময়", en: "Judging" },
+  results: { bn: "ফলাফল", en: "Results" },
+  advance: { bn: "পরের ধাপে যাবে", en: "Moves on" },
+  judgedHow: { bn: "বিচারকরা ১–৭ রুব্রিকে নম্বর দেবেন, নাম না দেখে", en: "Judges score on the 1–7 rubric, with names hidden" },
+  resources: { bn: "শেখার উপকরণ", en: "Learning resources" },
+  judges: { bn: "বিচারক", en: "Judges" },
+  submitWhat: { bn: "কী জমা দেবে", en: "What to submit" },
+  timeline: { bn: "সময়সূচি", en: "Timeline" },
+  sample: { bn: "তারিখ আর বিচারকের নাম নমুনা", en: "Dates and judges are samples" },
+  list: [
+    {
+      submit: { bn: "৩–৯ ডিসেম্বর", en: "3–9 Dec" },
+      judging: { bn: "১০–১২ ডিসেম্বর", en: "10–12 Dec" },
+      results: { bn: "১৩ ডিসেম্বর", en: "13 Dec" },
+      advance: { bn: "সেরা ৫০ জন", en: "Top 50" },
+      what: { bn: "প্রথম ভাবনা বা স্কেচ, সাথে ৩ লাইনের ব্যাখ্যা", en: "A first idea or sketch, with a 3-line explanation" },
+      resources: [
+        { kind: "card", t: { bn: "৩ মিনিটের শেখার কার্ড", en: "3-minute learning card" } },
+        { kind: "video", t: { bn: "ভিডিও: প্রশ্ন থেকে ভাবনা (৮ মিনিট)", en: "Video: From question to idea (8 min)" } },
+      ],
+      judges: [
+        { name: { bn: "নাসরিন আক্তার", en: "Nasrin Akter" }, role: { bn: "শিল্পী ও শিক্ষক", en: "Artist and teacher" } },
+        { name: { bn: "তারেক হাসান", en: "Tareq Hasan" }, role: { bn: "কিউরেটর", en: "Curator" } },
+      ],
+    },
+    {
+      submit: { bn: "১৫–২২ ডিসেম্বর", en: "15–22 Dec" },
+      judging: { bn: "২৩–২৬ ডিসেম্বর", en: "23–26 Dec" },
+      results: { bn: "২৭ ডিসেম্বর", en: "27 Dec" },
+      advance: { bn: "সেরা ১০ জন", en: "Top 10" },
+      what: { bn: "উন্নত কাজ, আর কী বদলালে তার ১৫০–৩০০ শব্দের নোট", en: "Improved work, plus a 150–300 word note on what you changed" },
+      resources: [
+        { kind: "video", t: { bn: "রেকর্ড করা মেন্টর ক্লিনিক (২০ মিনিট)", en: "Recorded mentor clinic (20 min)" } },
+        { kind: "card", t: { bn: "তোমার ১–৭ ফিডব্যাক আর মন্তব্য", en: "Your 1–7 feedback and comments" } },
+      ],
+      judges: [
+        { name: { bn: "নাসরিন আক্তার", en: "Nasrin Akter" }, role: { bn: "শিল্পী ও শিক্ষক", en: "Artist and teacher" } },
+        { name: { bn: "ফারহানা ইসলাম", en: "Farhana Islam" }, role: { bn: "চারুকলা শিক্ষক", en: "Fine arts teacher" } },
+      ],
+    },
+    {
+      submit: { bn: "২৯ ডিসেম্বর – ৪ জানুয়ারি", en: "29 Dec – 4 Jan" },
+      judging: { bn: "৫–৭ জানুয়ারি", en: "5–7 Jan" },
+      results: { bn: "৯ জানুয়ারি", en: "9 Jan" },
+      advance: { bn: "বিজয়ী ঘোষণা", en: "Winners announced" },
+      what: { bn: "চূড়ান্ত কাজ, আর কাজের পেছনের ভাবনা", en: "Final work and the thinking behind it" },
+      resources: [{ kind: "card", t: { bn: "ফাইনালের চেকলিস্ট", en: "Finale checklist" } }],
+      judges: [
+        { name: { bn: "নাসরিন আক্তার", en: "Nasrin Akter" }, role: { bn: "শিল্পী ও শিক্ষক", en: "Artist and teacher" } },
+        { name: { bn: "তারেক হাসান", en: "Tareq Hasan" }, role: { bn: "কিউরেটর", en: "Curator" } },
+        { name: { bn: "ফারহানা ইসলাম", en: "Farhana Islam" }, role: { bn: "চারুকলা শিক্ষক", en: "Fine arts teacher" } },
+      ],
+    },
+  ],
 } as const;

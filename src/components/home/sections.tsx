@@ -3,28 +3,65 @@
 import { Accordion } from "@base-ui/react/accordion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { leaderboard, num, t } from "@/lib/content";
-import { CheckIcon, ClockIcon, LockIcon } from "@/components/icons";
+import { leaderboard, num, showcaseEntries, t, type L } from "@/lib/content";
+import { BookIcon, CheckIcon, ClockIcon, LockIcon, ScorecardIcon, TeamIcon, TrophyIcon } from "@/components/icons";
 import { useHome } from "@/lib/home-state";
 import { LangToggle, Logo } from "./site-header";
-import { CertificateArt, JoinArt, SubmitArt } from "./step-art";
+import { CertificateArt, JoinArt, SubmitArt, WinnerArt } from "./step-art";
+import { WinnerCard } from "./winner-card";
 
 /* ---------- Trust strip ---------- */
+/** Why Beejoyi exists, in one headline and one paragraph, right under the hero. */
+export function MissionSection() {
+  const { tr } = useHome();
+  return (
+    <section aria-labelledby="mission-title" className="relative overflow-hidden bg-white pt-16 pb-10 sm:pt-20 sm:pb-12">
+      {/* hand-drawn doodles at the edges, purely decorative */}
+      <svg aria-hidden viewBox="0 0 80 180" className="pointer-events-none absolute top-10 -left-2 hidden w-16 sm:block lg:w-20">
+        <path d="M76 6 C 30 0, 50 50, 30 70 S 0 110, 30 130 S 40 172, 4 176" fill="none" stroke="#1F8A5B" strokeWidth="4" strokeLinecap="round" strokeDasharray="1 0" opacity="0.7" />
+      </svg>
+      <svg aria-hidden viewBox="0 0 60 60" className="pointer-events-none absolute top-8 -right-3 hidden w-14 rotate-12 sm:block lg:w-16">
+        <path d="M30 4 L37 21 L56 22 L41 34 L46 53 L30 42 L14 53 L19 34 L4 22 L23 21Z" fill="#DCDBFD" stroke="#6563F1" strokeWidth="3" strokeLinejoin="round" />
+      </svg>
+      <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
+        <h2 id="mission-title" className="display text-balance text-4xl font-bold text-indigo-ink sm:text-5xl">
+          {tr(t.mission.title)}
+        </h2>
+        <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-ink/80 sm:text-xl">{tr(t.mission.body)}</p>
+      </div>
+    </section>
+  );
+}
+
+/** The mission's proof: four number cards in the same white band, so they read as one story. */
+const trustStyle = [
+  { bg: "bg-indigo-wash", chip: "bg-indigo text-white", Icon: TeamIcon },
+  { bg: "bg-[#E8F2EC]", chip: "bg-leaf-ink text-white", Icon: ScorecardIcon },
+  { bg: "bg-[#FDE3E9]", chip: "bg-[#99133A] text-white", Icon: BookIcon },
+  { bg: "bg-honey-wash", chip: "bg-honey text-ink", Icon: TrophyIcon },
+];
+
 export function TrustStrip() {
   const { tr, lang } = useHome();
   return (
-    <section aria-label="Beejoyi in numbers" className="border-y border-line bg-white">
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-        <dl className="grid grid-cols-2 gap-6 md:grid-cols-4">
-          {t.trust.items.map((s) => (
-            <div key={s.nEn}>
-              <dt className="sr-only">{tr(s.label)}</dt>
-              <dd className="display text-3xl font-bold sm:text-4xl">{lang === "bn" ? s.n : s.nEn}</dd>
-              <dd className="text-ink-soft">{tr(s.label)}</dd>
-            </div>
-          ))}
+    <section aria-label="Beejoyi in numbers" className="bg-white pb-16 sm:pb-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <dl className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
+          {t.trust.items.map((s, i) => {
+            const { bg, chip, Icon } = trustStyle[i % trustStyle.length];
+            return (
+              <div key={s.nEn} className={`flex flex-col rounded-3xl p-5 sm:p-6 ${bg}`}>
+                <span className={`grid size-11 place-items-center rounded-2xl ${chip}`}>
+                  <Icon className="size-5" />
+                </span>
+                <dt className="sr-only">{tr(s.label)}</dt>
+                <dd className="display mt-4 text-2xl font-bold whitespace-nowrap sm:mt-5 sm:text-4xl">{lang === "bn" ? s.n : s.nEn}</dd>
+                <dd className="mt-1 text-ink/75">{tr(s.label)}</dd>
+              </div>
+            );
+          })}
         </dl>
-        <p className="mt-4 text-xs text-ink-soft">{tr(t.trust.note)}</p>
+        <p className="mt-4 text-center text-xs text-ink-soft">{tr(t.trust.note)}</p>
       </div>
     </section>
   );
@@ -130,7 +167,7 @@ function NoteLink({ down }: { down: boolean }) {
 }
 
 /* ---------- Games: each tile is a tiny render of the game itself ---------- */
-function GameArt({ k }: { k: string }) {
+export function GameArt({ k }: { k: string }) {
   if (k === "2048")
     return (
       <div className="grid grid-cols-3 gap-1.5" aria-hidden>
@@ -254,62 +291,27 @@ export function GamesSection() {
 }
 
 /* ---------- Showcase ---------- */
-const frames = ["#FFF4D6", "#ECEBFE", "#E8F2EC", "#FDE3E9"];
-const art = [
-  // village
-  <svg key="a" viewBox="0 0 120 90" className="h-full w-full" aria-hidden>
-    <circle cx="94" cy="20" r="10" fill="#FFC329" />
-    <path d="M0 70 Q30 56 60 66 T120 62 V90 H0Z" fill="#7CC59A" />
-    <path d="M22 66 V46 L36 34 L50 46 V66Z" fill="#C8133F" />
-    <rect x="31" y="52" width="9" height="14" fill="#1E1E2E" />
-    <path d="M70 66 V40 M62 48 Q70 30 78 48" stroke="#1F5A3E" strokeWidth="4" fill="none" />
-  </svg>,
-  // solar pump
-  <svg key="b" viewBox="0 0 120 90" className="h-full w-full" aria-hidden>
-    <rect x="20" y="20" width="44" height="28" rx="3" fill="#6563F1" transform="rotate(-12 42 34)" />
-    <path d="M30 26 L52 22 M28 36 L56 30" stroke="#fff" strokeWidth="2" />
-    <path d="M44 50 V74 H80 V56" stroke="#1E1E2E" strokeWidth="5" fill="none" />
-    <path d="M80 56 q6 10 0 14 q-6 -4 0 -14" fill="#4DA3FF" />
-    <circle cx="98" cy="18" r="9" fill="#FFC329" />
-  </svg>,
-  // story page
-  <svg key="c" viewBox="0 0 120 90" className="h-full w-full" aria-hidden>
-    <rect x="24" y="10" width="72" height="72" rx="4" fill="#fff" stroke="#1F5A3E" strokeWidth="3" />
-    {[24, 34, 44, 54, 64].map((y) => (
-      <path key={y} d={`M34 ${y} H${y === 64 ? 66 : 86}`} stroke="#1F5A3E" strokeWidth="3" strokeLinecap="round" />
-    ))}
-  </svg>,
-  // sunflower
-  <svg key="d" viewBox="0 0 120 90" className="h-full w-full" aria-hidden>
-    <path d="M60 50 V88" stroke="#1F8A5B" strokeWidth="5" />
-    <path d="M60 72 Q44 62 40 72 Q50 80 60 72" fill="#1F8A5B" />
-    {Array.from({ length: 12 }).map((_, i) => (
-      <ellipse key={i} cx="60" cy="24" rx="6" ry="14" fill="#FFC329" transform={`rotate(${i * 30} 60 38)`} />
-    ))}
-    <circle cx="60" cy="38" r="11" fill="#6B4D00" />
-  </svg>,
-];
-
 export function ShowcaseSection() {
   const { tr } = useHome();
   return (
     <section id="showcase" className="scroll-mt-20 bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <h2 className="display text-4xl font-bold sm:text-5xl">{tr(t.showcase.title)}</h2>
-        <p className="mt-2 max-w-2xl text-ink-soft">{tr(t.showcase.sub)}</p>
-        <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-4">
-          {t.showcase.items.map((s, i) => (
-            <li key={i}>
-              <figure>
-                <div className="rounded-sm border-[10px] border-white p-4 shadow-[0_2px_0_#e3e2f0,0_18px_30px_-18px_rgba(30,30,46,0.5)] outline outline-1 outline-line" style={{ background: frames[i] }}>
-                  <div className="aspect-[4/3]">{art[i]}</div>
-                </div>
-                <figcaption className="mt-4">
-                  <span className="inline-block rounded-full bg-honey px-2.5 py-0.5 text-xs font-bold text-ink">{tr(s.place)}</span>
-                  <p className="mt-2 font-semibold">{tr(s.who)}</p>
-                  <p className="text-sm text-ink-soft">{tr(s.what)}</p>
-                </figcaption>
-              </figure>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="display text-4xl font-bold sm:text-5xl">{tr(t.showcase.title)}</h2>
+            <p className="mt-2 max-w-2xl text-ink-soft">{tr(t.showcase.sub)}</p>
+          </div>
+          <Link
+            href="/showcase"
+            className="inline-flex min-h-12 items-center rounded-full border-2 border-indigo px-6 font-semibold text-indigo-ink hover:bg-indigo-wash"
+          >
+            {tr(t.showcase.all)}
+          </Link>
+        </div>
+        <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+          {showcaseEntries.slice(0, 4).map((e) => (
+            <li key={e.id}>
+              <WinnerCard e={e} />
             </li>
           ))}
         </ul>
@@ -369,9 +371,9 @@ export function ParentsSection() {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <a href="#signup" className="inline-flex min-h-13 items-center rounded-full bg-leaf-ink px-7 text-lg font-semibold text-white hover:bg-[#10543a]">
+            <Link href="/signup?as=parent" className="inline-flex min-h-13 items-center rounded-full bg-leaf-ink px-7 text-lg font-semibold text-white hover:bg-[#10543a]">
               {tr(t.parents.cta)}
-            </a>
+            </Link>
             <a href="#faq" className="min-h-11 content-center font-semibold text-leaf-ink underline underline-offset-4">
               {tr(t.parents.faq)}
             </a>
@@ -426,9 +428,9 @@ export function B2BBand() {
                 </li>
               ))}
             </ul>
-            <a href="#institutions" className="mt-8 inline-flex min-h-12 items-center rounded-full bg-indigo px-6 font-semibold text-white hover:bg-indigo-ink">
+            <Link href="/pricing?for=institutions" className="mt-8 inline-flex min-h-12 items-center rounded-full bg-indigo px-6 font-semibold text-white hover:bg-indigo-ink">
               {tr(t.b2b.inst.cta)}
-            </a>
+            </Link>
           </div>
 
           <div className="rounded-3xl border border-white/20 p-7 sm:p-9">
@@ -441,9 +443,9 @@ export function B2BBand() {
                 </li>
               ))}
             </ul>
-            <a href="#partners" className="mt-8 inline-flex min-h-12 items-center rounded-full bg-honey px-6 font-semibold text-ink hover:bg-[#ffb800]">
+            <Link href="/partners" className="mt-8 inline-flex min-h-12 items-center rounded-full bg-honey px-6 font-semibold text-ink hover:bg-[#ffb800]">
               {tr(t.b2b.brand.cta)}
-            </a>
+            </Link>
           </div>
         </div>
       </div>
@@ -457,40 +459,78 @@ export function FaqSection() {
   return (
     <section id="faq" className="scroll-mt-20 py-16 sm:py-20">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_2fr]">
-        <h2 className="display text-4xl font-bold sm:text-5xl">{tr(t.faq.title)}</h2>
-        <Accordion.Root className="divide-y divide-line border-y border-line">
-          {t.faq.items.map((f, i) => (
-            <Accordion.Item key={i}>
-              <Accordion.Header>
-                <Accordion.Trigger className="group flex w-full items-center justify-between gap-6 py-5 text-left font-display text-xl font-semibold">
-                  {tr(f.q)}
-                  <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-indigo-wash text-indigo-ink transition-transform group-data-[panel-open]:rotate-45">
-                    +
-                  </span>
-                </Accordion.Trigger>
-              </Accordion.Header>
-              <Accordion.Panel className="h-[var(--accordion-panel-height)] overflow-hidden transition-[height] duration-200 data-[ending-style]:h-0 data-[starting-style]:h-0">
-                <p className="max-w-2xl pb-5 text-ink-soft">{tr(f.a)}</p>
-              </Accordion.Panel>
-            </Accordion.Item>
-          ))}
-        </Accordion.Root>
+        {/* The heading stays in view while you read down the questions (desktop) */}
+        <h2 className="display self-start text-4xl font-bold sm:text-5xl lg:sticky lg:top-24">{tr(t.faq.title)}</h2>
+        <FaqList items={t.faq.items} />
       </div>
     </section>
   );
 }
 
-/* ---------- Final CTA + footer ---------- */
-export function FinalCta() {
+/**
+ * Questions as separate cards; the open one is highlighted so you always see where you are.
+ * The first starts open, so the pattern is obvious at a glance.
+ */
+export function FaqList({ items }: { items: readonly { q: L; a: L }[] }) {
   const { tr } = useHome();
   return (
+    <Accordion.Root defaultValue={[0]} className="space-y-3">
+      {items.map((f, i) => (
+        <Accordion.Item
+          key={i}
+          value={i}
+          className="rounded-2xl border border-line bg-white transition-colors hover:border-indigo/40 data-[open]:border-indigo data-[open]:bg-indigo-wash"
+        >
+          <Accordion.Header>
+            <Accordion.Trigger className="group flex w-full items-center justify-between gap-6 px-5 py-5 text-left font-display text-xl font-semibold sm:px-6">
+              {tr(f.q)}
+              <span
+                aria-hidden
+                className="grid size-9 shrink-0 place-items-center rounded-full bg-indigo-wash text-lg text-indigo-ink transition-transform group-data-[panel-open]:rotate-45 group-data-[panel-open]:bg-indigo group-data-[panel-open]:text-white"
+              >
+                +
+              </span>
+            </Accordion.Trigger>
+          </Accordion.Header>
+          <Accordion.Panel className="h-[var(--accordion-panel-height)] overflow-hidden transition-[height] duration-200 data-[ending-style]:h-0 data-[starting-style]:h-0">
+            <p className="max-w-2xl px-5 pb-5 text-ink/80 sm:px-6">{tr(f.a)}</p>
+          </Accordion.Panel>
+        </Accordion.Item>
+      ))}
+    </Accordion.Root>
+  );
+}
+
+/* ---------- Final CTA + footer ---------- */
+export function FinalCta() {
+  const { tr, lang } = useHome();
+  return (
     <section id="join" className="px-4 pb-16 sm:px-6">
-      <div className="mx-auto max-w-7xl rounded-[2rem] bg-honey px-6 py-14 text-center sm:py-20">
-        <h2 className="display text-4xl font-bold sm:text-6xl">{tr(t.final.title)}</h2>
-        <p className="mx-auto mt-4 max-w-md text-lg text-ink/80">{tr(t.final.sub)}</p>
-        <a href="#signup" className="mt-8 inline-flex min-h-14 items-center rounded-full bg-ink px-8 text-lg font-semibold text-white hover:bg-night">
-          {tr(t.nav.join)}
-        </a>
+      {/* A winner on the podium on the left: "you could be next" as a picture */}
+      <div className="mx-auto grid max-w-7xl overflow-hidden rounded-[2rem] bg-honey lg:grid-cols-[1.1fr_1fr]">
+        <div className="relative aspect-[6/5] bg-indigo px-4 pt-6 lg:aspect-auto lg:min-h-[30rem] lg:px-8 lg:pt-10">
+          <WinnerArt label={tr(t.final.alt)} places={[num(1, lang), num(2, lang), num(3, lang)]} />
+        </div>
+        <div className="flex flex-col justify-center px-6 py-12 sm:px-12 sm:py-16">
+          <h2 className="display text-4xl font-bold sm:text-6xl">{tr(t.final.title)}</h2>
+          <p className="mt-4 max-w-md text-lg text-ink/80">{tr(t.final.sub)}</p>
+          <ul className="mt-6 space-y-2 text-ink/90">
+            {t.final.points.map((pt, i) => (
+              <li key={i} className="flex items-center gap-2.5 font-medium">
+                <span className="grid size-6 shrink-0 place-items-center rounded-full bg-ink text-honey">
+                  <CheckIcon className="size-3.5" />
+                </span>
+                {tr(pt)}
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/signup"
+            className="mt-8 inline-flex min-h-14 items-center self-start rounded-full bg-ink px-8 text-lg font-semibold text-white hover:bg-night"
+          >
+            {tr(t.nav.join)}
+          </Link>
+        </div>
       </div>
     </section>
   );
@@ -547,8 +587,8 @@ export function MobileTabBar() {
   const items = [
     { href: "/", label: t.nav.home, d: "M4 11l8-7 8 7v9h-5v-6H9v6H4z" },
     { href: "/contests", label: t.nav.contests, d: "M8 4h8v4a4 4 0 0 1-8 0V4Zm-3 1h3v2a3 3 0 0 1-3-2Zm14 0h-3v2a3 3 0 0 0 3-2ZM12 12v5m-4 3h8" },
-    { href: "/#games", label: t.nav.games, d: "M6 8h12a3 3 0 0 1 3 3v3a3 3 0 0 1-5 2l-1-1H9l-1 1a3 3 0 0 1-5-2v-3a3 3 0 0 1 3-3Zm2 3v3m-1.5-1.5h3M16 12h.01M18 14h.01" },
-    { href: "#login", label: t.nav.profile, d: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" },
+    { href: "/games", label: t.nav.games, d: "M6 8h12a3 3 0 0 1 3 3v3a3 3 0 0 1-5 2l-1-1H9l-1 1a3 3 0 0 1-5-2v-3a3 3 0 0 1 3-3Zm2 3v3m-1.5-1.5h3M16 12h.01M18 14h.01" },
+    { href: "/login", label: t.nav.profile, d: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" },
   ];
   return (
     <nav aria-label="Quick" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">

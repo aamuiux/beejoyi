@@ -44,13 +44,13 @@ export function LangToggle({ dark = false }: { dark?: boolean }) {
 
 const navItems = [
   { href: "/contests", label: t.nav.contests },
-  { href: "/#games", label: t.nav.games },
-  { href: "/#showcase", label: t.nav.showcase },
-  { href: "/contests?status=ended", label: t.nav.results },
+  { href: "/games", label: t.nav.games },
+  { href: "/showcase", label: t.nav.showcase },
+  { href: "/pricing", label: t.nav.pricing },
 ];
 
 export function SiteHeader() {
-  const { tr } = useHome();
+  const { tr, user, signOut } = useHome();
   const pathname = usePathname();
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-paper/85 backdrop-blur-md">
@@ -74,7 +74,7 @@ export function SiteHeader() {
 
         <div className="ml-auto flex items-center gap-2 sm:gap-3">
           <Link
-            href="/#for-institutions"
+            href="/pricing?for=institutions"
             className="hidden rounded-full border border-ink/15 px-3.5 py-2 text-sm font-semibold text-night hover:border-night md:inline-flex"
           >
             {tr(t.nav.forInst)}
@@ -82,15 +82,36 @@ export function SiteHeader() {
           <div className="hidden sm:block">
             <LangToggle />
           </div>
-          <a href="#login" className="hidden px-2 py-2 font-medium text-ink hover:text-indigo-ink sm:inline">
-            {tr(t.nav.login)}
-          </a>
-          <a
-            href="#join"
-            className="inline-flex min-h-11 items-center rounded-full bg-indigo px-5 font-semibold text-white hover:bg-indigo-ink"
-          >
-            {tr(t.nav.join)}
-          </a>
+          {user ? (
+            // Prototype session: show who is signed in, with a way out
+            <div className="flex items-center gap-2">
+              <span className="grid size-10 place-items-center rounded-full bg-indigo-wash font-display text-lg font-bold text-indigo-ink" title={user.phone}>
+                {user.name ? (
+                  user.name.slice(0, 1)
+                ) : (
+                  <svg viewBox="0 0 24 24" className="size-5" aria-hidden>
+                    <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  </svg>
+                )}
+                <span className="sr-only">{user.phone}</span>
+              </span>
+              <button type="button" onClick={signOut} className="hidden min-h-11 px-2 font-medium text-ink-soft hover:text-ink sm:inline">
+                {tr(t.nav.logout)}
+              </button>
+            </div>
+          ) : (
+            <>
+              <Link href="/login" className="hidden px-2 py-2 font-medium text-ink hover:text-indigo-ink sm:inline">
+                {tr(t.nav.login)}
+              </Link>
+              <Link
+                href="/signup"
+                className="inline-flex min-h-11 items-center rounded-full bg-indigo px-5 font-semibold text-white hover:bg-indigo-ink"
+              >
+                {tr(t.nav.join)}
+              </Link>
+            </>
+          )}
           <MobileMenu />
         </div>
       </div>
@@ -126,10 +147,10 @@ function MobileMenu() {
               {tr(n.label)}
             </Dialog.Close>
           ))}
-          <Dialog.Close render={<Link href="/#for-institutions" />} className="rounded-xl px-3 py-3 text-lg font-semibold text-night hover:bg-indigo-wash">
+          <Dialog.Close render={<Link href="/pricing?for=institutions" />} className="rounded-xl px-3 py-3 text-lg font-semibold text-night hover:bg-indigo-wash">
             {tr(t.nav.forInst)}
           </Dialog.Close>
-          <Dialog.Close render={<a href="#login" />} className="rounded-xl px-3 py-3 text-lg font-medium hover:bg-indigo-wash">
+          <Dialog.Close render={<Link href="/login" />} className="rounded-xl px-3 py-3 text-lg font-medium hover:bg-indigo-wash">
             {tr(t.nav.login)}
           </Dialog.Close>
           <div className="mt-auto">

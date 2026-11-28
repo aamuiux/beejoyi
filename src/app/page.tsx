@@ -6,6 +6,7 @@ import {
   FinalCta,
   GamesSection,
   HowItWorks,
+  MissionSection,
   ParentsSection,
   ShowcaseSection,
   TrustStrip,
@@ -16,6 +17,7 @@ export default function Home() {
   return (
     <main>
       <Hero />
+      <MissionSection />
       <TrustStrip />
       <ContestsSection />
       <HowItWorks />

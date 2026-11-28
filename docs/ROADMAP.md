@@ -1,6 +1,6 @@
 # Beejoyi redesign roadmap
 
-Last updated: 26 Nov 2026
+Last updated: 28 Nov 2026
 
 ## Done ✅
 
@@ -10,6 +10,11 @@ Last updated: 26 Nov 2026
 | 2 | Contest listing | `/contests` | [contests-page-strategy.md](contests-page-strategy.md) |
 | 3 | Contest detail + join flow | `/contests/[id]` | [contest-detail-strategy.md](contest-detail-strategy.md) |
 | 4 | Entry submission | `/contests/[id]/submit` | [submission-strategy.md](submission-strategy.md) |
+| 5 | Showcase | `/showcase` | [new-pages-strategy.md](new-pages-strategy.md) |
+| 6 | Games (page; game screens still to build) | `/games` | [new-pages-strategy.md](new-pages-strategy.md) |
+| 7 | Pricing (families + institutions) | `/pricing` | [new-pages-strategy.md](new-pages-strategy.md) |
+| 8 | Become a partner | `/partners` | [new-pages-strategy.md](new-pages-strategy.md) |
+| 9 | Sign up / log in (phone + code) | `/signup`, `/login` | [new-pages-strategy.md](new-pages-strategy.md) |
 
 The student journey works end to end: **discover → filter → read → join (pay) → submit → receipt.**
 
@@ -27,6 +32,12 @@ Since then (26 Nov 2026):
   - Free contests name their CSR sponsor.
   - Emoji icons are replaced with drawn SVG icons.
 
+Since then (28 Nov 2026):
+- **Menu:** Contests · Games · Showcase · Pricing ("Results" removed).
+- **Join flow:** log in first, then pick who's joining, then (paid) bKash or Nagad Send Money + TrxID, then "waiting for approval".
+- **Multi-round contests:** a round stepper with a full panel per round (timeline, who moves on, resources, judges).
+- **Homepage:** a winner illustration in the final call to action; FAQ questions as cards with the open one highlighted and a sticky heading.
+
 ## Next, in this order ⏭️
 
 Each step closes a loop the previous pages already point to. Placeholder buttons in the prototype mark where they connect.
@@ -40,7 +51,7 @@ Why next: "নতুন প্রোফাইল যোগ করো", "পর�
 - Payments and receipts (bKash/Nagad), reminders set.
 - Empty state for a brand-new parent: "প্রথম কনটেস্ট খুঁজুন".
 
-### 6. Sign up / log in: `/signup`, `/login`
+### 6. ~~Sign up / log in~~ ✅ done 28 Nov (real OTP + accounts still needed)
 - Phone number + OTP first (most parents don't use email), Google as an option.
 - Ask "who is this account for?" → **parent** (then add the first child) or **student (13+)**.
 - Ask for as little as possible; everything else is collected later (**Tesler's law**).
@@ -49,15 +60,15 @@ Why next: "নতুন প্রোফাইল যোগ করো", "পর�
 - Winners, scores, the child's own score and rubric feedback.
 - A public certificate verification page (schools and parents verify by link or QR).
 
-### 8. Games: `/games` + one playable game screen
+### 8. Games: `/games` page ✅ done 28 Nov; **one playable game screen still to build**
 - Game tiles, weekly leaderboard, the "save your score → sign up" moment, and the end screen that leads to a real contest.
 
-### 9. For institutions (B2B landing) + pricing: `/for-institutions`, `/pricing`
+### 9. Pricing ✅ done 28 Nov (`/pricing?for=institutions`); a fuller B2B landing can follow
 **Move this up to #5 if an investor or brand pitch is soon.**
 - Built from the brochure: the problem (Google Forms + spreadsheets chaos), how it works in 4 steps, benefits, pricing tiers, a "Try free, approved in 24 h" call to action, and a demo request.
 - Proof: verified numbers, school logos, a case study.
 
-### 10. Brands and sponsors: `/partners`
+### 10. ~~Brands and sponsors: `/partners`~~ ✅ done 28 Nov
 - Sponsorship packages, reach numbers, CSR impact report sample, contact form.
 
 ### 11. Organiser Studio (B2B app): `/studio`
