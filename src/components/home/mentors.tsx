@@ -240,7 +240,7 @@ export function TestimonialsSection() {
                 </p>
               </figcaption>
             </div>
-            <StoryThumb q={q} />
+            <StoryImage q={q} />
           </figure>
         </div>
 
@@ -268,46 +268,14 @@ export function TestimonialsSection() {
   );
 }
 
-/** The story's cover: illustration, caption and a play button (the video itself comes later). */
-function StoryThumb({ q }: { q: (typeof testimonials)[number] }) {
+/** A picture of the family behind the quote: no video, no extra click. */
+function StoryImage({ q }: { q: (typeof testimonials)[number] }) {
   const { tr } = useHome();
   return (
-    <Dialog.Root>
-      <Dialog.Trigger
-        aria-label={`${tr(ts.watch)}: ${tr(q.story)}`}
-        className="group relative block aspect-video w-full overflow-hidden rounded-2xl text-left outline-none focus-visible:ring-4 focus-visible:ring-indigo/40"
-        style={{ background: q.tone.bg }}
-      >
-        {/* people on the right, play on the left, caption along the bottom: nothing covers a face */}
-        <span className="absolute inset-y-0 right-0 w-[62%]">
-          <FamilyArt tone={q.tone} label="" />
-        </span>
-        <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/85 via-night/40 to-transparent px-4 pt-8 pb-3">
-          <span className="block max-w-[70%] font-display text-base leading-snug font-bold text-white sm:text-lg">{tr(q.story)}</span>
-        </span>
-        <span className="absolute top-[40%] left-[20%] grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-indigo text-white shadow-lg ring-4 ring-white/60 transition-transform group-hover:scale-110">
-          <svg viewBox="0 0 24 24" className="ml-0.5 size-6" aria-hidden>
-            <path d="M8 5v14l11-7z" fill="currentColor" />
-          </svg>
-        </span>
-      </Dialog.Trigger>
-      <Dialog.Portal>
-        <Dialog.Backdrop className="fixed inset-0 z-50 bg-ink/60 transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
-        <Dialog.Popup className="fixed top-1/2 left-1/2 z-50 w-[min(34rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-3xl bg-white transition-all data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0">
-          <div className="aspect-video" style={{ background: q.tone.bg }}>
-            <FamilyArt tone={q.tone} label="" />
-          </div>
-          <div className="p-6">
-            <Dialog.Title className="font-display text-xl font-semibold">{tr(q.story)}</Dialog.Title>
-            <Dialog.Description className="mt-2 text-ink/85">“{tr(q.quote)}”</Dialog.Description>
-            <p className="mt-3 text-sm font-semibold">
-              {tr(q.name)} · {tr(q.rel)}
-            </p>
-            <p className="mt-3 text-sm text-ink-soft">{tr(ts.videoSoon)}</p>
-            <Dialog.Close className="mt-5 min-h-12 w-full rounded-full bg-indigo font-semibold text-white hover:bg-indigo-ink">{tr(ts.close)}</Dialog.Close>
-          </div>
-        </Dialog.Popup>
-      </Dialog.Portal>
-    </Dialog.Root>
+    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl sm:aspect-video" style={{ background: q.tone.bg }}>
+      <div className="absolute inset-x-[12%] -bottom-[6%] top-[4%]">
+        <FamilyArt tone={q.tone} label={`${tr(q.name)}, ${tr(q.child)}`} />
+      </div>
+    </div>
   );
 }

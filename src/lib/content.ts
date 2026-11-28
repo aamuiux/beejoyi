@@ -2171,14 +2171,13 @@ export const mentorsSection = {
   all_: { bn: "সব", en: "All" },
 } as const;
 
-export const testimonials: { quote: L; short: L; story: L; name: L; rel: L; child: L; tone: { bg: string; adult: string; kid: string } }[] = [
+export const testimonials: { quote: L; short: L; name: L; rel: L; child: L; tone: { bg: string; adult: string; kid: string } }[] = [
   {
     quote: {
       bn: "আমার মেয়ে আগে ছবি আঁকত শুধু খাতার পেছনে। বিজয়ীর কনটেস্টে প্রথমবার বিচারকের মন্তব্য পেয়ে এখন প্রতিদিন আঁকে, আর নিজেই বলে কোথায় আরও ভালো করতে হবে। সার্টিফিকেট পেয়ে ওর আত্মবিশ্বাস অনেক বেড়েছে।",
       en: "My daughter used to draw only at the back of her exercise books. After her first judge's comments on Beejoyi she draws every day, and tells me herself what to improve. The certificate gave her so much confidence.",
     },
     short: { bn: "বিচারকের মন্তব্য পেয়ে আমার মেয়ে এখন প্রতিদিন আঁকে, আর নিজেই বলে কোথায় আরও ভালো করতে হবে।", en: "After the judges' comments my daughter draws every day, and tells me herself what to improve." },
-    story: { bn: "খাতার পেছন থেকে প্রথম সার্টিফিকেট: আয়েশার গল্প", en: "From the back of an exercise book to a first certificate: Ayesha's story" },
     name: { bn: "শাহানা পারভীন", en: "Shahana Parvin" },
     rel: { bn: "মা", en: "Mother" },
     child: { bn: "শিক্ষার্থী: আয়েশা, ২য় শ্রেণি", en: "Student: Ayesha, Class 2" },
@@ -2190,7 +2189,6 @@ export const testimonials: { quote: L; short: L; story: L; name: L; rel: L; chil
       en: "I was nervous when my son signed up for debate. After three online rounds with his team he's no longer afraid to ask questions in class. From paying the fee to the results, everything happened on my phone.",
     },
     short: { bn: "তিন রাউন্ড বিতর্কের পর আমার ছেলে এখন ক্লাসে প্রশ্ন করতে আর ভয় পায় না।", en: "After three rounds of debate, my son is no longer afraid to ask questions in class." },
-    story: { bn: "ভয় থেকে মঞ্চে: আরিয়ানের বিতর্কের গল্প", en: "From nerves to the stage: Ariyan's debate story" },
     name: { bn: "রেজাউল করিম", en: "Rezaul Karim" },
     rel: { bn: "বাবা", en: "Father" },
     child: { bn: "শিক্ষার্থী: আরিয়ান, ৮ম শ্রেণি", en: "Student: Ariyan, Class 8" },
@@ -2202,7 +2200,6 @@ export const testimonials: { quote: L; short: L; story: L; name: L; rel: L; chil
       en: "Both my children's profiles are on one account, and I can see every deadline in one place. Best of all is the scorecard: win or not, they know what to do next time.",
     },
     short: { bn: "জিতুক বা না জিতুক, স্কোরকার্ড দেখে ওরা জানে পরের বার কী করতে হবে।", en: "Win or not, the scorecard shows them what to do next time." },
-    story: { bn: "এক অ্যাকাউন্টে দুই সন্তান: রাফি আর তাসনিমের গল্প", en: "Two children, one account: Rafi and Tasnim's story" },
     name: { bn: "নাজমা বেগম", en: "Nazma Begum" },
     rel: { bn: "মা", en: "Mother" },
     child: { bn: "শিক্ষার্থী: রাফি ও তাসনিম", en: "Students: Rafi and Tasnim" },
@@ -2223,9 +2220,6 @@ export const testimonialsSection = {
     { key: "safe", t: { bn: "অভিভাবকের নিয়ন্ত্রণে নিরাপদ", en: "Safe, with parents in control" } },
     { key: "free", t: { bn: "বেশিরভাগ কনটেস্ট ফ্রি", en: "Most contests are free" } },
   ],
-  watch: { bn: "গল্পটা দেখো", en: "Watch the story" },
-  videoSoon: { bn: "ভিডিওটা শিগগিরই যোগ হবে (প্রোটোটাইপ)।", en: "The video is coming soon (prototype)." },
-  close: { bn: "বন্ধ করো", en: "Close" },
   prev: { bn: "আগের মন্তব্য", en: "Previous quote" },
   next: { bn: "পরের মন্তব্য", en: "Next quote" },
   goTo: { bn: "মন্তব্য {n}", en: "Quote {n}" },
