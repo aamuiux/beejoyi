@@ -1171,6 +1171,8 @@ export const showcasePage = {
   prev: { bn: "আগের কাজ", en: "Previous entry" },
   next: { bn: "পরের কাজ", en: "Next entry" },
   goTo: { bn: "কাজ {n}", en: "Entry {n}" },
+  pause: { bn: "স্লাইড থামাও", en: "Pause slides" },
+  play: { bn: "স্লাইড চালাও", en: "Play slides" },
   score: { bn: "নম্বর", en: "Score" },
   count: { bn: "টি কাজ", en: " entries" },
   empty: { bn: "এই বিষয়ে এখনো কোনো কাজ নেই", en: "No entries in this subject yet" },
@@ -1394,7 +1396,8 @@ export const auth = {
   errPhone: { bn: "১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দাও (01XXXXXXXXX)।", en: "Enter an 11-digit Bangladeshi mobile number (01XXXXXXXXX)." },
   errCode: { bn: "৬ সংখ্যার কোডটা দাও।", en: "Enter the 6-digit code." },
   or: { bn: "অথবা", en: "or" },
-  google: { bn: "Google দিয়ে চালিয়ে যাও", en: "Continue with Google" },
+  google: { bn: "Google দিয়ে", en: "Google" },
+  facebook: { bn: "Facebook দিয়ে", en: "Facebook" },
   back: { bn: "পেছনে", en: "Back" },
   login: {
     title: { bn: "আবার স্বাগতম", en: "Welcome back" },
@@ -1534,4 +1537,483 @@ export const roundInfo = {
       ],
     },
   ],
+} as const;
+
+/* ======================================================================
+ * Student profile: /me (sample data until accounts are real)
+ * ==================================================================== */
+
+export type ProfileTab = "overview" | "certificates" | "personal" | "academic" | "account";
+export type Result = "winner" | "finalist" | "participant";
+
+/** Every contest the student finished; each one earns a certificate. Samples. */
+export const myCertificates: { contest: string; date: L; result: Result; place?: Place; score: number; code: string }[] = [
+  { contest: "c18", date: { bn: "২০ নভেম্বর ২০২৬", en: "20 Nov 2026" }, result: "winner", place: "1st", score: 92, code: "BJ-C18-4821" },
+  { contest: "c16", date: { bn: "২ নভেম্বর ২০২৬", en: "2 Nov 2026" }, result: "finalist", score: 84, code: "BJ-C16-1907" },
+  { contest: "c14", date: { bn: "২১ ফেব্রুয়ারি ২০২৬", en: "21 Feb 2026" }, result: "winner", place: "3rd", score: 88, code: "BJ-C14-3360" },
+  { contest: "c17", date: { bn: "১৫ জানুয়ারি ২০২৬", en: "15 Jan 2026" }, result: "participant", score: 71, code: "BJ-C17-0528" },
+  { contest: "c15", date: { bn: "১০ আগস্ট ২০২৫", en: "10 Aug 2025" }, result: "participant", score: 66, code: "BJ-C15-7714" },
+];
+
+export const districts: L[] = [
+  { bn: "ঢাকা", en: "Dhaka" },
+  { bn: "চট্টগ্রাম", en: "Chattogram" },
+  { bn: "রাজশাহী", en: "Rajshahi" },
+  { bn: "খুলনা", en: "Khulna" },
+  { bn: "সিলেট", en: "Sylhet" },
+  { bn: "বরিশাল", en: "Barishal" },
+  { bn: "রংপুর", en: "Rangpur" },
+  { bn: "ময়মনসিংহ", en: "Mymensingh" },
+  { bn: "কুমিল্লা", en: "Cumilla" },
+  { bn: "বগুড়া", en: "Bogura" },
+];
+
+export const classes: L[] = [
+  { bn: "৬ষ্ঠ শ্রেণি", en: "Class 6" },
+  { bn: "৭ম শ্রেণি", en: "Class 7" },
+  { bn: "৮ম শ্রেণি", en: "Class 8" },
+  { bn: "৯ম শ্রেণি", en: "Class 9" },
+  { bn: "১০ম শ্রেণি", en: "Class 10" },
+  { bn: "এইচএসসি ১ম বর্ষ", en: "HSC 1st year" },
+  { bn: "এইচএসসি ২য় বর্ষ", en: "HSC 2nd year" },
+];
+
+export const profilePage = {
+  sample: { bn: "নমুনা প্রোফাইল", en: "Sample profile" },
+  signInTitle: { bn: "তোমার প্রোফাইল দেখতে লগ ইন করো", en: "Log in to see your profile" },
+  signInBody: { bn: "সার্টিফিকেট, স্কোরকার্ড আর অ্যাকাউন্টের সব তথ্য এক জায়গায়।", en: "Your certificates, scorecards and account, all in one place." },
+  tabs: {
+    overview: { bn: "সারসংক্ষেপ", en: "Overview" },
+    certificates: { bn: "সার্টিফিকেট", en: "Certificates" },
+    personal: { bn: "ব্যক্তিগত তথ্য", en: "Personal info" },
+    academic: { bn: "শিক্ষা", en: "Academic" },
+    account: { bn: "অ্যাকাউন্ট ও নিরাপত্তা", en: "Account & security" },
+  } as Record<ProfileTab, L>,
+  hello: { bn: "হ্যালো,", en: "Hi," },
+  memberSince: { bn: "সদস্য: জানুয়ারি ২০২৫ থেকে", en: "Member since January 2025" },
+  completion: {
+    title: { bn: "প্রোফাইল সম্পূর্ণ", en: "Profile complete" },
+    done: { bn: "দারুণ! প্রোফাইল পুরোপুরি সম্পূর্ণ।", en: "Great! Your profile is complete." },
+    why: { bn: "সম্পূর্ণ প্রোফাইলে সার্টিফিকেটে সঠিক নাম-স্কুল যায়, আর তোমার বয়সের কনটেস্টগুলো আগে দেখায়।", en: "A complete profile puts the right name and school on certificates and shows contests for your age first." },
+    next: { bn: "বাকি আছে", en: "Still to add" },
+  },
+  missing: {
+    photo: { bn: "প্রোফাইল ছবি যোগ করো", en: "Add a profile photo" },
+    email: { bn: "ইমেইল যোগ করো", en: "Add your email" },
+    dob: { bn: "জন্মতারিখ দাও", en: "Add your date of birth" },
+    district: { bn: "জেলা বেছে নাও", en: "Choose your district" },
+    school: { bn: "স্কুলের নাম দাও", en: "Add your school" },
+    interests: { bn: "পছন্দের বিষয় বেছে নাও", en: "Pick your favourite subjects" },
+    guardian: { bn: "অভিভাবকের ফোন নম্বর দাও", en: "Add a guardian's phone" },
+    password: { bn: "পাসওয়ার্ড সেট করো", en: "Set a password" },
+  } as Record<string, L>,
+  stats: {
+    contests: { bn: "কনটেস্টে অংশ", en: "Contests finished" },
+    certificates: { bn: "সার্টিফিকেট", en: "Certificates" },
+    awards: { bn: "পুরস্কার", en: "Awards" },
+    best: { bn: "সেরা নম্বর", en: "Best score" },
+  },
+  recent: { bn: "সাম্প্রতিক সার্টিফিকেট", en: "Recent certificates" },
+  seeAll: { bn: "সব সার্টিফিকেট দেখো", en: "See all certificates" },
+  quick: { bn: "দ্রুত কাজ", en: "Quick actions" },
+  findContest: { bn: "নতুন কনটেস্ট খোঁজো", en: "Find a new contest" },
+  certs: {
+    sub: { bn: "যে কনটেস্ট শেষ করেছ, প্রতিটির জন্য একটা সার্টিফিকেট আর স্কিল স্কোরকার্ড।", en: "One certificate and Skill Scorecard for every contest you finished." },
+    all: { bn: "সব", en: "All" },
+    results: {
+      winner: { bn: "বিজয়ী", en: "Winner" },
+      finalist: { bn: "ফাইনালিস্ট", en: "Finalist" },
+      participant: { bn: "অংশগ্রহণ", en: "Participation" },
+    } as Record<Result, L>,
+    of: { bn: "সার্টিফিকেট:", en: "Certificate of" },
+    score: { bn: "নম্বর", en: "Score" },
+    code: { bn: "যাচাই কোড", en: "Verify code" },
+    download: { bn: "ডাউনলোড (PDF)", en: "Download (PDF)" },
+    downloaded: { bn: "ডাউনলোড শুরু হয়েছে (নমুনা)", en: "Download started (sample)" },
+    share: { bn: "লিংক কপি", en: "Copy link" },
+    copied: { bn: "কপি হয়েছে", en: "Copied" },
+    scorecard: { bn: "স্কোরকার্ড দেখো", en: "View scorecard" },
+    close: { bn: "বন্ধ করো", en: "Close" },
+    empty: { bn: "এখনো কোনো সার্টিফিকেট নেই", en: "No certificates yet" },
+    emptyBody: { bn: "প্রথম কনটেস্টটা শেষ করলেই এখানে সার্টিফিকেট আসবে।", en: "Finish your first contest and your certificate will appear here." },
+  },
+  edit: { bn: "সম্পাদনা", en: "Edit" },
+  save: { bn: "সংরক্ষণ করো", en: "Save" },
+  cancel: { bn: "বাতিল", en: "Cancel" },
+  saved: { bn: "সংরক্ষিত হয়েছে", en: "Saved" },
+  notSet: { bn: "দেওয়া হয়নি", en: "Not added" },
+  optional: { bn: "(ঐচ্ছিক)", en: "(optional)" },
+  personal: {
+    sub: { bn: "সার্টিফিকেটে এই নামই ছাপা হবে।", en: "This is the name printed on your certificates." },
+    photo: { bn: "প্রোফাইল ছবি", en: "Profile photo" },
+    upload: { bn: "ছবি বদলাও", en: "Change photo" },
+    remove: { bn: "সরাও", en: "Remove" },
+    photoHint: { bn: "JPG বা PNG, ৫ MB পর্যন্ত", en: "JPG or PNG, up to 5 MB" },
+    name: { bn: "পুরো নাম", en: "Full name" },
+    dob: { bn: "জন্মতারিখ", en: "Date of birth" },
+    gender: { bn: "লিঙ্গ", en: "Gender" },
+    genders: { girl: { bn: "মেয়ে", en: "Girl" }, boy: { bn: "ছেলে", en: "Boy" }, other: { bn: "বলতে চাই না", en: "Prefer not to say" } } as Record<string, L>,
+    district: { bn: "জেলা", en: "District" },
+    email: { bn: "ইমেইল", en: "Email" },
+    guardian: { bn: "অভিভাবকের ফোন", en: "Guardian's phone" },
+    guardianHint: { bn: "ফলাফল আর জরুরি খবর অভিভাবককেও জানানো হবে।", en: "Results and important news also go to your guardian." },
+    errName: { bn: "নামটা লেখো।", en: "Please enter your name." },
+    errEmail: { bn: "সঠিক ইমেইল দাও, যেমন name@email.com", en: "Enter a valid email, like name@email.com" },
+    errPhone: { bn: "১১ সংখ্যার মোবাইল নম্বর দাও।", en: "Enter an 11-digit mobile number." },
+  },
+  academic: {
+    sub: { bn: "এ তথ্য দিয়ে তোমার শ্রেণির কনটেস্টগুলো আগে দেখাই।", en: "We use this to show contests for your class first." },
+    school: { bn: "স্কুল / কলেজ", en: "School / college" },
+    cls: { bn: "শ্রেণি", en: "Class" },
+    group: { bn: "বিভাগ", en: "Group" },
+    groups: { science: { bn: "বিজ্ঞান", en: "Science" }, humanities: { bn: "মানবিক", en: "Humanities" }, business: { bn: "ব্যবসায় শিক্ষা", en: "Business studies" } } as Record<string, L>,
+    groupHint: { bn: "৯ম শ্রেণি থেকে", en: "From Class 9" },
+    roll: { bn: "রোল নম্বর", en: "Roll number" },
+    interests: { bn: "পছন্দের বিষয়", en: "Favourite subjects" },
+    interestsHint: { bn: "একাধিক বেছে নিতে পারো।", en: "Pick as many as you like." },
+    errSchool: { bn: "স্কুল বা কলেজের নাম লেখো।", en: "Please enter your school or college." },
+  },
+  account: {
+    phone: { bn: "লগ ইনের ফোন নম্বর", en: "Login phone number" },
+    changePhone: { bn: "নম্বর বদলাও", en: "Change number" },
+    newPhone: { bn: "নতুন ফোন নম্বর", en: "New phone number" },
+    phoneChanged: { bn: "ফোন নম্বর বদলানো হয়েছে", en: "Phone number changed" },
+    password: { bn: "পাসওয়ার্ড", en: "Password" },
+    passwordNone: { bn: "এখনো পাসওয়ার্ড নেই; তুমি ফোনের কোড দিয়ে লগ ইন করো।", en: "No password yet; you log in with a code sent to your phone." },
+    passwordSet: { bn: "পাসওয়ার্ড সেট করা আছে। শেষ বদলানো: আজ", en: "Password is set. Last changed: today" },
+    setPassword: { bn: "পাসওয়ার্ড সেট করো", en: "Set a password" },
+    changePassword: { bn: "পাসওয়ার্ড বদলাও", en: "Change password" },
+    current: { bn: "বর্তমান পাসওয়ার্ড", en: "Current password" },
+    next: { bn: "নতুন পাসওয়ার্ড", en: "New password" },
+    confirm: { bn: "নতুন পাসওয়ার্ড আবার লেখো", en: "Confirm new password" },
+    show: { bn: "দেখাও", en: "Show" },
+    hide: { bn: "লুকাও", en: "Hide" },
+    rules: [
+      { bn: "কমপক্ষে ৮ অক্ষর", en: "At least 8 characters" },
+      { bn: "অন্তত একটা সংখ্যা", en: "At least one number" },
+      { bn: "অন্তত একটা বড় হাতের অক্ষর", en: "At least one capital letter" },
+    ],
+    errCurrent: { bn: "বর্তমান পাসওয়ার্ডটা লেখো।", en: "Enter your current password." },
+    errRules: { bn: "নতুন পাসওয়ার্ড উপরের সব শর্ত মানছে না।", en: "The new password doesn't meet all the rules above." },
+    errMatch: { bn: "দুটো পাসওয়ার্ড মেলেনি।", en: "The two passwords don't match." },
+    passwordSaved: { bn: "পাসওয়ার্ড সংরক্ষিত হয়েছে", en: "Password saved" },
+    notify: { bn: "নোটিফিকেশন", en: "Notifications" },
+    notifyItems: {
+      deadline: { bn: "জমার শেষ সময়ের আগে মনে করিয়ে দাও", en: "Remind me before submission deadlines" },
+      results: { bn: "ফলাফল প্রকাশ হলে জানাও", en: "Tell me when results are out" },
+      newContests: { bn: "আমার শ্রেণির নতুন কনটেস্ট", en: "New contests for my class" },
+    } as Record<string, L>,
+    via: { bn: "এসএমএস আর ইমেইলে", en: "By SMS and email" },
+    language: { bn: "ভাষা", en: "Language" },
+    logout: { bn: "লগ আউট", en: "Log out" },
+    danger: { bn: "অ্যাকাউন্ট মুছে ফেলা", en: "Delete account" },
+    dangerBody: { bn: "সব সার্টিফিকেট আর স্কোরকার্ড স্থায়ীভাবে মুছে যাবে। এটা আর ফেরানো যাবে না।", en: "All certificates and scorecards will be permanently deleted. This can't be undone." },
+    deleteBtn: { bn: "অ্যাকাউন্ট মুছে ফেলো", en: "Delete my account" },
+    deleteConfirm: { bn: "নিশ্চিত করতে নিচে লেখো: মুছে ফেলো", en: "To confirm, type: DELETE" },
+    deleteWord: { bn: "মুছে ফেলো", en: "DELETE" },
+    deleteFinal: { bn: "স্থায়ীভাবে মুছে ফেলো", en: "Delete permanently" },
+    deleteNote: { bn: "প্রোটোটাইপ: আসলে কিছু মোছা হবে না, শুধু লগ আউট হবে।", en: "Prototype: nothing is actually deleted; you'll just be logged out." },
+  },
+} as const;
+
+/* ======================================================================
+ * Signed-in area: avatar menu, My Activities, My Submissions,
+ * Invitations and Beejoyi Studio (sample data)
+ * ==================================================================== */
+
+export const accountMenu = {
+  open: { bn: "অ্যাকাউন্ট মেনু", en: "Account menu" },
+  studio: { bn: "বিজয়ী স্টুডিও", en: "Beejoyi Studio" },
+  studioSub: { bn: "তোমার আয়োজন সামলাও", en: "Manage your activities" },
+  activities: { bn: "আমার অ্যাক্টিভিটি", en: "My Activities" },
+  submissions: { bn: "আমার জমা", en: "My Submissions" },
+  invitations: { bn: "আমন্ত্রণ", en: "Invitations" },
+  profile: { bn: "প্রোফাইল", en: "Profile" },
+  signOut: { bn: "সাইন আউট", en: "Sign out" },
+  guest: { bn: "বিজয়ী সদস্য", en: "Beejoyi member" },
+} as const;
+
+/* ---------- My Activities ---------- */
+export type ActivityStatus = "payment" | "submit" | "submitted" | "quiz" | "upcoming" | "completed";
+export const myActivities: { contest: string; status: ActivityStatus; result?: Result; place?: Place; trx?: string }[] = [
+  { contest: "c4", status: "submit" },
+  { contest: "c5", status: "payment", trx: "9C7A1B2D3E" },
+  { contest: "c3", status: "quiz" },
+  { contest: "c2", status: "submitted" },
+  { contest: "c13", status: "upcoming" },
+  { contest: "c18", status: "completed", result: "winner", place: "1st" },
+  { contest: "c16", status: "completed", result: "finalist" },
+  { contest: "c14", status: "completed", result: "winner", place: "3rd" },
+  { contest: "c17", status: "completed", result: "participant" },
+  { contest: "c15", status: "completed", result: "participant" },
+];
+
+export const activitiesPage = {
+  title: { bn: "আমার অ্যাক্টিভিটি", en: "My Activities" },
+  sub: { bn: "যে কনটেস্টে যোগ দিয়েছ, প্রতিটির পরের কাজটা এখানে।", en: "Every contest you've joined, with what to do next." },
+  needs: { bn: "তোমার কাজ বাকি", en: "Needs you" },
+  tabs: {
+    ongoing: { bn: "চলছে", en: "Ongoing" },
+    upcoming: { bn: "শীঘ্রই", en: "Upcoming" },
+    completed: { bn: "শেষ", en: "Completed" },
+  },
+  status: {
+    payment: { bn: "পেমেন্ট যাচাই চলছে", en: "Payment being verified" },
+    submit: { bn: "জমা দেওয়া বাকি", en: "Submission due" },
+    submitted: { bn: "জমা হয়েছে", en: "Submitted" },
+    quiz: { bn: "কুইজের অপেক্ষা", en: "Quiz scheduled" },
+    upcoming: { bn: "শুরু হয়নি", en: "Not started" },
+    completed: { bn: "শেষ", en: "Finished" },
+  } as Record<ActivityStatus, L>,
+  next: {
+    payment: { bn: "TrxID {trx} যাচাই হচ্ছে। নিশ্চিত হলে এসএমএস পাবে, সাধারণত ২–৬ ঘণ্টায়।", en: "TrxID {trx} is being checked. You'll get an SMS once confirmed, usually in 2–6 hours." },
+    submit: { bn: "শেষ সময়ের আগে এই রাউন্ডের কাজ জমা দাও।", en: "Submit this round's work before the deadline." },
+    submitted: { bn: "বিচার চলছে। শেষ সময়ের আগে চাইলে জমা বদলাতে পারো।", en: "Judging is under way. You can still replace your entry before the deadline." },
+    quiz: { bn: "কুইজ শুরু:", en: "Quiz starts:" },
+    upcoming: { bn: "দিন পরে শুরু। শুরু হলে মনে করিয়ে দেব।", en: "days until it opens. We'll remind you." },
+    completed: { bn: "সার্টিফিকেট আর স্কোরকার্ড তৈরি।", en: "Your certificate and scorecard are ready." },
+  } as Record<ActivityStatus, L>,
+  action: {
+    payment: { bn: "পেমেন্টের বিবরণ", en: "Payment details" },
+    submit: { bn: "জমা দাও", en: "Submit entry" },
+    submitted: { bn: "আমার জমা দেখো", en: "View my entry" },
+    quiz: { bn: "কুইজের নিয়ম দেখো", en: "Quiz rules" },
+    upcoming: { bn: "বিস্তারিত", en: "Details" },
+    completed: { bn: "সার্টিফিকেট দেখো", en: "View certificate" },
+  } as Record<ActivityStatus, L>,
+  left: { bn: "দিন বাকি", en: "days left" },
+  lastDay: { bn: "আজই শেষ দিন", en: "Last day" },
+  empty: {
+    ongoing: { bn: "এখন কোনো কনটেস্ট চলছে না", en: "Nothing in progress right now" },
+    upcoming: { bn: "সামনে কোনো কনটেস্ট নেই", en: "No upcoming contests" },
+    completed: { bn: "এখনো কোনো কনটেস্ট শেষ করোনি", en: "You haven't finished a contest yet" },
+  },
+  emptyBtn: { bn: "কনটেস্ট খোঁজো", en: "Find a contest" },
+} as const;
+
+/* ---------- My Submissions ---------- */
+export type SubStatus = "review" | "feedback" | "scored";
+export const mySubmissions: {
+  id: string;
+  contest: string;
+  round?: number;
+  title: L;
+  date: L;
+  status: SubStatus;
+  scores?: number[];
+  total?: number;
+  comment?: L;
+  file: L;
+}[] = [
+  {
+    id: "sub1",
+    contest: "c4",
+    round: 1,
+    title: { bn: "বৃষ্টির দিনের গল্প (প্রথম খসড়া)", en: "A rainy-day story (first draft)" },
+    date: { bn: "২৪ নভেম্বর ২০২৬", en: "24 Nov 2026" },
+    status: "feedback",
+    scores: [5, 6, 4, 6],
+    comment: { bn: "শুরুটা দারুণ, শ্রোতা সাথে সাথে গল্পে ঢুকে যায়। শেষটা একটু তাড়াহুড়ো লাগে; রাউন্ড ২-এ শেষের দৃশ্যটা আরেকটু সময় নিয়ে বলো।", en: "A great opening that pulls the listener in. The ending feels rushed; in round 2, give the last scene more time." },
+    file: { bn: "অডিও · ৩ মিনিট ১২ সেকেন্ড", en: "Audio · 3 min 12 s" },
+  },
+  {
+    id: "sub2",
+    contest: "c2",
+    title: { bn: "বিজয়ের কবিতা", en: "A poem for Victory Day" },
+    date: { bn: "২৬ নভেম্বর ২০২৬", en: "26 Nov 2026" },
+    status: "review",
+    file: { bn: "ভিডিও · ২ মিনিট ৪০ সেকেন্ড", en: "Video · 2 min 40 s" },
+  },
+  {
+    id: "sub3",
+    contest: "c18",
+    title: { bn: "চূড়ান্ত পর্ব: প্রযুক্তি কি শিশুদের একা করে দিচ্ছে?", en: "Final: Is technology making children lonely?" },
+    date: { bn: "১৮ নভেম্বর ২০২৬", en: "18 Nov 2026" },
+    status: "scored",
+    total: 92,
+    scores: [7, 6, 7, 6],
+    comment: { bn: "যুক্তি আর প্রমাণ দুটোই শক্ত, আর প্রতিপক্ষের প্রশ্নের উত্তর ছিল শান্ত ও স্পষ্ট।", en: "Strong reasoning and evidence, and calm, clear answers to the other side." },
+    file: { bn: "লাইভ বিতর্ক · ভিডিও কল", en: "Live debate · video call" },
+  },
+  {
+    id: "sub4",
+    contest: "c16",
+    title: { bn: "আবৃত্তি: আমার পরিচয়", en: "Recitation: Who I am" },
+    date: { bn: "২৮ অক্টোবর ২০২৬", en: "28 Oct 2026" },
+    status: "scored",
+    total: 84,
+    scores: [6, 6, 5, 6],
+    comment: { bn: "উচ্চারণ পরিষ্কার, আবেগ ঠিক জায়গায়। মাঝের অংশে গতি আরেকটু কমালে আরও ভালো হতো।", en: "Clear pronunciation and feeling in the right places. Slowing the middle part would have helped." },
+    file: { bn: "ভিডিও · ৩ মিনিট", en: "Video · 3 min" },
+  },
+  {
+    id: "sub5",
+    contest: "c17",
+    title: { bn: "আমার এলাকার গল্প: পুরোনো বাজার", en: "My area's story: The old market" },
+    date: { bn: "১০ জানুয়ারি ২০২৬", en: "10 Jan 2026" },
+    status: "scored",
+    total: 71,
+    scores: [5, 4, 5, 5],
+    comment: { bn: "বিষয় বাছাই চমৎকার। সাক্ষাৎকারের অংশগুলো আরেকটু ছোট করলে গল্পটা আরও টানটান হতো।", en: "A great choice of topic. Shorter interview clips would make the story tighter." },
+    file: { bn: "অডিও · ৬ মিনিট", en: "Audio · 6 min" },
+  },
+];
+
+export const submissionsPage = {
+  title: { bn: "আমার জমা", en: "My Submissions" },
+  sub: { bn: "যা জমা দিয়েছ, তার অবস্থা, নম্বর আর বিচারকের মন্তব্য।", en: "Everything you've submitted, with its status, scores and judges' comments." },
+  all: { bn: "সব", en: "All" },
+  status: {
+    review: { bn: "বিচার চলছে", en: "Being judged" },
+    feedback: { bn: "ফিডব্যাক এসেছে", en: "Feedback ready" },
+    scored: { bn: "নম্বর এসেছে", en: "Scored" },
+  } as Record<SubStatus, L>,
+  round: { bn: "রাউন্ড", en: "Round" },
+  submittedOn: { bn: "জমা:", en: "Submitted" },
+  viewFeedback: { bn: "ফিডব্যাক দেখো", en: "View feedback" },
+  replace: { bn: "জমা বদলাও", en: "Replace entry" },
+  nextRound: { bn: "পরের রাউন্ডে জমা দাও", en: "Submit next round" },
+  reviewNote: { bn: "শেষ সময়ের আগে পর্যন্ত বদলানো যাবে।", en: "You can replace it until the deadline." },
+  judge: { bn: "বিচারকের মন্তব্য", en: "Judge's comment" },
+  total: { bn: "মোট", en: "Total" },
+  close: { bn: "বন্ধ করো", en: "Close" },
+  empty: { bn: "এই অবস্থায় কোনো জমা নেই", en: "No submissions with this status" },
+} as const;
+
+/* ---------- Invitations ---------- */
+export type InviteKind = "team" | "school" | "private";
+export type InviteState = "pending" | "accepted" | "declined";
+export const myInvitations: { id: string; kind: InviteKind; from: L; role: L; what: L; contest?: string; when: L; expires?: L; state: InviteState }[] = [
+  {
+    id: "i1",
+    kind: "team",
+    from: { bn: "তানিয়া ইসলাম", en: "Tania Islam" },
+    role: { bn: "দলনেতা, যুক্তি বিতর্ক ক্লাব (নমুনা)", en: "Team captain, Jukti Debate Club (sample)" },
+    what: { bn: "তোমাকে দলের দ্বিতীয় বক্তা হিসেবে ডেকেছে", en: "invited you as the team's second speaker" },
+    contest: "c11",
+    when: { bn: "আজ সকালে", en: "This morning" },
+    expires: { bn: "২ দিনের মধ্যে উত্তর দাও", en: "Reply within 2 days" },
+    state: "pending",
+  },
+  {
+    id: "i2",
+    kind: "school",
+    from: { bn: "সবুজপাতা স্কুল (নমুনা)", en: "Sabujpata School (sample)" },
+    role: { bn: "বিজ্ঞান ক্লাব", en: "Science club" },
+    what: { bn: "স্কুলের দলে যোগ দিতে বলেছে", en: "asked you to join the school team" },
+    contest: "c5",
+    when: { bn: "গতকাল", en: "Yesterday" },
+    expires: { bn: "৫ দিনের মধ্যে উত্তর দাও", en: "Reply within 5 days" },
+    state: "pending",
+  },
+  {
+    id: "i3",
+    kind: "private",
+    from: { bn: "কিশোর কলম (নমুনা)", en: "Kishor Kolom (sample)" },
+    role: { bn: "আয়োজক", en: "Organiser" },
+    what: { bn: "শুধু আমন্ত্রিতদের গল্প উৎসবে ডেকেছে", en: "invited you to an invite-only story festival" },
+    when: { bn: "৩ দিন আগে", en: "3 days ago" },
+    expires: { bn: "১ সপ্তাহের মধ্যে উত্তর দাও", en: "Reply within a week" },
+    state: "pending",
+  },
+  {
+    id: "i4",
+    kind: "team",
+    from: { bn: "রাফিদ হাসান", en: "Rafid Hasan" },
+    role: { bn: "দলনেতা, আলোর পথ বিতর্ক দল (নমুনা)", en: "Captain, Alor Poth Debate Team (sample)" },
+    what: { bn: "তোমাকে চূড়ান্ত পর্বের দলে ডেকেছিল", en: "invited you to the final round team" },
+    contest: "c18",
+    when: { bn: "১ নভেম্বর", en: "1 Nov" },
+    state: "accepted",
+  },
+];
+
+export const invitationsPage = {
+  title: { bn: "আমন্ত্রণ", en: "Invitations" },
+  sub: { bn: "দল, স্কুল আর আয়োজকদের আমন্ত্রণ। গ্রহণ না করা পর্যন্ত কিছুই বদলায় না।", en: "Invites from teams, schools and organisers. Nothing changes until you accept." },
+  pending: { bn: "উত্তর দেওয়া বাকি", en: "Waiting for your reply" },
+  past: { bn: "আগের আমন্ত্রণ", en: "Earlier invitations" },
+  kind: {
+    team: { bn: "দলের আমন্ত্রণ", en: "Team invite" },
+    school: { bn: "স্কুলের আমন্ত্রণ", en: "School invite" },
+    private: { bn: "বিশেষ কনটেস্ট", en: "Invite-only contest" },
+  } as Record<InviteKind, L>,
+  accept: { bn: "গ্রহণ করো", en: "Accept" },
+  decline: { bn: "না বলো", en: "Decline" },
+  accepted: { bn: "গ্রহণ করেছ", en: "Accepted" },
+  declined: { bn: "না বলেছ", en: "Declined" },
+  acceptedToast: { bn: "আমন্ত্রণ গ্রহণ করা হয়েছে", en: "Invitation accepted" },
+  declinedToast: { bn: "আমন্ত্রণে না বলা হয়েছে", en: "Invitation declined" },
+  undo: { bn: "ফিরিয়ে আনো", en: "Undo" },
+  viewContest: { bn: "কনটেস্ট দেখো", en: "View contest" },
+  none: { bn: "নতুন কোনো আমন্ত্রণ নেই", en: "No new invitations" },
+  noneBody: { bn: "কেউ দলে বা কনটেস্টে ডাকলে এখানে দেখাবে, সাথে এসএমএসও যাবে।", en: "When someone invites you to a team or contest it shows here, and you'll get an SMS." },
+  safety: { bn: "অচেনা কারো আমন্ত্রণ পেলে গ্রহণের আগে অভিভাবক বা শিক্ষককে জানাও।", en: "If an invite comes from someone you don't know, tell a parent or teacher before accepting." },
+} as const;
+
+/* ---------- Beejoyi Studio (organiser workspace) ---------- */
+export type StudioStatus = "draft" | "live" | "judging" | "ended";
+export const studioContests: { id: string; title: L; format: Format; status: StudioStatus; entries: number; deadline: L; judged: number }[] = [
+  { id: "st1", title: { bn: "বিজ্ঞান ক্লাব কুইজ: আলো ও শব্দ", en: "Science club quiz: Light and sound" }, format: "quiz", status: "live", entries: 412, deadline: { bn: "৫ দিন বাকি", en: "5 days left" }, judged: 0 },
+  { id: "st2", title: { bn: "স্কুলের বিজ্ঞান মেলা ২০২৬", en: "School science fair 2026" }, format: "video", status: "judging", entries: 186, deadline: { bn: "বিচার শেষ: ৮ ডিসেম্বর", en: "Judging ends 8 Dec" }, judged: 140 },
+  { id: "st3", title: { bn: "শীতের ছবি আঁকো", en: "Draw winter" }, format: "photo", status: "draft", entries: 0, deadline: { bn: "এখনো প্রকাশ হয়নি", en: "Not published yet" }, judged: 0 },
+  { id: "st4", title: { bn: "বর্ষার কবিতা আবৃত্তি", en: "Monsoon poetry recitation" }, format: "audio", status: "ended", entries: 686, deadline: { bn: "শেষ: ২০ সেপ্টেম্বর", en: "Ended 20 Sep" }, judged: 686 },
+];
+export const studioPayments: { name: L; contest: L; amount: number; method: "bkash" | "nagad"; trx: string; sender: string }[] = [
+  { name: { bn: "আরিয়ান রহমান", en: "Ariyan Rahman" }, contest: { bn: "বিজ্ঞান ক্লাব কুইজ", en: "Science club quiz" }, amount: 50, method: "bkash", trx: "9C7A1B2D3E", sender: "01811223344" },
+  { name: { bn: "নুসরাত জাহান", en: "Nusrat Jahan" }, contest: { bn: "বিজ্ঞান ক্লাব কুইজ", en: "Science club quiz" }, amount: 50, method: "nagad", trx: "7H2K9M4P1Q", sender: "01912345678" },
+  { name: { bn: "সাকিব আল মামুন", en: "Sakib Al Mamun" }, contest: { bn: "বিজ্ঞান ক্লাব কুইজ", en: "Science club quiz" }, amount: 50, method: "bkash", trx: "BX41K8Z0", sender: "01711000222" },
+];
+export const studioJudges: { name: L; done: number; of: number }[] = [
+  { name: { bn: "নাসরিন আক্তার", en: "Nasrin Akter" }, done: 62, of: 62 },
+  { name: { bn: "তারেক হাসান", en: "Tareq Hasan" }, done: 48, of: 62 },
+  { name: { bn: "ফারহানা ইসলাম", en: "Farhana Islam" }, done: 30, of: 62 },
+];
+
+export const studioPage = {
+  title: { bn: "বিজয়ী স্টুডিও", en: "Beejoyi Studio" },
+  org: { bn: "সবুজপাতা স্কুল বিজ্ঞান ক্লাব (নমুনা)", en: "Sabujpata School Science Club (sample)" },
+  sub: { bn: "তোমার আয়োজন করা কনটেস্ট, জমা, বিচার আর পেমেন্ট এক জায়গায়।", en: "The contests you run, with entries, judging and payments in one place." },
+  create: { bn: "নতুন কনটেস্ট", en: "New contest" },
+  stats: {
+    live: { bn: "চলমান কনটেস্ট", en: "Live contests" },
+    entries: { bn: "মোট এন্ট্রি", en: "Total entries" },
+    toJudge: { bn: "বিচারের বাকি", en: "Still to judge" },
+    fees: { bn: "এন্ট্রি ফি সংগ্রহ", en: "Entry fees collected" },
+  },
+  todo: { bn: "আজকের কাজ", en: "To do today" },
+  verifyTitle: { bn: "পেমেন্ট যাচাই", en: "Verify payments" },
+  verifySub: { bn: "অ্যাপের স্টেটমেন্টের সাথে TrxID মিলিয়ে অনুমোদন দাও। অনুমোদনের পর শিক্ষার্থী এসএমএস পাবে।", en: "Match each TrxID with your app statement, then approve. The student gets an SMS once approved." },
+  approve: { bn: "অনুমোদন", en: "Approve" },
+  reject: { bn: "বাতিল", en: "Reject" },
+  approved: { bn: "অনুমোদিত", en: "Approved" },
+  rejected: { bn: "বাতিল করা হয়েছে", en: "Rejected" },
+  allClear: { bn: "সব পেমেন্ট যাচাই হয়ে গেছে", en: "All payments verified" },
+  from: { bn: "পাঠানো হয়েছে", en: "Sent from" },
+  contestsTitle: { bn: "তোমার কনটেস্ট", en: "Your contests" },
+  status: {
+    draft: { bn: "খসড়া", en: "Draft" },
+    live: { bn: "চলছে", en: "Live" },
+    judging: { bn: "বিচার চলছে", en: "Judging" },
+    ended: { bn: "শেষ", en: "Ended" },
+  } as Record<StudioStatus, L>,
+  entries: { bn: "এন্ট্রি", en: "entries" },
+  judgedOf: { bn: "বিচার হয়েছে", en: "judged" },
+  actions: {
+    draft: { bn: "সম্পাদনা চালিয়ে যাও", en: "Continue editing" },
+    live: { bn: "এন্ট্রি দেখো", en: "View entries" },
+    judging: { bn: "বিচার দেখো", en: "Judging progress" },
+    ended: { bn: "ফলাফল ও সার্টিফিকেট", en: "Results & certificates" },
+  } as Record<StudioStatus, L>,
+  judgesTitle: { bn: "বিচারকদের অগ্রগতি", en: "Judges' progress" },
+  judgesOf: { bn: "স্কুলের বিজ্ঞান মেলা ২০২৬", en: "School science fair 2026" },
+  newTitle: { bn: "নতুন কনটেস্ট তৈরি করো", en: "Create a new contest" },
+  newName: { bn: "কনটেস্টের নাম", en: "Contest name" },
+  newFormat: { bn: "কীভাবে অংশ নেবে?", en: "How will students take part?" },
+  newHint: { bn: "পরের ধাপে বয়স, রাউন্ড, রুব্রিক আর ফি ঠিক করবে।", en: "Next you'll set ages, rounds, the rubric and fees." },
+  newCreate: { bn: "খসড়া তৈরি করো", en: "Create draft" },
+  newErr: { bn: "কনটেস্টের একটা নাম দাও।", en: "Please name the contest." },
+  newDone: { bn: "খসড়া তৈরি হয়েছে", en: "Draft created" },
+  cancel: { bn: "বাতিল", en: "Cancel" },
+  soon: { bn: "এই অংশটা পরের ধাপে তৈরি হবে (প্রোটোটাইপ)।", en: "This part comes in the next build (prototype)." },
 } as const;

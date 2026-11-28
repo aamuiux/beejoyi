@@ -6,6 +6,7 @@ import { ToggleGroup } from "@base-ui/react/toggle-group";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { t, type Lang } from "@/lib/content";
+import { AccountMenu } from "@/components/account/account-bits";
 import { useHome } from "@/lib/home-state";
 
 export function Logo({ className = "h-8" }: { className?: string }) {
@@ -50,7 +51,7 @@ const navItems = [
 ];
 
 export function SiteHeader() {
-  const { tr, user, signOut } = useHome();
+  const { tr, user } = useHome();
   const pathname = usePathname();
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-paper/85 backdrop-blur-md">
@@ -83,22 +84,8 @@ export function SiteHeader() {
             <LangToggle />
           </div>
           {user ? (
-            // Prototype session: show who is signed in, with a way out
-            <div className="flex items-center gap-2">
-              <span className="grid size-10 place-items-center rounded-full bg-indigo-wash font-display text-lg font-bold text-indigo-ink" title={user.phone}>
-                {user.name ? (
-                  user.name.slice(0, 1)
-                ) : (
-                  <svg viewBox="0 0 24 24" className="size-5" aria-hidden>
-                    <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  </svg>
-                )}
-                <span className="sr-only">{user.phone}</span>
-              </span>
-              <button type="button" onClick={signOut} className="hidden min-h-11 px-2 font-medium text-ink-soft hover:text-ink sm:inline">
-                {tr(t.nav.logout)}
-              </button>
-            </div>
+            // Signed in: one avatar that opens the account menu
+            <AccountMenu />
           ) : (
             <>
               <Link href="/login" className="hidden px-2 py-2 font-medium text-ink hover:text-indigo-ink sm:inline">
@@ -120,7 +107,7 @@ export function SiteHeader() {
 }
 
 function MobileMenu() {
-  const { tr } = useHome();
+  const { tr, user } = useHome();
   return (
     <Dialog.Root>
       <Dialog.Trigger
@@ -150,9 +137,11 @@ function MobileMenu() {
           <Dialog.Close render={<Link href="/pricing?for=institutions" />} className="rounded-xl px-3 py-3 text-lg font-semibold text-night hover:bg-indigo-wash">
             {tr(t.nav.forInst)}
           </Dialog.Close>
-          <Dialog.Close render={<Link href="/login" />} className="rounded-xl px-3 py-3 text-lg font-medium hover:bg-indigo-wash">
-            {tr(t.nav.login)}
-          </Dialog.Close>
+          {!user && (
+            <Dialog.Close render={<Link href="/login" />} className="rounded-xl px-3 py-3 text-lg font-medium hover:bg-indigo-wash">
+              {tr(t.nav.login)}
+            </Dialog.Close>
+          )}
           <div className="mt-auto">
             <LangToggle />
           </div>

@@ -15,6 +15,9 @@ Last updated: 28 Nov 2026
 | 7 | Pricing (families + institutions) | `/pricing` | [new-pages-strategy.md](new-pages-strategy.md) |
 | 8 | Become a partner | `/partners` | [new-pages-strategy.md](new-pages-strategy.md) |
 | 9 | Sign up / log in (phone + code) | `/signup`, `/login` | [new-pages-strategy.md](new-pages-strategy.md) |
+| 10 | Student profile | `/me` | [new-pages-strategy.md](new-pages-strategy.md) |
+| 11 | Avatar menu, My Activities, My Submissions, Invitations | `/me/activities`, `/me/submissions`, `/me/invitations` | [new-pages-strategy.md](new-pages-strategy.md) |
+| 12 | Beejoyi Studio dashboard (wizard still to build) | `/studio` | [new-pages-strategy.md](new-pages-strategy.md) |
 
 The student journey works end to end: **discover → filter → read → join (pay) → submit → receipt.**
 
@@ -42,7 +45,7 @@ Since then (28 Nov 2026):
 
 Each step closes a loop the previous pages already point to. Placeholder buttons in the prototype mark where they connect.
 
-### 5. Parent dashboard / "My Beejoyi": `/me` ← **start here**
+### 5. "My Beejoyi": `/me` ✅ student profile done (profile, certificates, academic, account); **parent view with child profiles still to build** ← start here
 Why next: "নতুন প্রোফাইল যোগ করো", "পরে জমা দেব" and the mobile tab bar's **Profile** all lead here, and it's where a parent sees value after joining.
 - Child profiles: switch, add, edit (name, class, school).
 - Per child: **joined contests**, each with a status (needs submission ⏳ / submitted ✓ / feedback ready / results out 🏆), the **current round** ("রাউন্ড ২/৩") and the deadline.
@@ -71,7 +74,7 @@ Why next: "নতুন প্রোফাইল যোগ করো", "পর�
 ### 10. ~~Brands and sponsors: `/partners`~~ ✅ done 28 Nov
 - Sponsorship packages, reach numbers, CSR impact report sample, contact form.
 
-### 11. Organiser Studio (B2B app): `/studio`
+### 11. Organiser Studio (B2B app): `/studio` (dashboard ✅ done 28 Nov; create-contest wizard, entries and judging screens still to build)
 - Create-contest wizard (template → rules → judging rubric → fee → publish).
 - Dashboard: entries, judges, scoring, results, certificates in bulk.
 

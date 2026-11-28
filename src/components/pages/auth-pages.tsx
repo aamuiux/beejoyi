@@ -10,7 +10,7 @@ import { CertificateArt, JoinArt } from "@/components/home/step-art";
 import { ages, auth, num, t, type AgeKey } from "@/lib/content";
 import { useHome, type User } from "@/lib/home-state";
 import { Field } from "./form-bits";
-import { GoogleButton, OrLine, PhoneOtp } from "./phone-otp";
+import { OrLine, PhoneOtp, SocialButtons } from "./phone-otp";
 
 /** Only same-site paths are allowed as a return address. */
 const safeNext = (v: string | null) => (v && v.startsWith("/") && !v.startsWith("//") ? v : "/");
@@ -52,7 +52,7 @@ export function LoginPage() {
       </div>
       <div className="mt-6 space-y-6">
         <OrLine />
-        <GoogleButton onClick={() => done({ phone: "01700000000", role: "parent", name: "Google" })} />
+        <SocialButtons onSignIn={(pr) => done({ phone: "01700000000", role: "student", name: pr === "google" ? "Google" : "Facebook" })} />
       </div>
       <p className="mt-8 text-center">
         {tr(auth.login.noAccount)}{" "}
@@ -178,7 +178,16 @@ export function SignupPage() {
               }}
             />
           </div>
-          <p className="mt-4 text-sm text-ink-soft">{tr(s.terms)}</p>
+          <div className="mt-6 space-y-5">
+            <OrLine />
+            <SocialButtons
+              onSignIn={(pr) => {
+                signIn({ phone: "01700000000", role: role === "student" ? "student" : "parent", name: name.trim() || (pr === "google" ? "Google" : "Facebook") });
+                setStep(role === "parent" ? "child" : "done");
+              }}
+            />
+          </div>
+          <p className="mt-5 text-sm text-ink-soft">{tr(s.terms)}</p>
           {!ROLES.includes(as) && (
             <button type="button" onClick={() => setStep("who")} className="mt-4 min-h-11 font-semibold text-ink-soft hover:text-ink">
               {tr(auth.back)}

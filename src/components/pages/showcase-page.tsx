@@ -95,13 +95,25 @@ export function ShowcasePage() {
 
 /**
  * This month's winners, one big slide at a time. Swipe on phones (scroll snap), arrows and dots
- * everywhere. No auto-play, so nobody loses a slide they were reading.
+ * everywhere. It moves on by itself every 5 seconds, but pauses while you hover, focus or touch it,
+ * has a pause button (WCAG 2.2.2), and stays still for people who prefer reduced motion.
  */
 function FeaturedSlider() {
   const { tr, lang } = useHome();
   const slides = p.slides.map((id) => showcaseEntries.find((e) => e.id === id)!);
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false); // the visitor's own choice
+  const [held, setHeld] = useState(false); // hover, focus or touch inside the slider
+  const [still, setStill] = useState(false); // prefers-reduced-motion
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setStill(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   const go = (i: number) => {
     const el = track.current;
@@ -119,6 +131,18 @@ function FeaturedSlider() {
     return () => el.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Auto-advance. The timer restarts after every change, so a manual move gets a full 5 seconds,
+  // and it keeps ticking (without moving) while the tab is in the background.
+  const playing = !paused && !held && !still;
+  useEffect(() => {
+    if (!playing) return;
+    const id = setInterval(() => {
+      if (document.visibilityState === "visible") go(index + 1);
+    }, 5000);
+    return () => clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playing, index]);
+
   const arrow = (dir: -1 | 1) => (
     <button
       type="button"
@@ -133,7 +157,17 @@ function FeaturedSlider() {
   );
 
   return (
-    <section aria-roledescription="carousel" aria-labelledby="featured-title" className="mx-auto mt-10 max-w-7xl px-4 sm:px-6">
+    <section
+      aria-roledescription="carousel"
+      aria-labelledby="featured-title"
+      onMouseEnter={() => setHeld(true)}
+      onMouseLeave={() => setHeld(false)}
+      onFocus={() => setHeld(true)}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setHeld(false)}
+      onTouchStart={() => setHeld(true)}
+      onTouchEnd={() => setTimeout(() => setHeld(false), 3000)}
+      className="mx-auto mt-10 max-w-7xl px-4 sm:px-6"
+    >
       <div className="mb-4 flex items-end justify-between gap-4">
         <h2 id="featured-title" className="font-display text-2xl font-semibold text-indigo-ink">
           {tr(p.featured)}
@@ -146,6 +180,7 @@ function FeaturedSlider() {
 
       <div
         ref={track}
+        aria-live={playing ? "off" : "polite"}
         className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto rounded-[2rem] bg-white shadow-[0_30px_60px_-36px_rgba(36,34,110,0.5)] ring-1 ring-line"
       >
         {slides.map((e, i) => (
@@ -202,6 +237,18 @@ function FeaturedSlider() {
           ))}
         </div>
         <span className="sm:hidden">{arrow(1)}</span>
+        {!still && (
+          <button
+            type="button"
+            onClick={() => setPaused((x) => !x)}
+            aria-label={tr(paused ? p.play : p.pause)}
+            className="grid size-11 place-items-center rounded-full text-ink-soft hover:bg-indigo-wash hover:text-ink"
+          >
+            <svg viewBox="0 0 24 24" className="size-5" aria-hidden>
+              {paused ? <path d="M8 5v14l11-7z" fill="currentColor" /> : <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" />}
+            </svg>
+          </button>
+        )}
       </div>
     </section>
   );

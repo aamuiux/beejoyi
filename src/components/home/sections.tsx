@@ -587,7 +587,7 @@ export function MobileTabBar() {
     { href: "/", label: t.nav.home, d: "M4 11l8-7 8 7v9h-5v-6H9v6H4z" },
     { href: "/contests", label: t.nav.contests, d: "M8 4h8v4a4 4 0 0 1-8 0V4Zm-3 1h3v2a3 3 0 0 1-3-2Zm14 0h-3v2a3 3 0 0 0 3-2ZM12 12v5m-4 3h8" },
     { href: "/games", label: t.nav.games, d: "M6 8h12a3 3 0 0 1 3 3v3a3 3 0 0 1-5 2l-1-1H9l-1 1a3 3 0 0 1-5-2v-3a3 3 0 0 1 3-3Zm2 3v3m-1.5-1.5h3M16 12h.01M18 14h.01" },
-    { href: "/login", label: t.nav.profile, d: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" },
+    { href: "/me", label: t.nav.profile, d: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" },
   ];
   return (
     <nav aria-label="Quick" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
