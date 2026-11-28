@@ -61,7 +61,6 @@ export function TrustStrip() {
             );
           })}
         </dl>
-        <p className="mt-4 text-center text-xs text-ink-soft">{tr(t.trust.note)}</p>
       </div>
     </section>
   );
@@ -508,7 +507,7 @@ export function FinalCta() {
     <section id="join" className="px-4 pb-16 sm:px-6">
       {/* A winner on the podium on the left: "you could be next" as a picture */}
       <div className="mx-auto grid max-w-7xl overflow-hidden rounded-[2rem] bg-honey lg:grid-cols-[1.1fr_1fr]">
-        <div className="relative aspect-[6/5] bg-indigo px-4 pt-6 lg:aspect-auto lg:min-h-[30rem] lg:px-8 lg:pt-10">
+        <div className="relative aspect-[6/5] px-4 pt-6 lg:aspect-auto lg:min-h-[30rem] lg:px-8 lg:pt-10">
           <WinnerArt label={tr(t.final.alt)} places={[num(1, lang), num(2, lang), num(3, lang)]} />
         </div>
         <div className="flex flex-col justify-center px-6 py-12 sm:px-12 sm:py-16">

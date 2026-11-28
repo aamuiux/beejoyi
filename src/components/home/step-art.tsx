@@ -149,22 +149,22 @@ export function CertificateArt({ name, title }: { name: string; title: string })
 export function WinnerArt({ label, places }: { label: string; places: [string, string, string] }) {
   const skin = ["#B9825A", "#8D5B3C", "#C68E62"];
   const confetti: [number, number, number, string][] = [
-    [70, 60, 20, HONEY],
+    [70, 60, 20, INDIGO],
     [120, 30, -30, WHITE],
     [160, 90, 45, "#CDEBDA"],
     [330, 40, 15, "#FFD3DD"],
-    [380, 90, -40, HONEY],
+    [380, 90, -40, INDIGO],
     [420, 40, 60, WHITE],
     [300, 120, -15, "#CDEBDA"],
     [60, 140, 35, "#FFD3DD"],
-    [420, 170, -20, HONEY],
+    [420, 170, -20, INDIGO],
     [190, 30, 70, "#FFD3DD"],
   ];
   return (
     <svg viewBox="0 0 480 400" preserveAspectRatio="xMidYMax meet" className="h-full w-full" role="img" aria-label={label}>
       {/* spotlight on the winner */}
-      <path d="M240 -10 L130 300 H350Z" fill={WHITE} opacity="0.08" />
-      <ellipse cx="240" cy="200" rx="150" ry="170" fill={WHITE} opacity="0.06" />
+      <path d="M240 -10 L130 300 H350Z" fill={WHITE} opacity="0.35" />
+      <ellipse cx="240" cy="200" rx="150" ry="170" fill={WHITE} opacity="0.2" />
       {confetti.map(([x, y, r, c], i) =>
         i % 3 === 0 ? (
           <circle key={i} cx={x} cy={y} r="5" fill={c} />
@@ -207,7 +207,7 @@ export function WinnerArt({ label, places }: { label: string; places: [string, s
       <path d="M347 252 Q346 280 352 284 H378 Q384 280 383 252Z" fill={INK} />
       <circle cx="365" cy="253" r="18" fill={skin[2]} />
       <path d="M347 250 Q348 231 365 231 Q382 231 383 250 Q377 240 365 240 Q353 240 347 250Z" fill={INK} />
-      <path d="M349 243 Q365 229 381 243" stroke={HONEY} strokeWidth="4" fill="none" strokeLinecap="round" />
+      <path d="M349 243 Q365 229 381 243" stroke={INDIGO} strokeWidth="4" fill="none" strokeLinecap="round" />
       <circle cx="359" cy="254" r="2" fill={INK} />
       <circle cx="371" cy="254" r="2" fill={INK} />
       <path d="M359 262 Q365 267 371 262" stroke={INK} strokeWidth="2" fill="none" strokeLinecap="round" />
@@ -225,14 +225,16 @@ export function WinnerArt({ label, places }: { label: string; places: [string, s
       <circle cx="228" cy="104" r="8" fill={skin[0]} />
       <circle cx="252" cy="104" r="8" fill={skin[0]} />
       {/* trophy */}
+      <path d="M222 66 q-14 0 -12 13 q2 9 14 9" stroke="#6B4D00" strokeWidth="9" fill="none" />
+      <path d="M258 66 q14 0 12 13 q-2 9 -14 9" stroke="#6B4D00" strokeWidth="9" fill="none" />
       <path d="M222 66 q-14 0 -12 13 q2 9 14 9" stroke={HONEY} strokeWidth="5" fill="none" />
       <path d="M258 66 q14 0 12 13 q-2 9 -14 9" stroke={HONEY} strokeWidth="5" fill="none" />
-      <path d="M220 58 H260 Q260 94 240 100 Q220 94 220 58Z" fill={HONEY} />
+      <path d="M220 58 H260 Q260 94 240 100 Q220 94 220 58Z" fill={HONEY} stroke="#6B4D00" strokeWidth="2.5" strokeLinejoin="round" />
       <path d="M240 68 l3.2 6.6 l7.3 1 l-5.3 5 l1.3 7.2 l-6.5 -3.5 l-6.5 3.5 l1.3 -7.2 l-5.3 -5 l7.3 -1z" fill={WHITE} />
       <rect x="236" y="99" width="8" height="6" fill="#E0A800" />
       <rect x="226" y="104" width="28" height="7" rx="2" fill="#C99400" />
       {/* sparkles around the trophy */}
-      <path d="M196 52 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z" fill={HONEY} />
+      <path d="M196 52 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z" fill={INDIGO} />
       <path d="M284 40 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2z" fill={WHITE} />
       {/* head, two braids with white ribbons */}
       <rect x="234" y="158" width="12" height="14" fill={skin[0]} />
@@ -249,7 +251,7 @@ export function WinnerArt({ label, places }: { label: string; places: [string, s
       <path d="M231 150 Q240 159 249 150" stroke={INK} strokeWidth="2.5" fill="none" strokeLinecap="round" />
       {/* medal */}
       <path d="M232 178 L240 198 L248 178" stroke="#4DA3FF" strokeWidth="5" fill="none" strokeLinejoin="round" />
-      <circle cx="240" cy="203" r="8" fill={HONEY} stroke="#E0A800" strokeWidth="2" />
+      <circle cx="240" cy="203" r="8" fill={HONEY} stroke="#6B4D00" strokeWidth="2" />
     </svg>
   );
 }

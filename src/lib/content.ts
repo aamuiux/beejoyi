@@ -406,12 +406,11 @@ export const t = {
   mission: {
     title: { bn: "প্রতিযোগিতায় শেখা, আত্মবিশ্বাসে এগিয়ে চলা", en: "Learn through contests, grow in confidence" },
     body: {
-      bn: "বিজয়ী-তে প্রি-স্কুল থেকে এইচএসসি পর্যন্ত প্রতিটি শিক্ষার্থী নিজের প্রতিভা দেখানোর মঞ্চ পায়। শেখার কার্ড দিয়ে শুরু, বিচারকদের ১–৭ নম্বর আর মন্তব্যে প্রতি রাউন্ডে উন্নতি, আর শেষে সার্টিফিকেট ও স্কিল স্কোরকার্ড। জিতুক বা না জিতুক, প্রতিটি কনটেস্ট থেকে সে ফেরে নতুন দক্ষতা আর বাড়তি আত্মবিশ্বাস নিয়ে।",
-      en: "On Beejoyi, every student from preschool to HSC gets a stage to show their talent. It starts with a learning card, improves round by round with judges' 1–7 scores and comments, and ends with a certificate and a Skill Scorecard. Win or not, every contest sends them home with new skills and more confidence.",
+      bn: "বিজয়ী-তে প্রি-স্কুল থেকে এইচএসসি পর্যন্ত প্রতিটি শিক্ষার্থী নিজের প্রতিভা দেখানোর মঞ্চ পায়। শেখার কার্ড দিয়ে শুরু, বিচারকদের নম্বর আর মন্তব্যে প্রতি রাউন্ডে উন্নতি, আর শেষে সার্টিফিকেট ও স্কিল স্কোরকার্ড। জিতুক বা না জিতুক, প্রতিটি কনটেস্ট থেকে সে ফেরে নতুন দক্ষতা আর বাড়তি আত্মবিশ্বাস নিয়ে।",
+      en: "On Beejoyi, every student from preschool to HSC gets a stage to show their talent. It starts with a learning card, improves round by round with judges' scores and comments, and ends with a certificate and a Skill Scorecard. Win or not, every contest sends them home with new skills and more confidence.",
     },
   },
   trust: {
-    note: { bn: "সংখ্যাগুলো যাচাইয়ের অপেক্ষায় (নমুনা)", en: "Numbers awaiting verification (sample)" },
     items: [
       { n: "৪২,০০০+", nEn: "42,000+", label: { bn: "শিক্ষার্থী", en: "students" } },
       { n: "৩৮০+", nEn: "380+", label: { bn: "কনটেস্ট হয়েছে", en: "contests run" } },
