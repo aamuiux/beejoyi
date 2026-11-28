@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { JoinDialog, joinLabel } from "@/components/contests/join-dialog";
-import { HandshakeIcon, TrophyIcon } from "@/components/icons";
+import { TrophyIcon } from "@/components/icons";
 import { detail, num, statusOf, t, type Contest } from "@/lib/content";
 import { useHome } from "@/lib/home-state";
 import { PosterArt } from "./poster-art";
@@ -57,15 +57,6 @@ export function ContestCard({ c }: { c: Contest }) {
           <TrophyIcon className="mt-0.5 size-4 shrink-0" />
           {tr(c.prize)}
         </p>
-        {/* Free because a sponsor pays: say who, so "free" doesn't read like a catch */}
-        {c.sponsor && (
-          <p className="-mt-1 flex items-start gap-1.5 text-sm text-ink-soft">
-            <HandshakeIcon className="mt-0.5 size-4 shrink-0 text-indigo-ink" />
-            <span>
-              {tr(detail.sponsor.by)} <span className="font-medium text-ink">{tr(c.sponsor)}</span>
-            </span>
-          </p>
-        )}
 
         <div className="mt-auto flex flex-col gap-3 border-t border-line pt-3 text-sm">
           {/* Status line: the facts that decide "should I act now?" */}

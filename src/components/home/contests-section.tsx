@@ -17,20 +17,19 @@ function useFiltered() {
 }
 
 /** "See all" carries the homepage filters over to /contests. */
-function useSeeAllHref(sort?: string) {
+function useSeeAllHref() {
   const { age, cat, query } = useHome();
   const p = new URLSearchParams();
   if (age) p.set("age", age);
   if (cat !== "all") p.set("cat", cat);
   if (query) p.set("q", query);
-  if (sort) p.set("sort", sort);
   const s = p.toString();
   return `/contests${s ? `?${s}` : ""}`;
 }
 
-function Shelf({ title, items, sort }: { title: string; items: Contest[]; sort?: string }) {
+function Shelf({ title, items }: { title: string; items: Contest[] }) {
   const { tr } = useHome();
-  const href = useSeeAllHref(sort);
+  const href = useSeeAllHref();
   if (!items.length) return null;
   return (
     <div className="mt-10 first:mt-8">
@@ -82,7 +81,7 @@ function Results() {
   const beginner = list.filter((c) => c.beginner && !ending.includes(c)).slice(0, 4);
   return (
     <>
-      <Shelf title={tr(t.contests.ending)} items={ending} sort="ending" />
+      <Shelf title={tr(t.contests.ending)} items={ending} />
       <Shelf title={tr(t.contests.beginner)} items={beginner} />
     </>
   );

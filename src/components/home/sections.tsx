@@ -48,7 +48,7 @@ export function HowItWorks() {
         <ol className="mt-14 grid gap-16 md:grid-cols-3 md:gap-12">
           {t.how.steps.map((s, i) => (
             <li key={i} className="relative">
-              {/* A hand-drawn curve leads to the next step: above the cards on desktop, down the side on phones */}
+              {/* A dotted sine wave leads to the next step: across the top on desktop, down between cards on phones */}
               {i < t.how.steps.length - 1 && <StepLink />}
               <div className="relative z-10 h-full overflow-hidden rounded-3xl bg-white">
                 <div className="relative aspect-[16/10] p-4 sm:p-6 md:aspect-[4/3]" style={{ backgroundColor: panels[i] }}>
@@ -70,27 +70,55 @@ export function HowItWorks() {
   );
 }
 
-/** The dotted, hand-drawn arrow from one step to the next. */
+/**
+ * A sine wave sampled into a path. `ease` lifts the line off the step number and sets it back
+ * down, so each link starts and ends on a badge and ripples in between.
+ */
+function sinePath(len: number, base: number, amp: number, periods: number, lift: number, vertical = false) {
+  const pts: string[] = [];
+  const steps = 120;
+  for (let k = 0; k <= steps; k++) {
+    const u = k / steps;
+    const ease = Math.sin((Math.PI / 2) * Math.min(1, u / 0.15, (1 - u) / 0.15));
+    const along = u * len;
+    const across = base - ease * (lift + amp * Math.sin(2 * Math.PI * periods * u));
+    pts.push(vertical ? `${across.toFixed(1)} ${along.toFixed(1)}` : `${along.toFixed(1)} ${across.toFixed(1)}`);
+  }
+  return `M${pts.join(" L")}`;
+}
+const WAVE_DESKTOP = sinePath(300, 64, 15, 3, 38);
+const WAVE_PHONE = sinePath(64, 30, 14, 1.5, 0, true);
+
+/** The dotted sine wave from one step's number to the next. */
 function StepLink() {
   const line = {
     fill: "none",
     stroke: "#6563F1",
     strokeWidth: 4,
     strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
     strokeDasharray: "0.5 10",
+    vectorEffect: "non-scaling-stroke" as const,
   };
   const head = { fill: "none", stroke: "#6563F1", strokeWidth: 4, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   return (
     <>
-      {/* desktop: arcs over the gap, from this card's top to the next card's number */}
-      <svg aria-hidden viewBox="0 0 160 70" className="pointer-events-none absolute -top-14 -right-28 z-20 hidden w-48 md:block">
-        <path d="M10 54 C 34 2, 120 -6, 145 54" {...line} />
-        <path d="M133 46 L145 58 L154 44" {...head} />
+      {/* desktop: from this badge, a wave over the cards, down into the next badge (badge centre = 40px in) */}
+      <svg
+        aria-hidden
+        viewBox="0 0 300 64"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute -top-12 left-10 z-20 hidden h-16 w-[calc(100%+3rem)] overflow-visible md:block"
+      >
+        <path d={WAVE_DESKTOP} {...line} />
       </svg>
-      {/* phones: an S-curve down the side, into the next card */}
+      <svg aria-hidden viewBox="0 0 18 12" className="pointer-events-none absolute top-0.5 left-[calc(100%+3rem+31px)] z-20 hidden w-[18px] md:block">
+        <path d="M2 2 L9 10 L16 2" {...head} />
+      </svg>
+      {/* phones: the same wave running down between the stacked cards */}
       <svg aria-hidden viewBox="0 0 60 80" className="pointer-events-none absolute -bottom-16 left-1/2 z-20 h-20 w-16 -translate-x-1/2 md:hidden">
-        <path d="M30 4 C 6 24, 54 46, 30 70" {...line} />
-        <path d="M21 62 L30 72 L39 62" {...head} />
+        <path d={WAVE_PHONE} {...line} vectorEffect={undefined} />
+        <path d="M21 64 L30 74 L39 64" {...head} />
       </svg>
     </>
   );

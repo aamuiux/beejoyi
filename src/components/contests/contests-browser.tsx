@@ -24,23 +24,24 @@ import {
 } from "@/lib/content";
 import { useHome } from "@/lib/home-state";
 
-type SortKey = "ending" | "popular" | "newest";
 type Filters = {
   status: ContestStatus;
   ages: AgeKey[];
   cat: CatKey;
+  org: string; // organizer slug, "" = all
   free: boolean;
-  sort: SortKey;
   q: string;
 };
 
 const STATUSES: ContestStatus[] = ["open", "upcoming", "ended"];
-const SORTS: SortKey[] = ["ending", "popular", "newest"];
+
+/** Organizers, derived from the contests so the list never names a host with nothing on */
+const orgSlug = (c: Contest) => c.org.en.toLowerCase().replace(/\(sample\)/, "").trim().replace(/[^a-z0-9]+/g, "-");
+const ORGS = [...new Map(contests.map((c) => [orgSlug(c), c.org])).entries()].map(([key, label]) => ({ key, label }));
 
 /* ---------- URL <-> filters: shareable on WhatsApp, survives refresh and back ---------- */
 function readFilters(sp: URLSearchParams): Filters {
   const status = sp.get("status") as ContestStatus;
-  const sort = sp.get("sort") as SortKey;
   const cat = sp.get("cat") as CatKey;
   return {
     status: STATUSES.includes(status) ? status : "open",
@@ -48,8 +49,8 @@ function readFilters(sp: URLSearchParams): Filters {
       .split(",")
       .filter((a): a is AgeKey => ages.some((x) => x.key === a)),
     cat: cats.some((c) => c.key === cat) ? cat : "all",
+    org: ORGS.some((o) => o.key === sp.get("org")) ? sp.get("org")! : "",
     free: sp.get("free") === "1",
-    sort: SORTS.includes(sort) ? sort : "ending",
     q: sp.get("q") ?? "",
   };
 }
@@ -59,29 +60,28 @@ function toQuery(f: Filters) {
   if (f.status !== "open") p.set("status", f.status);
   if (f.ages.length) p.set("age", f.ages.join(","));
   if (f.cat !== "all") p.set("cat", f.cat);
+  if (f.org) p.set("org", f.org);
   if (f.free) p.set("free", "1");
-  if (f.sort !== "ending") p.set("sort", f.sort);
   if (f.q) p.set("q", f.q);
   return p.toString();
 }
 
-function apply(list: Contest[], f: Omit<Filters, "sort">) {
+function apply(list: Contest[], f: Filters) {
   return list.filter(
     (c) =>
       statusOf(c) === f.status &&
       (!f.ages.length || c.ages.some((a) => f.ages.includes(a))) &&
       (f.cat === "all" || c.cat === f.cat) &&
+      (!f.org || orgSlug(c) === f.org) &&
       (!f.free || c.fee === 0) &&
       matchesQuery(c, f.q),
   );
 }
 
-function sortList(list: Contest[], sort: SortKey, status: ContestStatus) {
+/** One fixed order: what needs acting on soonest comes first */
+function sortList(list: Contest[], status: ContestStatus) {
   const out = [...list];
-  if (sort === "popular") out.sort((a, b) => b.joined - a.joined);
-  else if (sort === "newest")
-    out.sort((a, b) => contests.indexOf(b) - contests.indexOf(a));
-  else if (status === "upcoming")
+  if (status === "upcoming")
     out.sort((a, b) => (a.startsIn ?? 0) - (b.startsIn ?? 0));
   else out.sort((a, b) => a.daysLeft - b.daysLeft);
   return out;
@@ -131,14 +131,11 @@ export function ContestsBrowser() {
     set({ ages: next });
   };
 
-  const results = sortList(apply(contests, f), f.sort, f.status);
+  const results = sortList(apply(contests, f), f.status);
   const countFor = (s: ContestStatus) =>
     apply(contests, { ...f, status: s }).length;
-  const activeCount =
-    f.ages.length +
-    (f.cat !== "all" ? 1 : 0) +
-    (f.free ? 1 : 0) +
-    (f.q ? 1 : 0);
+  // The Filter button counts only what's inside its drawer
+  const sheetCount = f.ages.length + (f.cat !== "all" ? 1 : 0) + (f.org ? 1 : 0);
   const countLabel = `${num(results.length, lang)}${tr(results.length === 1 ? t.list.countOne : t.list.count)}`;
 
   return (
@@ -210,34 +207,29 @@ export function ContestsBrowser() {
                 ))}
                 <Tabs.Indicator className="absolute bottom-0 left-[var(--active-tab-left)] h-[3px] w-[var(--active-tab-width)] rounded-full bg-indigo transition-all" />
               </Tabs.List>
-              <div className="ml-auto hidden shrink-0 items-center gap-5 lg:flex">
-                <FreeSwitch
-                  checked={f.free}
-                  onChange={(free) => set({ free })}
+              {/* Desktop: "free only" stays one tap away; age, subject and organizer live in the drawer */}
+              <div className="ml-auto hidden shrink-0 items-center gap-4 lg:flex">
+                <FreeSwitch checked={f.free} onChange={(free) => set({ free })} />
+                <FilterSheet
+                  f={f}
+                  set={set}
+                  setAges={setAges}
+                  activeCount={sheetCount}
+                  countLabel={countLabel}
                 />
-                <SortSelect value={f.sort} onChange={(sort) => set({ sort })} />
               </div>
             </div>
 
-            {/* Desktop filters */}
-            <div className="hidden flex-wrap items-center gap-x-5 gap-y-3 border-t border-line py-3 lg:flex">
-              <AgeChips value={f.ages} onChange={setAges} />
-              <span className="h-6 w-px bg-line" aria-hidden />
-              <SubjectChips value={f.cat} onChange={(cat) => set({ cat })} />
-            </div>
-
             {/* Mobile filters */}
-            <div className="flex items-center gap-3 border-t border-line py-2.5 lg:hidden">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line py-2.5 lg:hidden">
               <FilterSheet
                 f={f}
                 set={set}
                 setAges={setAges}
-                activeCount={activeCount}
+                activeCount={sheetCount}
                 countLabel={countLabel}
               />
-              <div className="ml-auto">
-                <SortSelect value={f.sort} onChange={(sort) => set({ sort })} />
-              </div>
+              <FreeSwitch checked={f.free} onChange={(free) => set({ free })} />
             </div>
           </div>
         </div>
@@ -376,60 +368,35 @@ function FreeSwitch({
   );
 }
 
-function SortSelect({
-  value,
-  onChange,
-}: {
-  value: SortKey;
-  onChange: (v: SortKey) => void;
-}) {
-  const { tr } = useHome();
-  const items = SORTS.map((s) => ({ value: s, label: tr(t.list.sorts[s]) }));
+/** Ten-plus hosts would be a wall of chips, so organizers get a dropdown */
+function OrgSelect({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const { tr, lang } = useHome();
+  const items = [{ value: "", label: tr(t.list.allOrgs) }, ...ORGS.map((o) => ({ value: o.key, label: o.label[lang] }))];
   return (
-    <Select.Root
-      items={items}
-      value={value}
-      onValueChange={(v) => v && onChange(v as SortKey)}
-    >
+    <Select.Root items={items} value={value} onValueChange={(v) => onChange((v as string) ?? "")}>
       <Select.Trigger
-        aria-label={tr(t.list.sort)}
-        className="flex min-h-10 items-center gap-2 rounded-full border border-line bg-white px-4 text-sm font-medium hover:border-ink/40"
+        aria-labelledby="org-label"
+        className="flex min-h-12 w-full items-center justify-between gap-2 rounded-2xl border border-line bg-white px-4 text-left font-medium hover:border-ink/40 data-[popup-open]:border-indigo"
       >
-        <span className="hidden text-ink-soft sm:inline">
-          {tr(t.list.sort)}:
-        </span>
-        <Select.Value />
+        <Select.Value className="truncate" />
         <Select.Icon className="text-ink-soft">
           <svg viewBox="0 0 12 12" className="size-3" aria-hidden>
-            <path
-              d="M3 4.5l3 3 3-3"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              fill="none"
-              strokeLinecap="round"
-            />
+            <path d="M3 4.5l3 3 3-3" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinecap="round" />
           </svg>
         </Select.Icon>
       </Select.Trigger>
       <Select.Portal>
-        <Select.Positioner
-          sideOffset={6}
-          alignItemWithTrigger={false}
-          align="end"
-          className="z-50"
-        >
-          <Select.Popup className="min-w-48 rounded-2xl border border-line bg-white p-1.5 shadow-[0_16px_40px_-16px_rgba(30,30,46,0.35)] transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0">
+        <Select.Positioner sideOffset={6} alignItemWithTrigger={false} className="z-[60]">
+          <Select.Popup className="max-h-[min(var(--available-height),22rem)] w-[var(--anchor-width)] overflow-y-auto rounded-2xl border border-line bg-white p-1.5 shadow-[0_16px_40px_-16px_rgba(30,30,46,0.35)] transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0">
             <Select.List>
               {items.map((it) => (
                 <Select.Item
-                  key={it.value}
+                  key={it.value || "all"}
                   value={it.value}
                   className="flex min-h-11 cursor-pointer items-center justify-between gap-4 rounded-xl px-3 outline-none data-[highlighted]:bg-indigo-wash"
                 >
                   <Select.ItemText>{it.label}</Select.ItemText>
-                  <Select.ItemIndicator className="text-indigo">
-                    ✓
-                  </Select.ItemIndicator>
+                  <Select.ItemIndicator className="text-indigo">✓</Select.ItemIndicator>
                 </Select.Item>
               ))}
             </Select.List>
@@ -476,7 +443,8 @@ function FilterSheet({
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 z-50 bg-ink/40 transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
-        <Dialog.Popup className="fixed inset-x-0 bottom-0 z-50 flex max-h-[85dvh] flex-col rounded-t-3xl bg-white transition-transform data-[ending-style]:translate-y-full data-[starting-style]:translate-y-full">
+        {/* Bottom sheet on phones (thumb reach), right-side drawer on desktop */}
+        <Dialog.Popup className="fixed inset-x-0 bottom-0 z-50 flex max-h-[85dvh] flex-col rounded-t-3xl bg-white transition-transform data-[ending-style]:translate-y-full data-[starting-style]:translate-y-full lg:inset-y-0 lg:right-0 lg:left-auto lg:max-h-none lg:w-[26rem] lg:rounded-none lg:rounded-l-3xl lg:data-[ending-style]:translate-x-full lg:data-[ending-style]:translate-y-0 lg:data-[starting-style]:translate-x-full lg:data-[starting-style]:translate-y-0">
           <div className="flex items-center justify-between px-5 pt-5">
             <Dialog.Title className="font-display text-2xl font-semibold">
               {tr(t.list.filters)}
@@ -506,14 +474,17 @@ function FilterSheet({
               </legend>
               <SubjectChips value={f.cat} onChange={(cat) => set({ cat })} />
             </fieldset>
-            <FreeSwitch checked={f.free} onChange={(free) => set({ free })} />
+            <div>
+              <p id="org-label" className="mb-3 font-semibold">{tr(t.list.org)}</p>
+              <OrgSelect value={f.org} onChange={(org) => set({ org })} />
+            </div>
           </div>
           <div className="flex gap-3 border-t border-line p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
             <button
               type="button"
               onClick={() => {
                 setAges([]);
-                set({ ages: [], cat: "all", free: false });
+                set({ ages: [], cat: "all", org: "" });
               }}
               className="min-h-12 rounded-full px-4 font-semibold text-ink-soft hover:text-ink"
             >
@@ -559,6 +530,13 @@ function usePills(
       label: cats.find((c) => c.key === f.cat)!.label[lang],
       remove: () => set({ cat: "all" }),
       without: { cat: "all" },
+    });
+  if (f.org)
+    pills.push({
+      key: "org",
+      label: ORGS.find((o) => o.key === f.org)!.label[lang],
+      remove: () => set({ org: "" }),
+      without: { org: "" },
     });
   if (f.free)
     pills.push({
