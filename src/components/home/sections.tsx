@@ -45,82 +45,83 @@ export function HowItWorks() {
     <section className="bg-indigo-wash py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <h2 className="display text-4xl font-bold sm:text-5xl">{tr(t.how.title)}</h2>
-        <ol className="mt-14 grid gap-16 md:grid-cols-3 md:gap-12">
-          {t.how.steps.map((s, i) => (
-            <li key={i} className="relative">
-              {/* A dotted sine wave leads to the next step: across the top on desktop, down between cards on phones */}
-              {i < t.how.steps.length - 1 && <StepLink />}
-              <div className="relative z-10 h-full overflow-hidden rounded-3xl bg-white">
-                <div className="relative aspect-[16/10] p-4 sm:p-6 md:aspect-[4/3]" style={{ backgroundColor: panels[i] }}>
-                  {art[i]}
-                  <span className="display absolute top-4 left-4 grid size-12 place-items-center rounded-full bg-indigo text-xl font-bold text-white shadow-[0_6px_16px_-6px_rgba(36,34,110,0.6)]">
-                    {num(i + 1, lang)}
-                  </span>
+        {/* @container: the wave's height follows the card width, so its dips always land at the art's bottom edge */}
+        <div className="@container relative mt-14">
+          <StepWave />
+          <ol className="grid gap-16 md:grid-cols-3 md:gap-12">
+            {t.how.steps.map((s, i) => (
+              <li key={i} className="relative">
+                {/* Phones: a short wave runs down between the stacked cards */}
+                {i < t.how.steps.length - 1 && <StepLink />}
+                <div className="relative z-10 h-full overflow-hidden rounded-3xl bg-white">
+                  <div className="relative aspect-[16/10] p-4 sm:p-6 md:aspect-[4/3]" style={{ backgroundColor: panels[i] }}>
+                    {art[i]}
+                    <span className="display absolute top-4 left-4 grid size-12 place-items-center rounded-full bg-indigo text-xl font-bold text-white shadow-[0_6px_16px_-6px_rgba(36,34,110,0.6)]">
+                      {num(i + 1, lang)}
+                    </span>
+                  </div>
+                  <div className="p-5 sm:p-6">
+                    <h3 className="font-display text-2xl font-semibold">{tr(s.t)}</h3>
+                    <p className="mt-1.5 text-ink-soft">{tr(s.d)}</p>
+                  </div>
                 </div>
-                <div className="p-5 sm:p-6">
-                  <h3 className="font-display text-2xl font-semibold">{tr(s.t)}</h3>
-                  <p className="mt-1.5 text-ink-soft">{tr(s.d)}</p>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ol>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
 }
 
-/**
- * A sine wave sampled into a path. `ease` lifts the line off the step number and sets it back
- * down, so each link starts and ends on a badge and ripples in between.
- */
-function sinePath(len: number, base: number, amp: number, periods: number, lift: number, vertical = false) {
+const dotted = {
+  fill: "none",
+  stroke: "#6563F1",
+  strokeWidth: 4,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  strokeDasharray: "0.5 10",
+};
+const arrowHead = { fill: "none", stroke: "#6563F1", strokeWidth: 4, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+
+/** Samples y = f(x) into a polyline path. */
+function plot(f: (u: number) => [number, number], steps = 160) {
   const pts: string[] = [];
-  const steps = 120;
   for (let k = 0; k <= steps; k++) {
-    const u = k / steps;
-    const ease = Math.sin((Math.PI / 2) * Math.min(1, u / 0.15, (1 - u) / 0.15));
-    const along = u * len;
-    const across = base - ease * (lift + amp * Math.sin(2 * Math.PI * periods * u));
-    pts.push(vertical ? `${across.toFixed(1)} ${along.toFixed(1)}` : `${along.toFixed(1)} ${across.toFixed(1)}`);
+    const [x, y] = f(k / steps);
+    pts.push(`${x.toFixed(1)} ${y.toFixed(1)}`);
   }
   return `M${pts.join(" L")}`;
 }
-const WAVE_DESKTOP = sinePath(300, 64, 15, 3, 38);
-const WAVE_PHONE = sinePath(64, 30, 14, 1.5, 0, true);
 
-/** The dotted sine wave from one step's number to the next. */
-function StepLink() {
-  const line = {
-    fill: "none",
-    stroke: "#6563F1",
-    strokeWidth: 4,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    strokeDasharray: "0.5 10",
-    vectorEffect: "non-scaling-stroke" as const,
-  };
-  const head = { fill: "none", stroke: "#6563F1", strokeWidth: 4, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+/*
+ * Desktop: one big sine wave sweeping across all three steps, 1.5 periods:
+ * low at card 1's art, up over the gap to step 2, down through card 2, up again to step 3.
+ */
+const BIG_WAVE = plot((u) => [u * 900, 50 + 46 * Math.cos((2 * Math.PI * u * 0.9) / 0.6)]);
+
+function StepWave() {
   return (
-    <>
-      {/* desktop: from this badge, a wave over the cards, down into the next badge (badge centre = 40px in) */}
-      <svg
-        aria-hidden
-        viewBox="0 0 300 64"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute -top-12 left-10 z-20 hidden h-16 w-[calc(100%+3rem)] overflow-visible md:block"
-      >
-        <path d={WAVE_DESKTOP} {...line} />
-      </svg>
-      <svg aria-hidden viewBox="0 0 18 12" className="pointer-events-none absolute top-0.5 left-[calc(100%+3rem+31px)] z-20 hidden w-[18px] md:block">
-        <path d="M2 2 L9 10 L16 2" {...head} />
-      </svg>
-      {/* phones: the same wave running down between the stacked cards */}
-      <svg aria-hidden viewBox="0 0 60 80" className="pointer-events-none absolute -bottom-16 left-1/2 z-20 h-20 w-16 -translate-x-1/2 md:hidden">
-        <path d={WAVE_PHONE} {...line} vectorEffect={undefined} />
-        <path d="M21 64 L30 74 L39 64" {...head} />
-      </svg>
-    </>
+    <svg
+      aria-hidden
+      viewBox="0 0 1000 100"
+      preserveAspectRatio="none"
+      className="pointer-events-none absolute -top-14 left-0 z-0 hidden h-[calc(25cqw+2rem)] w-full overflow-visible md:block"
+    >
+      <path d={BIG_WAVE} {...dotted} vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}
+
+/* Phones: a vertical sine between stacked cards, ending in an arrow */
+const PHONE_WAVE = plot((u) => [30 + 14 * Math.sin(2 * Math.PI * 1.5 * u) * Math.sin(Math.PI * u), u * 64], 60);
+
+function StepLink() {
+  return (
+    <svg aria-hidden viewBox="0 0 60 80" className="pointer-events-none absolute -bottom-16 left-1/2 z-20 h-20 w-16 -translate-x-1/2 md:hidden">
+      <path d={PHONE_WAVE} {...dotted} />
+      <path d="M21 64 L30 74 L39 64" {...arrowHead} />
+    </svg>
   );
 }
 
