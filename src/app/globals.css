@@ -24,9 +24,15 @@
 
 html {
   scroll-behavior: smooth;
+  /* A page that is even 1px wider than the screen makes phone browsers zoom out and back while scrolling */
+  overflow-x: clip;
+  /* Stop phones enlarging text on their own when the page scrolls or rotates */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
+  overflow-x: clip;
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);

@@ -221,7 +221,7 @@ export function ContestsBrowser() {
             </div>
 
             {/* Mobile filters */}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line py-2.5 lg:hidden">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line py-2 lg:hidden">
               <FilterSheet
                 f={f}
                 set={set}

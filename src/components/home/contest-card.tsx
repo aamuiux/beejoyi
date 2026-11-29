@@ -18,10 +18,13 @@ export function ContestCard({ c }: { c: Contest }) {
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-colors hover:border-indigo">
       <div
-        className={`relative aspect-[16/9] p-6 ${status === "ended" ? "saturate-[.35]" : ""}`}
+        className={`relative aspect-[16/9] ${status === "ended" ? "saturate-[.35]" : ""}`}
         style={{ background: c.poster.bg }}
       >
-        <PosterArt shape={c.poster.shape} ink={c.poster.ink} />
+        {/* The drawing fits inside the 16:9 box; it must never make the box taller */}
+        <div className="absolute inset-x-8 inset-y-5">
+          <PosterArt shape={c.poster.shape} ink={c.poster.ink} />
+        </div>
         {/* The fee only matters while you can still join; a finished contest drops it */}
         {status !== "ended" && (
           <span
