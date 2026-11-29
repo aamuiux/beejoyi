@@ -109,9 +109,11 @@ function NextUp({ a }: { a: (typeof myActivities)[number] }) {
   const { tr, lang } = useHome();
   const c = contests.find((x) => x.id === a.contest)!;
   return (
-    <section aria-labelledby="next-up" className="grid overflow-hidden rounded-[2rem] bg-white ring-2 ring-indigo sm:grid-cols-[14rem_1fr]">
-      <div className="relative aspect-[16/9] p-6 sm:aspect-auto" style={{ background: c.poster.bg }}>
-        <PosterArt shape={c.poster.shape} ink={c.poster.ink} />
+    <section aria-labelledby="next-up" className="grid grid-cols-1 overflow-hidden rounded-[2rem] bg-white ring-2 ring-indigo sm:grid-cols-[14rem_1fr]">
+      <div className="relative aspect-[16/9] sm:aspect-auto sm:min-h-40" style={{ background: c.poster.bg }}>
+        <div className="absolute inset-6">
+          <PosterArt shape={c.poster.shape} ink={c.poster.ink} />
+        </div>
       </div>
       <div className="p-5 sm:p-7">
         <p id="next-up" className="font-semibold text-indigo-ink">

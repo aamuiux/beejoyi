@@ -190,7 +190,7 @@ function FeaturedSlider() {
             aria-roledescription="slide"
             aria-label={`${num(i + 1, lang)} / ${num(slides.length, lang)}`}
             aria-hidden={i !== index}
-            className="grid w-full shrink-0 snap-center lg:grid-cols-[1.4fr_1fr]"
+            className="grid w-full shrink-0 snap-center grid-cols-1 lg:grid-cols-[1.4fr_1fr]"
           >
             <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[26rem]" style={{ background: bgOf(e.art) }}>
               <Medal place={e.place} className="absolute top-4 left-4 z-10" />

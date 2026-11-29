@@ -94,12 +94,15 @@ export function ContestDetail({ id }: { id: string }) {
           <span aria-hidden>‹</span> {tr(detail.back)}
         </Link>
 
-        <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,26rem)_1fr] lg:items-center">
+        {/* grid-cols-1 = minmax(0,1fr): Safari otherwise lets the drawing widen the column past the screen */}
+        <div className="mt-4 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,26rem)_1fr] lg:items-center">
           <div
-            className={`relative aspect-[4/3] rounded-3xl p-10 ${status === "ended" ? "saturate-[.35]" : ""}`}
+            className={`relative aspect-[4/3] rounded-3xl ${status === "ended" ? "saturate-[.35]" : ""}`}
             style={{ background: c.poster.bg }}
           >
-            <PosterArt shape={c.poster.shape} ink={c.poster.ink} />
+            <div className="absolute inset-10">
+              <PosterArt shape={c.poster.shape} ink={c.poster.ink} />
+            </div>
           </div>
 
           <div>

@@ -38,8 +38,10 @@ export function LoginPage() {
     <AuthShell
       aside={
         <div className="rounded-[2rem] bg-indigo-wash p-10">
-          <div className="aspect-[4/3]">
-            <CertificateArt name={tr(t.how.art.name)} title={tr(t.how.art.certificate)} />
+          <div className="relative aspect-[4/3]">
+            <div className="absolute inset-0">
+              <CertificateArt name={tr(t.how.art.name)} title={tr(t.how.art.certificate)} />
+            </div>
           </div>
           <p className="display mt-6 text-3xl font-bold">{tr(auth.login.asideTitle)}</p>
         </div>
@@ -90,8 +92,10 @@ export function SignupPage() {
     <AuthShell
       aside={
         <div className="rounded-[2rem] bg-[#E3F2E9] p-10">
-          <div className="aspect-[4/3]">
-            <JoinArt cta={tr(t.how.art.join)} />
+          <div className="relative aspect-[4/3]">
+            <div className="absolute inset-0">
+              <JoinArt cta={tr(t.how.art.join)} />
+            </div>
           </div>
           <p className="display mt-6 text-2xl font-bold">{tr(s.perksTitle)}</p>
           <ul className="mt-4 space-y-3">
