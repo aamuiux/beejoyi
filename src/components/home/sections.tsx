@@ -7,7 +7,8 @@ import { gamesPage, leaderboard, num, showcaseEntries, t, type L } from "@/lib/c
 import { BookIcon, BotIcon, CheckIcon, ClockIcon, LockIcon, ScorecardIcon, SoloIcon, TeamIcon, TrophyIcon } from "@/components/icons";
 import { useHome } from "@/lib/home-state";
 import { LangToggle, Logo } from "./site-header";
-import { CertificateArt, JoinArt, SubmitArt, WinnerArt } from "./step-art";
+import { RewardScene } from "./reward-scene";
+import { CertificateArt, JoinArt, SubmitArt } from "./step-art";
 import { WinnerCard } from "./winner-card";
 
 /* ---------- Trust strip ---------- */
@@ -521,37 +522,25 @@ export function FaqList({ items }: { items: readonly { q: L; a: L }[] }) {
 }
 
 /* ---------- Final CTA + footer ---------- */
+/** One big line, one big button, then a scene of rewards with a child peeking out of a phone. */
 export function FinalCta() {
-  const { tr, lang } = useHome();
+  const { tr } = useHome();
   return (
-    <section id="join" className="px-4 pb-16 sm:px-6">
-      {/* A winner on the podium on the left: "you could be next" as a picture */}
-      <div className="mx-auto grid max-w-7xl grid-cols-1 overflow-hidden rounded-[2rem] bg-honey lg:grid-cols-[1.1fr_1fr]">
-        <div className="relative aspect-[6/5] lg:aspect-auto lg:min-h-[30rem]">
-          <div className="absolute inset-x-4 top-6 bottom-0 lg:inset-x-8 lg:top-10">
-            <WinnerArt label={tr(t.final.alt)} places={[num(1, lang), num(2, lang), num(3, lang)]} />
-          </div>
-        </div>
-        <div className="flex flex-col justify-center px-6 py-12 sm:px-12 sm:py-16">
-          <h2 className="display text-4xl font-bold sm:text-6xl">{tr(t.final.title)}</h2>
-          <p className="mt-4 max-w-md text-lg text-ink/80">{tr(t.final.sub)}</p>
-          <ul className="mt-6 space-y-2 text-ink/90">
-            {t.final.points.map((pt, i) => (
-              <li key={i} className="flex items-center gap-2.5 font-medium">
-                <span className="grid size-6 shrink-0 place-items-center rounded-full bg-ink text-honey">
-                  <CheckIcon className="size-3.5" />
-                </span>
-                {tr(pt)}
-              </li>
-            ))}
-          </ul>
-          <Link
-            href="/signup"
-            className="mt-8 inline-flex min-h-14 items-center self-start rounded-full bg-ink px-8 text-lg font-semibold text-white hover:bg-night"
-          >
-            {tr(t.nav.join)}
-          </Link>
-        </div>
+    <section id="join" aria-labelledby="final-title" className="overflow-hidden bg-white pt-16 text-center sm:pt-24">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <h2 id="final-title" className="display text-5xl font-bold text-indigo sm:text-6xl lg:text-7xl">
+          {tr(t.final.title)}
+        </h2>
+        <p className="mx-auto mt-4 max-w-md text-lg text-ink-soft">{tr(t.final.sub)}</p>
+        <Link
+          href="/signup"
+          className="mt-8 inline-flex min-h-14 w-full max-w-xs items-center justify-center rounded-2xl bg-indigo px-10 text-lg font-bold text-white shadow-[0_5px_0_0_var(--color-indigo-ink)] transition-[transform,box-shadow] hover:bg-[#7573f3] active:translate-y-[3px] active:shadow-[0_2px_0_0_var(--color-indigo-ink)] sm:w-auto"
+        >
+          {tr(t.nav.join)}
+        </Link>
+      </div>
+      <div className="relative mt-2 h-60 sm:h-72 lg:h-80">
+        <RewardScene label={tr(t.final.alt)} />
       </div>
     </section>
   );

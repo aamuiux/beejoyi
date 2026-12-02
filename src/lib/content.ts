@@ -566,12 +566,7 @@ export const t = {
   final: {
     title: { bn: "পরের বিজয়ী হতে পারো তুমি", en: "The next winner could be you" },
     sub: { bn: "ফ্রি অ্যাকাউন্ট খোলো, আজই প্রথম কনটেস্টে যোগ দাও।", en: "Create a free account and join your first contest today." },
-    points: [
-      { bn: "যে শেষ করে, সে-ই পায় সার্টিফিকেট", en: "Everyone who finishes gets a certificate" },
-      { bn: "বেশিরভাগ কনটেস্ট ফ্রি", en: "Most contests are free" },
-      { bn: "প্রি-স্কুল থেকে এইচএসসি, সবার জন্য", en: "For everyone, preschool to HSC" },
-    ],
-    alt: { bn: "বিজয়ী মঞ্চের সবার উপরে এক ছাত্রী ট্রফি তুলে ধরেছে, দুই বন্ধু হাততালি দিচ্ছে", en: "A schoolgirl on the top step of a podium holds up a trophy while two friends cheer" },
+    alt: { bn: "ফোনের ভেতর থেকে একটি শিশু উঁকি দিচ্ছে, চারপাশে ট্রফি, মেডেল, তারা আর সার্টিফিকেট ভাসছে", en: "A child peeks out of a phone, surrounded by a floating trophy, medal, star and certificate" },
   },
   footer: {
     tag: { bn: "বাংলাদেশের শিক্ষার্থীদের কনটেস্ট প্ল্যাটফর্ম", en: "The contest platform for students in Bangladesh" },
