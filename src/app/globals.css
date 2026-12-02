@@ -111,6 +111,25 @@ textarea {
   opacity: 1;
 }
 
+/* Rewards in the closing scene bob gently; each one has its own pace and delay */
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(var(--bob, -12px));
+  }
+}
+.bob {
+  animation: bob var(--d, 3.4s) cubic-bezier(0.45, 0, 0.55, 1) var(--delay, 0s) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bob {
+    animation: none;
+  }
+}
+
 .no-scrollbar {
   scrollbar-width: none;
 }

@@ -88,14 +88,11 @@ export function SiteHeader() {
             <AccountMenu />
           ) : (
             <>
-              <Link href="/login" className="hidden px-2 py-2 font-medium text-ink hover:text-indigo-ink sm:inline">
-                {tr(t.nav.login)}
-              </Link>
               <Link
-                href="/signup"
-                className="inline-flex min-h-11 items-center rounded-full bg-indigo px-5 font-semibold text-white hover:bg-indigo-ink"
+                href="/login"
+                className="inline-flex min-h-11 items-center rounded-full bg-indigo px-6 font-semibold text-white hover:bg-indigo-ink"
               >
-                {tr(t.nav.join)}
+                {tr(t.nav.login)}
               </Link>
             </>
           )}
@@ -107,7 +104,7 @@ export function SiteHeader() {
 }
 
 function MobileMenu() {
-  const { tr, user } = useHome();
+  const { tr } = useHome();
   return (
     <Dialog.Root>
       <Dialog.Trigger
@@ -137,11 +134,6 @@ function MobileMenu() {
           <Dialog.Close render={<Link href="/pricing?for=institutions" />} className="rounded-xl px-3 py-3 text-lg font-semibold text-night hover:bg-indigo-wash">
             {tr(t.nav.forInst)}
           </Dialog.Close>
-          {!user && (
-            <Dialog.Close render={<Link href="/login" />} className="rounded-xl px-3 py-3 text-lg font-medium hover:bg-indigo-wash">
-              {tr(t.nav.login)}
-            </Dialog.Close>
-          )}
           <div className="mt-auto">
             <LangToggle />
           </div>

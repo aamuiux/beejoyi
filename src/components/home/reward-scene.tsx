@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 /**
  * The closing scene: rewards float around a phone and a child peeks out of it.
  * Drawn so the middle 600 units carry the story; on a phone the sides are cropped, not squashed.
@@ -19,55 +21,71 @@ export function RewardScene({ label }: { label: string }) {
         <rect x="318" y="96" width="14" height="14" rx="3" fill="#B9B8FA" transform="rotate(20 325 103)" />
         <rect x="880" y="86" width="14" height="14" rx="3" fill="#F28AA8" transform="rotate(-18 887 93)" />
         <rect x="452" y="64" width="12" height="12" rx="3" fill="#6563F1" transform="rotate(32 458 70)" />
-        <rect x="746" y="58" width="12" height="12" rx="3" fill="#B9B8FA" transform="rotate(-24 752 64)" />
+        <rect x="690" y="46" width="12" height="12" rx="3" fill="#B9B8FA" transform="rotate(-24 696 52)" />
         <rect x="262" y="190" width="12" height="12" rx="3" fill="#F28AA8" transform="rotate(12 268 196)" />
         <rect x="946" y="206" width="12" height="12" rx="3" fill="#B9B8FA" transform="rotate(40 952 212)" />
         <circle cx="508" cy="132" r="6" fill="#FFC329" />
         <circle cx="698" cy="116" r="6" fill="#6563F1" />
       </g>
 
-      {/* Left: trophy, gem, coins */}
-      <g transform="translate(392 176) rotate(-12)">
-        <path d="M-32 -42H32V-6a32 32 0 0 1-64 0Z" fill="#FFC329" />
-        <path d="M-32 -32H-50a15 15 0 0 0 17 26M32 -32H50a15 15 0 0 1-17 26" fill="none" stroke="#FFC329" strokeWidth="8" strokeLinecap="round" />
-        <path d="M-19 -32V-8" stroke="#FFE08A" strokeWidth="7" strokeLinecap="round" />
-        <rect x="-7" y="24" width="14" height="18" fill="#E0A100" />
-        <rect x="-26" y="42" width="52" height="13" rx="4" fill="#FFC329" />
+      {/* Left: trophy, gem, coins. Each sits in its own outer <g> (position) and bobs in the inner one */}
+      <g transform="translate(340 168) rotate(-12)">
+        <g className="bob" style={{ "--d": "3.6s", "--delay": "-0.4s" } as CSSProperties}>
+          <path d="M-32 -42H32V-6a32 32 0 0 1-64 0Z" fill="#FFC329" />
+          <path d="M-32 -32H-50a15 15 0 0 0 17 26M32 -32H50a15 15 0 0 1-17 26" fill="none" stroke="#FFC329" strokeWidth="8" strokeLinecap="round" />
+          <path d="M-19 -32V-8" stroke="#FFE08A" strokeWidth="7" strokeLinecap="round" />
+          <rect x="-7" y="24" width="14" height="18" fill="#E0A100" />
+          <rect x="-26" y="42" width="52" height="13" rx="4" fill="#FFC329" />
+        </g>
       </g>
-      <g transform="translate(318 258)">
-        <path d="M0-24L21-12V12L0 24L-21 12V-12Z" fill="#4DA3FF" />
-        <path d="M0-24L21-12L0 0L-21-12Z" fill="#9CCDFF" />
+      <g transform="translate(258 270)">
+        <g className="bob" style={{ "--d": "3s", "--delay": "-1.6s", "--bob": "-10px" } as CSSProperties}>
+          <path d="M0-24L21-12V12L0 24L-21 12V-12Z" fill="#4DA3FF" />
+          <path d="M0-24L21-12L0 0L-21-12Z" fill="#9CCDFF" />
+        </g>
       </g>
-      <g transform="translate(452 232)">
-        <ellipse cy="8" rx="38" ry="13" fill="#E0A100" />
-        <ellipse rx="38" ry="13" fill="#FFC329" />
-        <ellipse rx="24" ry="7.5" fill="#FFD766" />
+      <g transform="translate(436 240)">
+        <g className="bob" style={{ "--d": "3.2s", "--delay": "-2.2s", "--bob": "-9px" } as CSSProperties}>
+          <ellipse cy="8" rx="38" ry="13" fill="#E0A100" />
+          <ellipse rx="38" ry="13" fill="#FFC329" />
+          <ellipse rx="24" ry="7.5" fill="#FFD766" />
+        </g>
       </g>
-      <g transform="translate(470 138) rotate(-8)">
-        <ellipse cy="7" rx="30" ry="11" fill="#E0A100" />
-        <ellipse rx="30" ry="11" fill="#FFC329" />
-        <ellipse rx="19" ry="6.5" fill="#FFD766" />
+      <g transform="translate(452 112) rotate(-8)">
+        <g className="bob" style={{ "--d": "4s", "--delay": "-0.9s", "--bob": "-13px" } as CSSProperties}>
+          <ellipse cy="7" rx="30" ry="11" fill="#E0A100" />
+          <ellipse rx="30" ry="11" fill="#FFC329" />
+          <ellipse rx="19" ry="6.5" fill="#FFD766" />
+        </g>
       </g>
 
       {/* Right: medal, star, heart, certificate */}
-      <g transform="translate(806 190)">
-        <path d="M-16 -44L-6 -8H6L16 -44Z" fill="#E0457B" />
-        <circle cy="14" r="30" fill="#FFC329" />
-        <circle cy="14" r="20" fill="#FFD766" />
-        <path d="M0 2L4 11L14 12L7 19L9 29L0 24L-9 29L-7 19L-14 12L-4 11Z" fill="#FFC329" />
+      <g transform="translate(836 190)">
+        <g className="bob" style={{ "--d": "3.8s", "--delay": "-1.2s" } as CSSProperties}>
+          <path d="M-16 -44L-6 -8H6L16 -44Z" fill="#E0457B" />
+          <circle cy="14" r="30" fill="#FFC329" />
+          <circle cy="14" r="20" fill="#FFD766" />
+          <path d="M0 2L4 11L14 12L7 19L9 29L0 24L-9 29L-7 19L-14 12L-4 11Z" fill="#FFC329" />
+        </g>
       </g>
-      <g transform="translate(742 112) rotate(14)">
-        <path d="M0-26L7.6-8.4L26-7L12 5L16.5 23.5L0 13.5L-16.5 23.5L-12 5L-26-7L-7.6-8.4Z" fill="#FFC329" />
+      <g transform="translate(752 96) rotate(14)">
+        <g className="bob" style={{ "--d": "3.1s", "--delay": "-0.2s", "--bob": "-14px" } as CSSProperties}>
+          <path d="M0-26L7.6-8.4L26-7L12 5L16.5 23.5L0 13.5L-16.5 23.5L-12 5L-26-7L-7.6-8.4Z" fill="#FFC329" />
+        </g>
       </g>
-      <g transform="translate(884 150) rotate(12)">
-        <path d="M0 24C-36-2-26-30-7-26C-2-25 0-20 0-17C0-20 2-25 7-26C26-30 36-2 0 24Z" fill="#F28AA8" />
+      <g transform="translate(930 112) rotate(12)">
+        <g className="bob" style={{ "--d": "3.4s", "--delay": "-2.6s", "--bob": "-11px" } as CSSProperties}>
+          <path d="M0 24C-36-2-26-30-7-26C-2-25 0-20 0-17C0-20 2-25 7-26C26-30 36-2 0 24Z" fill="#F28AA8" />
+        </g>
       </g>
-      <g transform="translate(900 256) rotate(-10)">
-        <rect x="-38" y="-26" width="76" height="52" rx="6" fill="#fff" />
-        <rect x="-30" y="-18" width="60" height="6" rx="3" fill="#B9B8FA" />
-        <rect x="-30" y="-6" width="40" height="5" rx="2.5" fill="#E4E6EE" />
-        <rect x="-30" y="4" width="48" height="5" rx="2.5" fill="#E4E6EE" />
-        <circle cx="22" cy="12" r="8" fill="#FFC329" />
+      <g transform="translate(962 258) rotate(-10)">
+        <g className="bob" style={{ "--d": "4.2s", "--delay": "-1.9s", "--bob": "-9px" } as CSSProperties}>
+          <rect x="-38" y="-26" width="76" height="52" rx="6" fill="#fff" />
+          <rect x="-30" y="-18" width="60" height="6" rx="3" fill="#B9B8FA" />
+          <rect x="-30" y="-6" width="40" height="5" rx="2.5" fill="#E4E6EE" />
+          <rect x="-30" y="4" width="48" height="5" rx="2.5" fill="#E4E6EE" />
+          <circle cx="22" cy="12" r="8" fill="#FFC329" />
+        </g>
       </g>
 
       {/* The phone, with a child peeking out of it */}
