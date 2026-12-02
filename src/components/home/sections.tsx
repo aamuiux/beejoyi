@@ -539,8 +539,15 @@ export function FinalCta() {
           {tr(t.nav.join)}
         </Link>
       </div>
-      <div className="relative mt-2 h-60 sm:h-72 lg:h-80">
-        <RewardScene label={tr(t.final.alt)} />
+      {/* The scene is capped at 1280px so it is never cropped on big screens; the hills run on to the screen edges */}
+      <div className="relative mt-2 h-60 sm:h-72 lg:h-80 xl:h-96">
+        <div aria-hidden className="absolute bottom-0 left-0 h-[32.2%] w-[max(0px,calc((100%-1280px)/2))] bg-indigo" />
+        <div aria-hidden className="absolute right-0 bottom-0 h-[32.2%] w-[max(0px,calc((100%-1280px)/2))] bg-indigo" />
+        <div aria-hidden className="absolute bottom-0 left-0 h-[20%] w-[max(0px,calc((100%-1280px)/2))] bg-indigo-ink" />
+        <div aria-hidden className="absolute right-0 bottom-0 h-[20%] w-[max(0px,calc((100%-1280px)/2))] bg-indigo-ink" />
+        <div className="relative mx-auto h-full max-w-[1280px]">
+          <RewardScene label={tr(t.final.alt)} />
+        </div>
       </div>
     </section>
   );

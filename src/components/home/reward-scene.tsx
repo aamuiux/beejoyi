@@ -7,10 +7,10 @@ export function RewardScene({ label }: { label: string }) {
   return (
     <svg viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" role="img" aria-label={label} className="absolute inset-0 h-full w-full">
       {/* Hills */}
-      <path d="M0 360V268Q110 214 290 246Q420 270 480 360Z" fill="#6563F1" />
-      <path d="M1200 360V268Q1090 214 910 246Q780 270 720 360Z" fill="#6563F1" />
-      <path d="M0 360V300Q90 270 220 296Q330 318 380 360Z" fill="#4846D2" />
-      <path d="M1200 360V300Q1110 270 980 296Q870 318 820 360Z" fill="#4846D2" />
+      <path d="M0 360V244C100 244 180 226 290 244Q420 268 480 360Z" fill="#6563F1" />
+      <path d="M1200 360V244C1100 244 1020 226 910 244Q780 268 720 360Z" fill="#6563F1" />
+      <path d="M0 360V288C80 288 150 282 220 296Q330 318 380 360Z" fill="#4846D2" />
+      <path d="M1200 360V288C1120 288 1050 282 980 296Q870 318 820 360Z" fill="#4846D2" />
       <ellipse cx="170" cy="286" rx="46" ry="9" fill="#4846D2" opacity=".35" />
       <ellipse cx="1030" cy="286" rx="46" ry="9" fill="#4846D2" opacity=".35" />
 
