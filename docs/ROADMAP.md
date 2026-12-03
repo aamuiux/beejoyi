@@ -2,6 +2,10 @@
 
 Last updated: 4 Dec 2026
 
+## Nine games on /games (4 Dec 2026)
+- Added Chess, Connect Four, Memory Match, Sudoku and Tic-Tac-Toe, each with a drawn moving preview. All Games lists nine; the homepage keeps its row of four.
+- New games offer vs bot (Sudoku and 2048 are solo). Minutes and "played today" counts are samples. Game screens are still not built.
+
 ## Contest details and submission form (4 Dec 2026)
 - Finished contests: no side card or bottom bar; results use the full width.
 - Winner cards show two scores, public and total. Places follow the judges' total; the public score never adds to it (sample numbers).

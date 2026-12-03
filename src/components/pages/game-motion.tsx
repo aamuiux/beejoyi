@@ -140,9 +140,184 @@ function RockPaperScissors() {
   );
 }
 
+type Piece = "pawn" | "rook" | "knight" | "king";
+
+/** Simple chess pieces, drawn around (0, 0) to sit in a 40 px square */
+function ChessPiece({ kind, dark }: { kind: Piece; dark?: boolean }) {
+  const fill = dark ? "#1E1E2E" : "#fff";
+  return (
+    <g fill={fill} stroke="#1E1E2E" strokeWidth="1.5" strokeLinejoin="round">
+      {kind === "pawn" && (
+        <>
+          <path d="M-8 11Q-3 3-4-3H4Q3 3 8 11Z" />
+          <circle cy="-7" r="6" />
+        </>
+      )}
+      {kind === "rook" && <path d="M-9 11L-7-4H-10V-14H-5V-10H-2.500V-14H2.500V-10H5V-14H10V-4H7L9 11Z" />}
+      {kind === "knight" && <path d="M-8 11Q-9 1 0-4L-9-2L-11-7L-1-15L2-18L4-14Q11-9 9 11Z" />}
+      {kind === "king" && <path d="M-9 11L-7 2Q-13-8-3-8H-1.500V-11H-5V-14H-1.500V-17H1.500V-14H5V-11H1.500V-8H3Q13-8 7 2L9 11Z" />}
+      <rect x="-12" y="11" width="24" height="6" rx="2" />
+    </g>
+  );
+}
+
+function Chess() {
+  const x = (col: number) => 60 + col * 40;
+  const y = (row: number) => 40 + row * 40;
+  const still: [number, number, Piece, boolean][] = [
+    [0, 0, "rook", true], [4, 0, "king", true], [1, 1, "pawn", true], [5, 1, "pawn", true],
+    [0, 3, "pawn", false], [5, 3, "pawn", false], [1, 4, "rook", false], [3, 4, "king", false],
+  ];
+  return (
+    <Frame bg="#ECEBFE">
+      <rect x="32" y="12" width="256" height="216" rx="14" fill="#6B4426" />
+      {[0, 1, 2, 3, 4].flatMap((r) =>
+        [0, 1, 2, 3, 4, 5].map((i) => <rect key={`${r}${i}`} x={x(i) - 20} y={y(r) - 20} width="40" height="40" fill={(r + i) % 2 ? "#B98457" : "#F2D9A6"} />),
+      )}
+      {still.map(([i, r, kind, dark]) => (
+        <g key={`${i}${r}`} transform={`translate(${x(i)} ${y(r)})`}>
+          <ChessPiece kind={kind} dark={dark} />
+        </g>
+      ))}
+      {/* The knight jumps in an L and takes the pawn */}
+      <g transform={`translate(${x(3)} ${y(1)})`}>
+        <g className="g-take">
+          <ChessPiece kind="pawn" dark />
+        </g>
+      </g>
+      <g transform={`translate(${x(2)} ${y(3)})`}>
+        <g className="g-hop" style={v({ "--dx": "40px", "--dy": "-80px" })}>
+          <ChessPiece kind="knight" />
+        </g>
+      </g>
+    </Frame>
+  );
+}
+
+function ConnectFour() {
+  const x = (col: number) => 70 + col * 30;
+  const y = (row: number) => 52 + row * 30;
+  // column, row (5 = bottom), mine
+  const moves: [number, number, boolean][] = [
+    [1, 5, true], [2, 5, false], [2, 4, true], [3, 5, false], [4, 5, false], [3, 4, true], [4, 4, false], [3, 3, false], [4, 3, true], [4, 2, true],
+  ];
+  const mine = "#6563F1";
+  const theirs = "#E0457B";
+  return (
+    <Frame bg="#E6F0FF">
+      <rect x="48" y="30" width="224" height="194" rx="16" fill="#2B2D5C" />
+      {[0, 1, 2, 3, 4, 5].flatMap((r) => [0, 1, 2, 3, 4, 5, 6].map((i) => <circle key={`${r}${i}`} cx={x(i)} cy={y(r)} r="11.500" fill="#E6F0FF" />))}
+      {moves.map(([i, r, me], n) => (
+        <circle key={n} className="g-drop" style={v({ "--delay": `${n * 0.22}s`, "--from": `${-y(r)}px` })} cx={x(i)} cy={y(r)} r="11.500" fill={me ? mine : theirs} />
+      ))}
+      {/* Four on the diagonal */}
+      <path className="g-line" pathLength={1} d={`M${x(1)} ${y(5)}L${x(4)} ${y(2)}`} stroke="#fff" strokeWidth="6" strokeLinecap="round" fill="none" />
+    </Frame>
+  );
+}
+
+function Symbol({ kind }: { kind: number }) {
+  if (kind === 0) return <circle r="13" fill="#E0457B" />;
+  if (kind === 1) return <path d="M0-15L14 11H-14Z" fill="#1F8A5B" />;
+  return <rect x="-12" y="-12" width="24" height="24" rx="4" fill="#6563F1" />;
+}
+
+function MemoryMatch() {
+  const x = (col: number) => 76 + col * 56;
+  const y = (row: number) => 52 + row * 68;
+  // Two pairs turn over in turn; the other cards stay face down
+  const flips: Record<string, [number, string]> = { "0-0": [0, "0s"], "2-1": [0, "0.35s"], "1-2": [1, "2.2s"], "3-0": [1, "2.55s"] };
+  return (
+    <Frame bg="#FFF1D6">
+      {[0, 1, 2].flatMap((r) =>
+        [0, 1, 2, 3].map((i) => {
+          const flip = flips[`${i}-${r}`];
+          return (
+            <g key={`${r}${i}`} transform={`translate(${x(i)} ${y(r)})`}>
+              {flip && (
+                <g className="g-face" style={v({ "--delay": flip[1] })}>
+                  <rect x="-24" y="-29" width="48" height="58" rx="9" fill="#fff" stroke="#1E1E2E" strokeOpacity=".15" />
+                  <Symbol kind={flip[0]} />
+                </g>
+              )}
+              <g className={flip ? "g-back" : undefined} style={flip ? v({ "--delay": flip[1] }) : undefined}>
+                <rect x="-24" y="-29" width="48" height="58" rx="9" fill="#6563F1" />
+                <circle r="9" fill="none" stroke="#fff" strokeWidth="3" opacity=".7" />
+              </g>
+            </g>
+          );
+        }),
+      )}
+    </Frame>
+  );
+}
+
+function Sudoku() {
+  const x = (col: number) => 70 + col * 20;
+  const y = (row: number) => 30 + row * 20;
+  const given: [number, number, number][] = [
+    [0, 0, 5], [1, 0, 3], [4, 0, 7], [0, 1, 6], [3, 1, 1], [4, 1, 9], [5, 1, 5], [1, 2, 9], [2, 2, 8], [7, 2, 6],
+    [0, 3, 8], [4, 3, 6], [8, 3, 3], [0, 4, 4], [3, 4, 8], [5, 4, 3], [8, 4, 1], [0, 5, 7], [4, 5, 2], [8, 5, 6],
+    [1, 6, 6], [6, 6, 2], [7, 6, 8], [3, 7, 4], [4, 7, 1], [5, 7, 9], [8, 7, 5], [4, 8, 8], [7, 8, 7], [8, 8, 9],
+  ];
+  const filled: [number, number, number][] = [[2, 0, 4], [3, 0, 6], [5, 0, 8], [6, 0, 9], [7, 0, 1], [8, 0, 2]];
+  const digit = (col: number, row: number, n: number, ink: string) => (
+    <text x={x(col) + 10} y={y(row) + 15} textAnchor="middle" fontSize="13" fontWeight="700" fill={ink}>
+      {n}
+    </text>
+  );
+  return (
+    <Frame bg="#E8F2EC">
+      <rect x="62" y="22" width="196" height="196" rx="12" fill="#fff" />
+      <rect x={x(0)} y={y(0)} width="180" height="20" fill="#ECEBFE" />
+      {Array.from({ length: 10 }, (_, i) => (
+        <path key={i} d={`M${x(i)} ${y(0)}V${y(9)}M${x(0)} ${y(i)}H${x(9)}`} stroke="#1E1E2E" strokeWidth={i % 3 ? 0.7 : 2} opacity={i % 3 ? 0.35 : 0.85} />
+      ))}
+      {given.map(([i, r, n]) => (
+        <g key={`${i}${r}`}>{digit(i, r, n, "#1E1E2E")}</g>
+      ))}
+      {/* The top row fills in, one number at a time */}
+      {filled.map(([i, r, n], k) => (
+        <g key={k} className="g-appear" style={v({ "--delay": `${k * 0.4}s` })}>
+          {digit(i, r, n, "#4846D2")}
+        </g>
+      ))}
+    </Frame>
+  );
+}
+
+function TicTacToe() {
+  const x = (col: number) => 96 + col * 64;
+  const y = (row: number) => 56 + row * 64;
+  const moves: [number, number, boolean][] = [[1, 1, true], [1, 0, false], [0, 0, true], [2, 1, false], [2, 2, true]];
+  return (
+    <Frame bg="#ECEBFE">
+      <rect x="56" y="16" width="208" height="208" rx="18" fill="#fff" />
+      <path d="M128 32V208M192 32V208M72 88H248M72 152H248" stroke="#B9B8FA" strokeWidth="5" strokeLinecap="round" />
+      {moves.map(([i, r, cross], n) => (
+        <g key={n} transform={`translate(${x(i)} ${y(r)})`}>
+          <g className="g-appear" style={v({ "--delay": `${n * 0.45}s` })}>
+            {cross ? (
+              <path d="M-16-16L16 16M16-16L-16 16" stroke="#6563F1" strokeWidth="9" strokeLinecap="round" />
+            ) : (
+              <circle r="18" fill="none" stroke="#E0457B" strokeWidth="9" />
+            )}
+          </g>
+        </g>
+      ))}
+      <path className="g-line" pathLength={1} d={`M${x(0) - 22} ${y(0) - 22}L${x(2) + 22} ${y(2) + 22}`} stroke="#1E1E2E" strokeWidth="6" strokeLinecap="round" fill="none" />
+    </Frame>
+  );
+}
+
 export function GameMotion({ k }: { k: string }) {
   if (k === "2048") return <Merge2048 />;
   if (k === "gomoku") return <Gomoku />;
   if (k === "mancala") return <Mancala />;
+  if (k === "chess") return <Chess />;
+  if (k === "connect4") return <ConnectFour />;
+  if (k === "memory") return <MemoryMatch />;
+  if (k === "sudoku") return <Sudoku />;
+  if (k === "tictactoe") return <TicTacToe />;
   return <RockPaperScissors />;
 }

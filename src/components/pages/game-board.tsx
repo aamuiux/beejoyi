@@ -34,7 +34,7 @@ export function GameBoard() {
         <div className="mt-4 border-t border-indigo/15 pt-3">
           <p className="text-xs font-bold tracking-wide text-ink-soft uppercase">{tr(g.pvpTab)}</p>
           <p className="mt-2 flex flex-wrap items-baseline justify-between gap-x-3">
-            <span className="font-medium">{tr(t.games.list[1].name)}</span>
+            <span className="font-medium">{tr(t.games.list.find((x) => x.key === "gomoku")!.name)}</span>
             <span className="text-sm text-ink-soft tabular-nums">
               <strong className="text-base text-indigo-ink">{num(String(me.pvp.rating), lang)}</strong> · {record(me.pvp)}
             </span>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { gamesPage, leaderboard, num, showcaseEntries, t, type L } from "@/lib/content";
 import { BotIcon, SoloIcon, TeamIcon } from "@/components/icons";
+import { GameMotion } from "@/components/pages/game-motion";
 import { useHome } from "@/lib/home-state";
 import { LangToggle, Logo } from "./site-header";
 import { MissionArt } from "./mission-art";
@@ -134,7 +135,15 @@ function NoteLink({ down }: { down: boolean }) {
 }
 
 /* ---------- Games: each tile is a tiny render of the game itself ---------- */
+const homeGames: string[] = ["2048", "gomoku", "mancala", "rps"];
+
 export function GameArt({ k }: { k: string }) {
+  if (!homeGames.includes(k))
+    return (
+      <div className="aspect-[4/3] w-full overflow-hidden rounded-md">
+        <GameMotion k={k} />
+      </div>
+    );
   if (k === "2048")
     return (
       <div className="grid grid-cols-3 gap-1.5" aria-hidden>
@@ -228,7 +237,7 @@ export function GamesSection() {
             </Link>
           </div>
           <ul className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {t.games.list.map((g) => (
+            {t.games.list.filter((g) => homeGames.includes(g.key)).map((g) => (
               <li key={g.key}>
                 <a href={`#play-${g.key}`} className="group flex h-full flex-col rounded-3xl border border-line bg-white p-4 hover:border-indigo">
                   <div className="grid aspect-square place-items-center overflow-hidden rounded-2xl bg-paper p-3">

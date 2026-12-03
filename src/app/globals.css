@@ -137,7 +137,11 @@ textarea {
 .g-line,
 .g-hop,
 .g-frame,
-.g-shake {
+.g-shake,
+.g-drop,
+.g-take,
+.g-face,
+.g-back {
   transform-box: fill-box;
   transform-origin: center;
   animation-delay: var(--delay, 0s);
@@ -151,6 +155,33 @@ textarea {
 .g-hop { animation-name: g-hop; animation-duration: 4s; }
 .g-frame { animation-name: g-frame; animation-duration: 3s; animation-timing-function: steps(1, end); }
 .g-shake { animation-name: g-shake; animation-duration: 1s; }
+.g-drop { animation-name: g-drop; animation-duration: 5s; animation-fill-mode: backwards; }
+.g-take { animation-name: g-take; animation-duration: 4s; }
+.g-face { animation-name: g-face; animation-duration: 4.8s; animation-fill-mode: backwards; }
+.g-back { animation-name: g-back; animation-duration: 4.8s; }
+@keyframes g-drop {
+  0% { transform: translateY(var(--from)); opacity: 0; }
+  2% { opacity: 1; }
+  9% { transform: translateY(0); }
+  11% { transform: translateY(-5px); }
+  13%, 72% { transform: translateY(0); opacity: 1; }
+  78%, 100% { transform: translateY(0); opacity: 0; }
+}
+@keyframes g-take {
+  0%, 34% { transform: scale(1); opacity: 1; }
+  40%, 82% { transform: scale(0.2); opacity: 0; }
+  90%, 100% { transform: scale(1); opacity: 1; }
+}
+@keyframes g-face {
+  0%, 14% { transform: scaleX(0); }
+  20%, 52% { transform: scaleX(1); }
+  58%, 100% { transform: scaleX(0); }
+}
+@keyframes g-back {
+  0%, 8% { transform: scaleX(1); }
+  14%, 58% { transform: scaleX(0); }
+  64%, 100% { transform: scaleX(1); }
+}
 @keyframes g-slide {
   0%, 10% { transform: translateX(0); opacity: 1; }
   40% { transform: translateX(var(--dx)); opacity: 1; }
@@ -195,8 +226,8 @@ textarea {
   animation-play-state: paused !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  .g-slide, .g-merge, .g-appear, .g-line, .g-hop, .g-frame, .g-shake { animation: none; }
-  .g-merge, .g-line, .g-frame.g-later { opacity: 0; }
+  .g-slide, .g-merge, .g-appear, .g-line, .g-hop, .g-frame, .g-shake, .g-drop, .g-take, .g-face, .g-back { animation: none; }
+  .g-merge, .g-line, .g-face, .g-frame.g-later { opacity: 0; }
 }
 
 .no-scrollbar {
