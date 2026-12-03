@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormatIcon, TrophyIcon } from "@/components/icons";
 import { formats, num, places, type Place, type ShowcaseArt, showcaseEntries } from "@/lib/content";
 import { useHome } from "@/lib/home-state";
@@ -84,7 +85,7 @@ type Entry = (typeof showcaseEntries)[number];
 export function WinnerCard({ e, showScore = false }: { e: Entry; showScore?: boolean }) {
   const { tr, lang } = useHome();
   return (
-    <figure className="flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-[0_24px_40px_-28px_rgba(36,34,110,0.45)] ring-1 ring-line transition-transform duration-200 hover:-translate-y-1">
+    <figure className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-[0_24px_40px_-28px_rgba(36,34,110,0.45)] ring-1 ring-line transition-transform duration-200 hover:-translate-y-1">
       <div className="relative aspect-[4/3]" style={{ background: bgOf(e.art) }}>
         <Medal place={e.place} className="absolute top-3 left-3 z-10" />
         {/* Audio and video entries say so, so nobody expects a still picture */}
@@ -101,7 +102,12 @@ export function WinnerCard({ e, showScore = false }: { e: Entry; showScore?: boo
       <figcaption className="flex flex-1 flex-col p-4 sm:p-5">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="font-display text-lg leading-tight font-semibold sm:text-xl">{tr(e.name)}</p>
+            <p className="font-display text-lg leading-tight font-semibold group-hover:text-indigo-ink sm:text-xl">
+              {/* The whole card opens the entry (Fitts); the stretched link covers it */}
+              <Link href={`/showcase/${e.id}`} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-3xl focus-visible:after:outline-3 focus-visible:after:-outline-offset-3 focus-visible:after:outline-indigo">
+                {tr(e.name)}
+              </Link>
+            </p>
             <p className="text-sm text-ink-soft">{tr(e.cls)}</p>
           </div>
           {showScore && (

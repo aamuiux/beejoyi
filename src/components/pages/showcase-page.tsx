@@ -103,7 +103,6 @@ export function ShowcasePage() {
   };
 
   const results = apply(f);
-  const filtered = toQuery(f) !== "";
   const countLabel = `${num(results.length, lang)}${tr(p.count)}`;
   const drawerCount = f.ages.length + (f.cat !== "all" ? 1 : 0) + (f.award ? 1 : 0);
 
@@ -128,9 +127,12 @@ export function ShowcasePage() {
         <SearchBox id="showcase-search" label={tr(p.searchPh)} value={q} onChange={setQ} />
       </header>
 
+      {/* The monthly picks step aside while someone is searching, so the answer comes first */}
+      {!f.q && <FeaturedSlider />}
+
       <Tabs.Root value={f.format} onValueChange={(v) => set({ format: v as Filters["format"] })}>
         {/* Sticky filter bar: type tabs, and everything else in the drawer */}
-        <div className="sticky top-16 z-30 mt-8 border-b border-line bg-paper/95 backdrop-blur">
+        <div className="sticky top-16 z-30 mt-10 border-b border-line bg-paper/95 backdrop-blur">
           <div className="mx-auto flex max-w-7xl flex-col px-4 sm:px-6 lg:flex-row lg:items-center lg:gap-6">
             <Tabs.List className="no-scrollbar relative flex min-w-0 gap-6 overflow-x-auto">
               {(["all", ...FORMATS] as const).map((k) => (
@@ -170,14 +172,7 @@ export function ShowcasePage() {
 
         {(["all", ...FORMATS] as const).map((k) => (
           <Tabs.Panel key={k} value={k}>
-            {k === f.format && (
-              <>
-                {/* The monthly picks belong to the unfiltered page; a search should show its answer first */}
-                {!filtered && <FeaturedSlider />}
-
-                <Gallery results={results} countLabel={countLabel} pills={pills} filtered={filtered} onClear={clearAll} />
-              </>
-            )}
+            {k === f.format && <Gallery results={results} countLabel={countLabel} pills={pills} onClear={clearAll} />}
           </Tabs.Panel>
         ))}
       </Tabs.Root>
@@ -203,40 +198,39 @@ function Gallery({
   results,
   countLabel,
   pills,
-  filtered,
   onClear,
 }: {
   results: Entry[];
   countLabel: string;
   pills: { key: string; label: string; remove: () => void }[];
-  filtered: boolean;
   onClear: () => void;
 }) {
   const { tr } = useHome();
   return (
-    <section aria-labelledby="gallery-title" className={`mx-auto max-w-7xl px-4 sm:px-6 ${filtered ? "" : "mt-8"}`}>
-      <div className="flex flex-wrap items-center gap-2 py-5" aria-live="polite">
-        <h2 id="gallery-title" className="mr-2 font-display text-2xl font-semibold">
-          {countLabel}
-        </h2>
-        {pills.map((x) => (
-          <button
-            key={x.key}
-            type="button"
-            onClick={x.remove}
-            aria-label={`${x.label}: ${tr(t.list.remove)}`}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-indigo-wash px-3.5 text-sm font-semibold text-indigo-ink hover:bg-indigo hover:text-white"
-          >
-            {x.label}
-            <span aria-hidden>✕</span>
-          </button>
-        ))}
-        {pills.length > 0 && (
+    <section aria-labelledby="gallery-title" className="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
+      {/* The tabs already show the numbers; the count is only spoken, for screen readers */}
+      <h2 id="gallery-title" className="sr-only" aria-live="polite">
+        {countLabel}
+      </h2>
+      {pills.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 pb-5">
+          {pills.map((x) => (
+            <button
+              key={x.key}
+              type="button"
+              onClick={x.remove}
+              aria-label={`${x.label}: ${tr(t.list.remove)}`}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-indigo-wash px-3.5 text-sm font-semibold text-indigo-ink hover:bg-indigo hover:text-white"
+            >
+              {x.label}
+              <span aria-hidden>✕</span>
+            </button>
+          ))}
           <button type="button" onClick={onClear} className="min-h-11 px-2 text-sm font-semibold text-ink-soft underline underline-offset-4 hover:text-ink">
             {tr(t.list.clearAll)}
           </button>
-        )}
-      </div>
+        </div>
+      )}
 
       {results.length ? (
         <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
@@ -364,7 +358,11 @@ function FeaturedSlider() {
               </div>
             </div>
             <div className="flex flex-col justify-center p-6 sm:p-10">
-              <h3 className="display text-4xl font-bold">{tr(e.name)}</h3>
+              <h3 className="display text-4xl font-bold">
+                <Link href={`/showcase/${e.id}`} tabIndex={i === index ? 0 : -1} className="hover:text-indigo-ink hover:underline">
+                  {tr(e.name)}
+                </Link>
+              </h3>
               <p className="text-ink-soft">
                 {tr(e.cls)} · {tr(e.contest)}
               </p>
@@ -380,6 +378,13 @@ function FeaturedSlider() {
                   <blockquote className="mt-1 text-lg">{tr(p.notes[e.id])}</blockquote>
                 </figure>
               )}
+              <Link
+                href={`/showcase/${e.id}`}
+                tabIndex={i === index ? 0 : -1}
+                className="mt-6 inline-flex min-h-12 items-center self-start rounded-full bg-indigo px-6 font-semibold text-white hover:bg-indigo-ink"
+              >
+                {tr(p.see)}
+              </Link>
             </div>
           </div>
         ))}

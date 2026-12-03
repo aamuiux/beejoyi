@@ -125,6 +125,36 @@ export const DocIcon = ({ className = "size-4" }: P) => (
   </svg>
 );
 
+export const HeartIcon = ({ className = "size-4", filled = false }: P & { filled?: boolean }) => (
+  <svg {...base} className={className} fill={filled ? "currentColor" : "none"}>
+    <path d="M12 20S3.5 14.8 3.5 9a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2c0 5.8-8.5 11-8.5 11Z" />
+  </svg>
+);
+export const ShareIcon = ({ className = "size-4" }: P) => (
+  <svg {...base} className={className}>
+    <circle cx="18" cy="5" r="2.5" />
+    <circle cx="6" cy="12" r="2.5" />
+    <circle cx="18" cy="19" r="2.5" />
+    <path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4" />
+  </svg>
+);
+export const CalendarIcon = ({ className = "size-4" }: P) => (
+  <svg {...base} className={className}>
+    <rect x="4" y="5" width="16" height="15" rx="2" />
+    <path d="M4 10h16M8 3v4M16 3v4" />
+  </svg>
+);
+export const TagIcon = ({ className = "size-4" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M4 4h7l9 9-7 7-9-9zM8.5 8.5h.01" />
+  </svg>
+);
+export const LayersIcon = ({ className = "size-4" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5" />
+  </svg>
+);
+
 export function FormatIcon({ format, className }: { format: Format; className?: string }) {
   const I = { quiz: QuizIcon, photo: CameraIcon, video: FilmIcon, audio: MicIcon, debate: TeamIcon }[format];
   return <I className={className} />;

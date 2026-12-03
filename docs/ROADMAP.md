@@ -53,6 +53,9 @@ Also 4 Dec 2026:
 - **For parents:** the sample account card is removed; the button reads "সাইন আপ করুন".
 - **Games:** "All Games" lists one wide card per game with a looping SVG preview (pausable). The leaderboard is sticky, with your own stats and vs Bot / PvP tabs (sample data).
 
+- **Showcase:** type tabs now sit above the gallery (replacing the entry count). Every entry has its own page, `/showcase/[id]`, with the work, creator, judge's note, contest and round info, cheer and share, and related entries (sample data in `showcaseDetails`).
+- **For parents:** the "several children" and bKash/Nagad/card sentences are removed.
+
 ## Next, in this order ⏭️
 
 Each step closes a loop the previous pages already point to. Placeholder buttons in the prototype mark where they connect.
