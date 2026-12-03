@@ -47,7 +47,6 @@ const navItems = [
   { href: "/contests", label: t.nav.contests },
   { href: "/games", label: t.nav.games },
   { href: "/showcase", label: t.nav.showcase },
-  { href: "/pricing", label: t.nav.pricing },
 ];
 
 export function SiteHeader() {

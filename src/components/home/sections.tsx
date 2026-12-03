@@ -4,64 +4,31 @@ import { Accordion } from "@base-ui/react/accordion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { gamesPage, leaderboard, num, showcaseEntries, t, type L } from "@/lib/content";
-import { BookIcon, BotIcon, CheckIcon, ClockIcon, LockIcon, ScorecardIcon, SoloIcon, TeamIcon, TrophyIcon } from "@/components/icons";
+import { BotIcon, CheckIcon, ClockIcon, LockIcon, SoloIcon, TeamIcon } from "@/components/icons";
 import { useHome } from "@/lib/home-state";
 import { LangToggle, Logo } from "./site-header";
+import { MissionArt } from "./mission-art";
 import { RewardScene } from "./reward-scene";
 import { CertificateArt, JoinArt, SubmitArt } from "./step-art";
 import { WinnerCard } from "./winner-card";
 
-/* ---------- Trust strip ---------- */
-/** Why Beejoyi exists, in one headline and one paragraph, right under the hero. */
+/* ---------- Mission ---------- */
+/** Why Beejoyi exists, right under the hero: the picture of the journey on the left, the words on the right. */
 export function MissionSection() {
   const { tr } = useHome();
   return (
-    <section aria-labelledby="mission-title" className="relative overflow-hidden bg-white pt-12 pb-10 sm:pt-14 sm:pb-12">
-      {/* hand-drawn doodles at the edges, purely decorative */}
-      <svg aria-hidden viewBox="0 0 80 180" className="pointer-events-none absolute top-10 -left-2 hidden w-16 sm:block lg:w-20">
-        <path d="M76 6 C 30 0, 50 50, 30 70 S 0 110, 30 130 S 40 172, 4 176" fill="none" stroke="#1F8A5B" strokeWidth="4" strokeLinecap="round" strokeDasharray="1 0" opacity="0.7" />
-      </svg>
-      <svg aria-hidden viewBox="0 0 60 60" className="pointer-events-none absolute top-8 -right-3 hidden w-14 rotate-12 sm:block lg:w-16">
-        <path d="M30 4 L37 21 L56 22 L41 34 L46 53 L30 42 L14 53 L19 34 L4 22 L23 21Z" fill="#DCDBFD" stroke="#6563F1" strokeWidth="3" strokeLinejoin="round" />
-      </svg>
-      <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
-        <h2 id="mission-title" className="display text-balance text-4xl font-bold text-indigo-ink sm:text-5xl">
-          {tr(t.mission.title)}
-        </h2>
-        <p className="mx-auto mt-5 max-w-5xl text-lg leading-relaxed text-ink/80 sm:text-xl">{tr(t.mission.body)}</p>
-      </div>
-    </section>
-  );
-}
-
-/** The mission's proof: four number cards in the same white band, so they read as one story. */
-const trustStyle = [
-  { bg: "bg-indigo-wash", chip: "bg-indigo text-white", Icon: TeamIcon },
-  { bg: "bg-[#E8F2EC]", chip: "bg-leaf-ink text-white", Icon: ScorecardIcon },
-  { bg: "bg-[#FDE3E9]", chip: "bg-[#99133A] text-white", Icon: BookIcon },
-  { bg: "bg-honey-wash", chip: "bg-honey text-ink", Icon: TrophyIcon },
-];
-
-export function TrustStrip() {
-  const { tr, lang } = useHome();
-  return (
-    <section aria-label="Beejoyi in numbers" className="bg-white pb-16 sm:pb-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <dl className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
-          {t.trust.items.map((s, i) => {
-            const { bg, chip, Icon } = trustStyle[i % trustStyle.length];
-            return (
-              <div key={s.nEn} className={`flex flex-col rounded-3xl p-5 sm:p-6 ${bg}`}>
-                <span className={`grid size-11 place-items-center rounded-2xl ${chip}`}>
-                  <Icon className="size-5" />
-                </span>
-                <dt className="sr-only">{tr(s.label)}</dt>
-                <dd className="display mt-4 text-2xl font-bold whitespace-nowrap sm:mt-5 sm:text-4xl">{lang === "bn" ? s.n : s.nEn}</dd>
-                <dd className="mt-1 text-ink/75">{tr(s.label)}</dd>
-              </div>
-            );
-          })}
-        </dl>
+    <section aria-labelledby="mission-title" className="bg-white py-14 sm:py-20">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
+        <MissionArt label={tr(t.mission.alt)} steps={t.mission.steps.map(tr)} />
+        <div className="text-center lg:text-left">
+          <h2 id="mission-title" className="display text-balance text-4xl font-bold text-indigo-ink sm:text-5xl">
+            {tr(t.mission.title)}
+          </h2>
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-ink/80 lg:mx-0">{tr(t.mission.body)}</p>
+          <Link href="/contests" className="mt-8 inline-flex min-h-13 items-center rounded-full bg-indigo px-8 text-lg font-semibold text-white hover:bg-indigo-ink">
+            {tr(t.mission.cta)}
+          </Link>
+        </div>
       </div>
     </section>
   );

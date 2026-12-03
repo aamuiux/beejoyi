@@ -1,20 +1,120 @@
 "use client";
 
+import { Tabs } from "@base-ui/react/tabs";
 import { Toggle } from "@base-ui/react/toggle";
 import { ToggleGroup } from "@base-ui/react/toggle-group";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { AgeChips, chipClass, FilterDrawer, SearchBox, SubjectChips } from "@/components/filter-bits";
 import { LockIcon } from "@/components/icons";
 import { ArtView, bgOf, Medal, WinnerCard } from "@/components/home/winner-card";
-import { cats, num, showcaseEntries, showcasePage as p, t, type CatKey } from "@/lib/content";
+import { ages, cats, formats, num, places, showcaseEntries, showcasePage as p, t, type AgeKey, type CatKey, type Format, type Place } from "@/lib/content";
 import { useHome } from "@/lib/home-state";
+
+type Entry = (typeof showcaseEntries)[number];
+
+type Filters = {
+  format: Format | "all";
+  ages: AgeKey[];
+  cat: CatKey;
+  award: Place | "";
+  q: string;
+};
+
+/** Only the types and awards that actually have work to show */
+const FORMATS = (Object.keys(formats) as Format[]).filter((k) => showcaseEntries.some((e) => e.format === k));
+const AWARDS = (Object.keys(places) as Place[]).filter((k) => showcaseEntries.some((e) => e.place === k));
+
+/* ---------- URL <-> filters, the same way /contests does it ---------- */
+function readFilters(sp: URLSearchParams): Filters {
+  const format = sp.get("type") as Format;
+  const cat = sp.get("cat") as CatKey;
+  const award = sp.get("award") as Place;
+  return {
+    format: FORMATS.includes(format) ? format : "all",
+    ages: (sp.get("age") ?? "").split(",").filter((a): a is AgeKey => ages.some((x) => x.key === a)),
+    cat: cats.some((c) => c.key === cat) ? cat : "all",
+    award: AWARDS.includes(award) ? award : "",
+    q: sp.get("q") ?? "",
+  };
+}
+
+function toQuery(f: Filters) {
+  const p = new URLSearchParams();
+  if (f.format !== "all") p.set("type", f.format);
+  if (f.ages.length) p.set("age", f.ages.join(","));
+  if (f.cat !== "all") p.set("cat", f.cat);
+  if (f.award) p.set("award", f.award);
+  if (f.q) p.set("q", f.q);
+  return p.toString();
+}
+
+/** Search matches names, classes, contests and subjects, in either language */
+function matches(e: Entry, query: string) {
+  const q = query.trim().toLowerCase();
+  if (!q) return true;
+  const cat = cats.find((x) => x.key === e.cat)!.label;
+  const fmt = formats[e.format].label;
+  return [e.name, e.cls, e.contest, cat, fmt].some((s) => s.bn.toLowerCase().includes(q) || s.en.toLowerCase().includes(q));
+}
+
+function apply(f: Filters) {
+  return showcaseEntries.filter(
+    (e) =>
+      (f.format === "all" || e.format === f.format) &&
+      (!f.ages.length || f.ages.includes(e.age)) &&
+      (f.cat === "all" || e.cat === f.cat) &&
+      (!f.award || e.place === f.award) &&
+      matches(e, f.q),
+  );
+}
+
+const NONE: Filters = { format: "all", ages: [], cat: "all", award: "", q: "" };
 
 export function ShowcasePage() {
   const { tr, lang } = useHome();
-  const [cat, setCat] = useState<CatKey>("all");
-  // One bold idea: this month's first-place entries in a big slider; everything sits in an even gallery below.
-  const rest = showcaseEntries.filter((e) => cat === "all" || e.cat === cat);
-  const countFor = (k: CatKey) => showcaseEntries.filter((e) => k === "all" || e.cat === k).length;
+  const router = useRouter();
+  const pathname = usePathname();
+  const sp = useSearchParams();
+  const f = useMemo(() => readFilters(new URLSearchParams(sp.toString())), [sp]);
+
+  // Always build on the latest filters, so two quick changes don't overwrite each other.
+  const latest = useRef(f);
+  useEffect(() => {
+    latest.current = f;
+  }, [f]);
+  const set = (patch: Partial<Filters>) => {
+    latest.current = { ...latest.current, ...patch };
+    const qs = toQuery(latest.current);
+    router.replace(`${pathname}${qs ? `?${qs}` : ""}`, { scroll: false });
+  };
+
+  // Search: type freely, URL updates after a short pause.
+  const [q, setQ] = useState(f.q);
+  useEffect(() => {
+    const id = setTimeout(() => q !== f.q && set({ q }), 250);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q]);
+  const clearAll = () => {
+    setQ("");
+    set(NONE);
+  };
+
+  const results = apply(f);
+  const filtered = toQuery(f) !== "";
+  const countLabel = `${num(results.length, lang)}${tr(p.count)}`;
+  const drawerCount = f.ages.length + (f.cat !== "all" ? 1 : 0) + (f.award ? 1 : 0);
+
+  const pills = [
+    ...f.ages.map((a) => ({ key: a, label: ages.find((x) => x.key === a)!.label[lang], remove: () => set({ ages: f.ages.filter((x) => x !== a) }) })),
+    ...(f.cat !== "all" ? [{ key: "cat", label: cats.find((x) => x.key === f.cat)!.label[lang], remove: () => set({ cat: "all" }) }] : []),
+    ...(f.award ? [{ key: "award", label: places[f.award][lang], remove: () => set({ award: "" }) }] : []),
+    ...(f.q
+      ? [{ key: "q", label: `“${f.q}”`, remove: () => { setQ(""); set({ q: "" }); } }]
+      : []),
+  ];
 
   return (
     <main className="pb-20">
@@ -25,57 +125,62 @@ export function ShowcasePage() {
           <LockIcon className="size-4 text-leaf-ink" />
           {tr(p.consent)}
         </p>
+        <SearchBox id="showcase-search" label={tr(p.searchPh)} value={q} onChange={setQ} />
       </header>
 
-      <FeaturedSlider />
-
-      {/* Gallery with a subject filter */}
-      <section aria-labelledby="gallery-title" className="mx-auto mt-14 max-w-7xl px-4 sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 id="gallery-title" className="font-display text-2xl font-semibold" aria-live="polite">
-            {num(rest.length, lang)}
-            {tr(p.count)}
-          </h2>
-        </div>
-        <ToggleGroup
-          value={[cat]}
-          onValueChange={(v) => setCat((v[0] as CatKey) ?? "all")}
-          aria-label={tr(t.list.subject)}
-          className="mt-4 flex gap-2 overflow-x-auto pb-1 no-scrollbar"
-        >
-          {cats.map((c) => (
-            <Toggle
-              key={c.key}
-              value={c.key}
-              className="flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-line bg-white px-4 text-sm font-medium hover:border-ink/40 data-[pressed]:border-ink data-[pressed]:bg-ink data-[pressed]:text-white"
-            >
-              {tr(c.label)}
-              <span className="text-xs opacity-60">{num(countFor(c.key), lang)}</span>
-            </Toggle>
-          ))}
-        </ToggleGroup>
-
-        {rest.length ? (
-          <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
-            {rest.map((e) => (
-              <li key={e.id}>
-                <WinnerCard e={e} showScore />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div className="mt-6 rounded-3xl border-2 border-dashed border-line bg-white px-6 py-12 text-center">
-            <p className="font-display text-2xl font-semibold">{tr(p.empty)}</p>
-            <button
-              type="button"
-              onClick={() => setCat("all")}
-              className="mt-5 min-h-12 rounded-full border-2 border-indigo px-6 font-semibold text-indigo-ink hover:bg-indigo-wash"
-            >
-              {tr(p.emptyBtn)}
-            </button>
+      <Tabs.Root value={f.format} onValueChange={(v) => set({ format: v as Filters["format"] })}>
+        {/* Sticky filter bar: type tabs, and everything else in the drawer */}
+        <div className="sticky top-16 z-30 mt-8 border-b border-line bg-paper/95 backdrop-blur">
+          <div className="mx-auto flex max-w-7xl flex-col px-4 sm:px-6 lg:flex-row lg:items-center lg:gap-6">
+            <Tabs.List className="no-scrollbar relative flex min-w-0 gap-6 overflow-x-auto">
+              {(["all", ...FORMATS] as const).map((k) => (
+                <Tabs.Tab key={k} value={k} className="flex min-h-12 shrink-0 items-center gap-2 font-semibold text-ink-soft hover:text-ink data-[active]:text-ink">
+                  {k === "all" ? tr(p.allFormats) : tr(formats[k].label)}
+                  <span className="rounded-full bg-line px-2 text-xs font-bold text-ink-soft in-data-[active]:bg-ink in-data-[active]:text-white">
+                    {num(apply({ ...f, format: k }).length, lang)}
+                  </span>
+                </Tabs.Tab>
+              ))}
+              <Tabs.Indicator className="absolute bottom-0 left-[var(--active-tab-left)] h-[3px] w-[var(--active-tab-width)] rounded-full bg-indigo transition-all" />
+            </Tabs.List>
+            <div className="flex border-t border-line py-2 lg:ml-auto lg:border-0">
+              <FilterDrawer activeCount={drawerCount} countLabel={countLabel} onClear={() => set({ ages: [], cat: "all", award: "" })}>
+                <fieldset>
+                  <legend className="mb-3 font-semibold">{tr(t.list.age)}</legend>
+                  <AgeChips value={f.ages} onChange={(v) => set({ ages: v })} />
+                </fieldset>
+                <fieldset>
+                  <legend className="mb-3 font-semibold">{tr(t.list.subject)}</legend>
+                  <SubjectChips value={f.cat} onChange={(cat) => set({ cat })} />
+                </fieldset>
+                <fieldset>
+                  <legend className="mb-3 font-semibold">{tr(p.award)}</legend>
+                  <ToggleGroup value={f.award ? [f.award] : []} onValueChange={(v) => set({ award: (v[0] as Place) ?? "" })} aria-label={tr(p.award)} className="flex flex-wrap gap-2">
+                    {AWARDS.map((a) => (
+                      <Toggle key={a} value={a} className={chipClass}>
+                        {tr(places[a])}
+                      </Toggle>
+                    ))}
+                  </ToggleGroup>
+                </fieldset>
+              </FilterDrawer>
+            </div>
           </div>
-        )}
-      </section>
+        </div>
+
+        {(["all", ...FORMATS] as const).map((k) => (
+          <Tabs.Panel key={k} value={k}>
+            {k === f.format && (
+              <>
+                {/* The monthly picks belong to the unfiltered page; a search should show its answer first */}
+                {!filtered && <FeaturedSlider />}
+
+                <Gallery results={results} countLabel={countLabel} pills={pills} filtered={filtered} onClear={clearAll} />
+              </>
+            )}
+          </Tabs.Panel>
+        ))}
+      </Tabs.Root>
 
       {/* Turn admiration into action */}
       <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6">
@@ -90,6 +195,66 @@ export function ShowcasePage() {
         </div>
       </section>
     </main>
+  );
+}
+
+/** Result count, active filters and the even grid of work (or a way out when nothing matches) */
+function Gallery({
+  results,
+  countLabel,
+  pills,
+  filtered,
+  onClear,
+}: {
+  results: Entry[];
+  countLabel: string;
+  pills: { key: string; label: string; remove: () => void }[];
+  filtered: boolean;
+  onClear: () => void;
+}) {
+  const { tr } = useHome();
+  return (
+    <section aria-labelledby="gallery-title" className={`mx-auto max-w-7xl px-4 sm:px-6 ${filtered ? "" : "mt-8"}`}>
+      <div className="flex flex-wrap items-center gap-2 py-5" aria-live="polite">
+        <h2 id="gallery-title" className="mr-2 font-display text-2xl font-semibold">
+          {countLabel}
+        </h2>
+        {pills.map((x) => (
+          <button
+            key={x.key}
+            type="button"
+            onClick={x.remove}
+            aria-label={`${x.label}: ${tr(t.list.remove)}`}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-indigo-wash px-3.5 text-sm font-semibold text-indigo-ink hover:bg-indigo hover:text-white"
+          >
+            {x.label}
+            <span aria-hidden>✕</span>
+          </button>
+        ))}
+        {pills.length > 0 && (
+          <button type="button" onClick={onClear} className="min-h-11 px-2 text-sm font-semibold text-ink-soft underline underline-offset-4 hover:text-ink">
+            {tr(t.list.clearAll)}
+          </button>
+        )}
+      </div>
+
+      {results.length ? (
+        <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+          {results.map((e) => (
+            <li key={e.id}>
+              <WinnerCard e={e} showScore />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="rounded-3xl border-2 border-dashed border-line bg-white px-6 py-12 text-center">
+          <p className="font-display text-2xl font-semibold">{tr(p.empty)}</p>
+          <button type="button" onClick={onClear} className="mt-5 min-h-12 rounded-full border-2 border-indigo px-6 font-semibold text-indigo-ink hover:bg-indigo-wash">
+            {tr(p.emptyBtn)}
+          </button>
+        </div>
+      )}
+    </section>
   );
 }
 

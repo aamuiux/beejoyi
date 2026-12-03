@@ -10,7 +10,6 @@ import {
   MissionSection,
   ParentsSection,
   ShowcaseSection,
-  TrustStrip,
 } from "@/components/home/sections";
 
 // Section order follows docs/homepage-strategy.md (serial position: find a contest first, join last).
@@ -19,7 +18,6 @@ export default function Home() {
     <main>
       <Hero />
       <MissionSection />
-      <TrustStrip />
       <ContestsSection />
       <HowItWorks />
       <ParentsSection />

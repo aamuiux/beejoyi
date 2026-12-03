@@ -1,9 +1,7 @@
 "use client";
 
-import { Toggle } from "@base-ui/react/toggle";
-import { ToggleGroup } from "@base-ui/react/toggle-group";
 import { useEffect, useState } from "react";
-import { ages, t, type AgeKey, type Contest } from "@/lib/content";
+import { contests, num, popularCats, statusOf, t, type CatKey, type Contest } from "@/lib/content";
 import { useHome } from "@/lib/home-state";
 import { PosterArt } from "./poster-art";
 
@@ -20,6 +18,8 @@ const stages: { bg: string; ink: string; wash: string; shape: Contest["poster"][
   { bg: "#C9E8F4", ink: "#0B4F5C", wash: "#EDF8FB", shape: "play" },
 ];
 const INTERVAL = 2500;
+const POPULAR = popularCats(4);
+const RUNNING = contests.filter((c) => statusOf(c) === "open").length;
 
 function useStage() {
   const [i, setI] = useState(0);
@@ -33,13 +33,19 @@ function useStage() {
 }
 
 export function Hero() {
-  const { tr, lang, age, setAge, setQuery } = useHome();
+  const { tr, lang, setCat, setTab, setQuery } = useHome();
   const [q, setQ] = useState("");
   const { i, next, setPaused } = useStage();
   const stage = stages[i];
   const verbs = t.hero.verbs[lang];
 
   const goToContests = () => document.getElementById("contests")?.scrollIntoView({ behavior: "smooth" });
+  const browse = (cat: CatKey) => {
+    setCat(cat);
+    setTab("open");
+    goToContests();
+  };
+  const chip = "inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold";
 
   return (
     <section id="top" className="relative overflow-hidden transition-colors duration-700" style={{ backgroundColor: stage.wash }}>
@@ -131,33 +137,25 @@ export function Hero() {
           </button>
         </form>
 
-        <div className="mt-5">
-          <p id="age-label" className="sr-only">
-            {tr(t.hero.iam)}
-          </p>
-          <ToggleGroup
-            aria-labelledby="age-label"
-            value={age ? [age] : []}
-            onValueChange={(v) => {
-              setAge((v[0] as AgeKey) ?? null);
-              if (v[0]) goToContests();
-            }}
-            className="flex flex-wrap items-center justify-center gap-2"
-          >
-            <span aria-hidden className="mr-1 text-sm text-ink-soft">
-              {tr(t.hero.iam)}
-            </span>
-            {ages.map((a) => (
-              <Toggle
-                key={a.key}
-                value={a.key}
-                className="min-h-11 rounded-full border border-line bg-white px-4 text-sm font-medium text-ink hover:border-indigo data-[pressed]:border-indigo data-[pressed]:bg-indigo data-[pressed]:text-white"
-              >
-                {a.label[lang]}
-              </Toggle>
-            ))}
-          </ToggleGroup>
-        </div>
+        <ul aria-label={tr(t.hero.popular)} className="mx-auto mt-5 flex max-w-3xl flex-wrap items-center justify-center gap-2">
+          <li>
+            <button type="button" onClick={() => browse("all")} className={`${chip} border-indigo bg-indigo text-white hover:bg-indigo-ink`}>
+              <span aria-hidden className="relative flex size-2.5">
+                <span className="absolute inset-0 rounded-full bg-white opacity-70 motion-safe:animate-ping" />
+                <span className="relative size-2.5 rounded-full bg-white" />
+              </span>
+              {tr(t.hero.running)}
+              <span className="rounded-full bg-white/20 px-2 text-xs">{num(RUNNING, lang)}</span>
+            </button>
+          </li>
+          {POPULAR.map((c) => (
+            <li key={c.key}>
+              <button type="button" onClick={() => browse(c.key)} className={`${chip} border-line bg-white text-ink hover:border-indigo`}>
+                {c.label[lang]}
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

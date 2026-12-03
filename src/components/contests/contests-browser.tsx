@@ -1,14 +1,12 @@
 "use client";
 
-import { Dialog } from "@base-ui/react/dialog";
 import { Select } from "@base-ui/react/select";
 import { Switch } from "@base-ui/react/switch";
 import { Tabs } from "@base-ui/react/tabs";
-import { Toggle } from "@base-ui/react/toggle";
-import { ToggleGroup } from "@base-ui/react/toggle-group";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ContestCard } from "@/components/home/contest-card";
+import { AgeChips, FilterDrawer, SearchBox, SubjectChips } from "@/components/filter-bits";
 import {
   ages,
   cats,
@@ -30,6 +28,7 @@ type Filters = {
   cat: CatKey;
   org: string; // organizer slug, "" = all
   free: boolean;
+  level: boolean; // first-timer contests only (the homepage "Level 1" block links here)
   q: string;
 };
 
@@ -51,6 +50,7 @@ function readFilters(sp: URLSearchParams): Filters {
     cat: cats.some((c) => c.key === cat) ? cat : "all",
     org: ORGS.some((o) => o.key === sp.get("org")) ? sp.get("org")! : "",
     free: sp.get("free") === "1",
+    level: sp.get("level") === "1",
     q: sp.get("q") ?? "",
   };
 }
@@ -62,6 +62,7 @@ function toQuery(f: Filters) {
   if (f.cat !== "all") p.set("cat", f.cat);
   if (f.org) p.set("org", f.org);
   if (f.free) p.set("free", "1");
+  if (f.level) p.set("level", "1");
   if (f.q) p.set("q", f.q);
   return p.toString();
 }
@@ -74,6 +75,7 @@ function apply(list: Contest[], f: Filters) {
       (f.cat === "all" || c.cat === f.cat) &&
       (!f.org || orgSlug(c) === f.org) &&
       (!f.free || c.fee === 0) &&
+      (!f.level || !!c.beginner) &&
       matchesQuery(c, f.q),
   );
 }
@@ -146,42 +148,7 @@ export function ContestsBrowser() {
           {tr(t.list.title)}
         </h1>
         <p className="mt-3 max-w-2xl text-ink-soft">{tr(t.list.sub)}</p>
-        <div
-          role="search"
-          className="mt-6 flex max-w-2xl items-center gap-2 rounded-full border border-line bg-white px-4 focus-within:border-indigo"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            className="size-5 shrink-0 text-ink-soft"
-            aria-hidden
-          >
-            <circle
-              cx="11"
-              cy="11"
-              r="7"
-              stroke="currentColor"
-              strokeWidth="2"
-              fill="none"
-            />
-            <path
-              d="M20 20l-4-4"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-          </svg>
-          <label htmlFor="list-search" className="sr-only">
-            {tr(t.list.searchPh)}
-          </label>
-          <input
-            id="list-search"
-            type="search"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder={tr(t.list.searchPh)}
-            className="min-h-13 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-ink-soft"
-          />
-        </div>
+        <SearchBox id="list-search" label={tr(t.list.searchPh)} value={q} onChange={setQ} />
       </div>
 
       <Tabs.Root
@@ -289,63 +256,6 @@ export function ContestsBrowser() {
 }
 
 /* ---------- Filter controls ---------- */
-function AgeChips({
-  value,
-  onChange,
-}: {
-  value: AgeKey[];
-  onChange: (v: AgeKey[]) => void;
-}) {
-  const { tr, lang } = useHome();
-  return (
-    <ToggleGroup
-      multiple
-      value={value}
-      onValueChange={(v) => onChange(v as AgeKey[])}
-      aria-label={tr(t.list.age)}
-      className="flex flex-wrap gap-2"
-    >
-      {ages.map((a) => (
-        <Toggle
-          key={a.key}
-          value={a.key}
-          className="min-h-10 rounded-full border border-line bg-white px-3.5 text-sm font-medium hover:border-indigo data-[pressed]:border-indigo data-[pressed]:bg-indigo data-[pressed]:text-white"
-        >
-          {a.label[lang]}
-        </Toggle>
-      ))}
-    </ToggleGroup>
-  );
-}
-
-function SubjectChips({
-  value,
-  onChange,
-}: {
-  value: CatKey;
-  onChange: (v: CatKey) => void;
-}) {
-  const { tr, lang } = useHome();
-  return (
-    <ToggleGroup
-      value={[value]}
-      onValueChange={(v) => onChange((v[0] as CatKey) ?? "all")}
-      aria-label={tr(t.list.subject)}
-      className="flex flex-wrap gap-2"
-    >
-      {cats.map((c) => (
-        <Toggle
-          key={c.key}
-          value={c.key}
-          className="min-h-10 rounded-full border border-line bg-white px-3.5 text-sm font-medium hover:border-ink/40 data-[pressed]:border-ink data-[pressed]:bg-ink data-[pressed]:text-white"
-        >
-          {c.label[lang]}
-        </Toggle>
-      ))}
-    </ToggleGroup>
-  );
-}
-
 function FreeSwitch({
   checked,
   onChange,
@@ -422,82 +332,29 @@ function FilterSheet({
   activeCount: number;
   countLabel: string;
 }) {
-  const { tr, lang } = useHome();
+  const { tr } = useHome();
   return (
-    <Dialog.Root>
-      <Dialog.Trigger className="flex min-h-10 items-center gap-2 rounded-full border border-ink/20 bg-white px-4 text-sm font-semibold">
-        <svg viewBox="0 0 24 24" className="size-4" aria-hidden>
-          <path
-            d="M4 6h16M7 12h10M10 18h4"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-        </svg>
-        {tr(t.list.filters)}
-        {activeCount > 0 && (
-          <span className="grid size-5 place-items-center rounded-full bg-indigo text-xs text-white">
-            {num(activeCount, lang)}
-          </span>
-        )}
-      </Dialog.Trigger>
-      <Dialog.Portal>
-        <Dialog.Backdrop className="fixed inset-0 z-50 bg-ink/40 transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
-        {/* Bottom sheet on phones (thumb reach), right-side drawer on desktop */}
-        <Dialog.Popup className="fixed inset-x-0 bottom-0 z-50 flex max-h-[85dvh] flex-col rounded-t-3xl bg-white transition-transform data-[ending-style]:translate-y-full data-[starting-style]:translate-y-full lg:inset-y-0 lg:right-0 lg:left-auto lg:max-h-none lg:w-[26rem] lg:rounded-none lg:rounded-l-3xl lg:data-[ending-style]:translate-x-full lg:data-[ending-style]:translate-y-0 lg:data-[starting-style]:translate-x-full lg:data-[starting-style]:translate-y-0">
-          <div className="flex items-center justify-between px-5 pt-5">
-            <Dialog.Title className="font-display text-2xl font-semibold">
-              {tr(t.list.filters)}
-            </Dialog.Title>
-            <Dialog.Close
-              aria-label="Close"
-              className="grid size-11 place-items-center rounded-full hover:bg-indigo-wash"
-            >
-              <svg viewBox="0 0 24 24" className="size-5" aria-hidden>
-                <path
-                  d="M6 6l12 12M18 6L6 18"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </Dialog.Close>
-          </div>
-          <div className="flex-1 space-y-7 overflow-y-auto px-5 py-5">
-            <fieldset>
-              <legend className="mb-3 font-semibold">{tr(t.list.age)}</legend>
-              <AgeChips value={f.ages} onChange={setAges} />
-            </fieldset>
-            <fieldset>
-              <legend className="mb-3 font-semibold">
-                {tr(t.list.subject)}
-              </legend>
-              <SubjectChips value={f.cat} onChange={(cat) => set({ cat })} />
-            </fieldset>
-            <div>
-              <p id="org-label" className="mb-3 font-semibold">{tr(t.list.org)}</p>
-              <OrgSelect value={f.org} onChange={(org) => set({ org })} />
-            </div>
-          </div>
-          <div className="flex gap-3 border-t border-line p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-            <button
-              type="button"
-              onClick={() => {
-                setAges([]);
-                set({ ages: [], cat: "all", org: "" });
-              }}
-              className="min-h-12 rounded-full px-4 font-semibold text-ink-soft hover:text-ink"
-            >
-              {tr(t.list.clearAll)}
-            </button>
-            {/* Says the outcome, not "Apply" */}
-            <Dialog.Close className="min-h-12 flex-1 rounded-full bg-indigo font-semibold text-white hover:bg-indigo-ink">
-              {countLabel} {tr(t.list.show)}
-            </Dialog.Close>
-          </div>
-        </Dialog.Popup>
-      </Dialog.Portal>
-    </Dialog.Root>
+    <FilterDrawer
+      activeCount={activeCount}
+      countLabel={countLabel}
+      onClear={() => {
+        setAges([]);
+        set({ ages: [], cat: "all", org: "" });
+      }}
+    >
+      <fieldset>
+        <legend className="mb-3 font-semibold">{tr(t.list.age)}</legend>
+        <AgeChips value={f.ages} onChange={setAges} />
+      </fieldset>
+      <fieldset>
+        <legend className="mb-3 font-semibold">{tr(t.list.subject)}</legend>
+        <SubjectChips value={f.cat} onChange={(cat) => set({ cat })} />
+      </fieldset>
+      <div>
+        <p id="org-label" className="mb-3 font-semibold">{tr(t.list.org)}</p>
+        <OrgSelect value={f.org} onChange={(org) => set({ org })} />
+      </div>
+    </FilterDrawer>
   );
 }
 
@@ -545,6 +402,13 @@ function usePills(
       remove: () => set({ free: false }),
       without: { free: false },
     });
+  if (f.level)
+    pills.push({
+      key: "level",
+      label: tr(t.list.levelOne),
+      remove: () => set({ level: false }),
+      without: { level: false },
+    });
   if (f.q)
     pills.push({
       key: "q",
@@ -591,7 +455,7 @@ function ActivePills({
         onClick={() => {
           clearQ();
           setAges([]);
-          set({ ages: [], cat: "all", free: false, q: "" });
+          set({ ages: [], cat: "all", org: "", free: false, level: false, q: "" });
         }}
         className="min-h-9 px-2 text-sm font-semibold text-ink-soft underline underline-offset-4 hover:text-ink"
       >

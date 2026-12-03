@@ -1,6 +1,6 @@
 # Beejoyi redesign roadmap
 
-Last updated: 28 Nov 2026
+Last updated: 4 Dec 2026
 
 ## Done ✅
 
@@ -40,6 +40,13 @@ Since then (28 Nov 2026):
 - **Join flow:** log in first, then pick who's joining, then (paid) bKash or Nagad Send Money + TrxID, then "waiting for approval".
 - **Multi-round contests:** a round stepper with a full panel per round (timeline, who moves on, resources, judges).
 - **Homepage:** a winner illustration in the final call to action; FAQ questions as cards with the open one highlighted and a sticky heading.
+
+Since then (4 Dec 2026):
+- **Menu:** Contests · Games · Showcase ("Pricing" removed; the "For institutions" button still opens `/pricing?for=institutions`).
+- **Hero:** the age chips under search are replaced by "Running now" plus the four most-joined subjects.
+- **Mission section:** drawn "Nurture · Compete · Grow" steps on the left, text and a "Learn by Doing" button on the right. The number cards are removed.
+- **Homepage contests:** tabs are All · Ongoing · Upcoming. "First time? Start here" is now a Level 1 block with three starter contests; `/contests?level=1` lists them all.
+- **Showcase:** search, type tabs and a filter drawer (age, subject, award), kept in the URL. Shared controls live in `src/components/filter-bits.tsx`.
 
 ## Next, in this order ⏭️
 

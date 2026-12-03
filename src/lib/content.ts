@@ -356,6 +356,12 @@ export const contests: Contest[] = [
   },
 ];
 
+/** The subjects most students are joining right now, busiest first. */
+export function popularCats(n: number) {
+  const total = (k: CatKey) => contests.filter((c) => c.cat === k && statusOf(c) === "open").reduce((sum, c) => sum + c.joined, 0);
+  return cats.filter((c) => c.key !== "all").sort((a, b) => total(b.key) - total(a.key)).slice(0, n);
+}
+
 /** Search across Bangla and English titles and subject names (Postel's law). */
 export function matchesQuery(c: Contest, query: string) {
   const q = query.trim().toLowerCase();
@@ -379,7 +385,6 @@ export const t = {
     contests: { bn: "কনটেস্ট", en: "Contests" },
     games: { bn: "গেম", en: "Games" },
     showcase: { bn: "শোকেস", en: "Showcase" },
-    pricing: { bn: "প্রাইসিং", en: "Pricing" },
     logout: { bn: "লগ আউট", en: "Log out" },
     forInst: { bn: "প্রতিষ্ঠানের জন্য", en: "For institutions" },
     login: { bn: "লগ ইন", en: "Log in" },
@@ -401,7 +406,8 @@ export const t = {
     },
     searchPh: { bn: "আঁকা, কুইজ, আবৃত্তি… খুঁজে দেখো", en: "Search drawing, quiz, recitation…" },
     searchBtn: { bn: "কনটেস্ট খোঁজো", en: "Find contests" },
-    iam: { bn: "কার জন্য:", en: "For:" },
+    running: { bn: "চলমান কনটেস্ট", en: "Running now" },
+    popular: { bn: "জনপ্রিয় বিষয়", en: "Popular subjects" },
   },
   mission: {
     title: { bn: "প্রতিযোগিতায় শেখা, আত্মবিশ্বাসে এগিয়ে চলা", en: "Learn through contests, grow in confidence" },
@@ -409,19 +415,26 @@ export const t = {
       bn: "বিজয়ী-তে প্রি-স্কুল থেকে এইচএসসি পর্যন্ত প্রতিটি শিক্ষার্থী নিজের প্রতিভা দেখানোর মঞ্চ পায়। শেখার কার্ড দিয়ে শুরু, বিচারকদের নম্বর আর মন্তব্যে প্রতি রাউন্ডে উন্নতি, আর শেষে সার্টিফিকেট ও স্কিল স্কোরকার্ড। জিতুক বা না জিতুক, প্রতিটি কনটেস্ট থেকে সে ফেরে নতুন দক্ষতা আর বাড়তি আত্মবিশ্বাস নিয়ে।",
       en: "On Beejoyi, every student from preschool to HSC gets a stage to show their talent. It starts with a learning card, improves round by round with judges' scores and comments, and ends with a certificate and a Skill Scorecard. Win or not, every contest sends them home with new skills and more confidence.",
     },
-  },
-  trust: {
-    items: [
-      { n: "৪২,০০০+", nEn: "42,000+", label: { bn: "শিক্ষার্থী", en: "students" } },
-      { n: "৩৮০+", nEn: "380+", label: { bn: "কনটেস্ট হয়েছে", en: "contests run" } },
-      { n: "১২০+", nEn: "120+", label: { bn: "স্কুল ও ক্লাব", en: "schools & clubs" } },
-      { n: "৳১৮ লাখ", nEn: "৳1.8M", label: { bn: "পুরস্কার দেওয়া হয়েছে", en: "in prizes awarded" } },
+    cta: { bn: "করে করে শেখো", en: "Learn by Doing" },
+    steps: [
+      { bn: "যত্ন", en: "Nurture" },
+      { bn: "প্রতিযোগিতা", en: "Compete" },
+      { bn: "অগ্রগতি", en: "Grow" },
     ],
-    logos: { bn: "যাদের সাথে কাজ করছি", en: "Trusted by" },
+    alt: {
+      bn: "তিন ধাপের সিঁড়ি: চারাগাছে পানি দেওয়া, পেন্সিল হাতে এক শিশু, আর ট্রফি হাতে আরেক শিশু। যত্ন, প্রতিযোগিতা, অগ্রগতি।",
+      en: "Three rising steps: a seedling being watered, a child holding a pencil, and a child lifting a trophy. Nurture, Compete, Grow.",
+    },
   },
   contests: {
     title: { bn: "এখন চলছে", en: "Open now" },
-    sub: { bn: "বয়স আর বিষয় বেছে নাও, তোমার জন্য সঠিক কনটেস্ট পাবে।", en: "Pick an age and a subject to see contests that fit." },
+    sub: { bn: "যেগুলো চলছে আর যেগুলো শিগগিরই আসছে, এক জায়গায়।", en: "What's running now and what's coming soon, in one place." },
+    tabs: {
+      all: { bn: "সব", en: "All" },
+      open: { bn: "চলমান", en: "Ongoing" },
+      upcoming: { bn: "আসন্ন", en: "Upcoming" },
+    },
+    comingSoon: { bn: "শিগগিরই আসছে", en: "Coming soon" },
     ending: { bn: "শেষ হচ্ছে শীঘ্রই", en: "Ending soon" },
     beginner: { bn: "প্রথমবার? এখান থেকে শুরু করো", en: "First time? Start here" },
     seeAll: { bn: "সব দেখো", en: "See all" },
@@ -429,10 +442,20 @@ export const t = {
     joined: { bn: "জন যোগ দিয়েছে", en: "joined" },
     daysLeft: { bn: "দিন বাকি", en: "days left" },
     lastDay: { bn: "আজই শেষ দিন", en: "Last day" },
-    emptyTitle: { bn: "এই বয়সের জন্য নতুন কনটেস্ট আসছে", en: "New contests for this age are coming" },
+    emptyTitle: { bn: "এখানে এখনো কোনো কনটেস্ট নেই", en: "No contests here yet" },
     emptyBody: { bn: "নতুন কনটেস্ট এলেই জানিয়ে দেব।", en: "We'll let you know as soon as one opens." },
     notify: { bn: "আমাকে জানিও", en: "Notify me" },
-    clear: { bn: "সব বয়স দেখাও", en: "Show all ages" },
+    clear: { bn: "সব ফিল্টার মুছে দাও", en: "Clear all filters" },
+    level: {
+      badge: { bn: "প্রথম ধাপ", en: "Level 1" },
+      body: { bn: "আগে কখনো অংশ নাওনি? এই কনটেস্টগুলো নতুনদের জন্যই বানানো।", en: "Never entered a contest? These are made for first-timers." },
+      points: [
+        { bn: "ফ্রি, কোনো ফি লাগে না", en: "Free, no entry fee" },
+        { bn: "৩ মিনিটের শেখার কার্ড দিয়ে শুরু", en: "Starts with a 3-minute learning card" },
+        { bn: "শেষ করলেই স্কিল স্কোরকার্ড", en: "Finish and get a Skill Scorecard" },
+      ],
+      all: { bn: "প্রথম ধাপের সব কনটেস্ট", en: "All Level 1 contests" },
+    },
     sample: { bn: "নমুনা কনটেস্ট", en: "Sample contests" },
   },
   list: {
@@ -452,6 +475,7 @@ export const t = {
     org: { bn: "আয়োজক", en: "Organizer" },
     allOrgs: { bn: "সব আয়োজক", en: "All organizers" },
     freeOnly: { bn: "শুধু ফ্রি", en: "Free only" },
+    levelOne: { bn: "প্রথম ধাপ", en: "Level 1" },
     filters: { bn: "ফিল্টার", en: "Filters" },
     count: { bn: "টি কনটেস্ট", en: " contests" },
     countOne: { bn: "টি কনটেস্ট", en: " contest" },
@@ -1129,6 +1153,7 @@ export type ShowcaseArt =
 /** Winning entries for /showcase. Samples until real, consented work arrives. */
 export const showcaseEntries: {
   id: string;
+  age: AgeKey;
   name: L;
   cls: L;
   contest: L;
@@ -1138,16 +1163,16 @@ export const showcaseEntries: {
   score: number;
   art: ShowcaseArt;
 }[] = [
-  { id: "s1", name: { bn: "আয়েশা", en: "Ayesha" }, cls: { bn: "২য় শ্রেণি", en: "Class 2" }, contest: { bn: "চিত্রাঙ্কন: আমার প্রিয় গ্রাম", en: "Drawing: My favourite village" }, place: "1st", cat: "art", format: "photo", score: 94, art: "village" },
-  { id: "s2", name: { bn: "সামির", en: "Samir" }, cls: { bn: "৭ম শ্রেণি", en: "Class 7" }, contest: { bn: "বিজ্ঞান মেলা: সৌর পাম্প", en: "Science fair: Solar pump" }, place: "1st", cat: "sci", format: "video", score: 91, art: "pump" },
-  { id: "s3", name: { bn: "ঋতু", en: "Ritu" }, cls: { bn: "এইচএসসি", en: "HSC" }, contest: { bn: "গল্প: নদীর ওপারে", en: "Story: Across the river" }, place: "2nd", cat: "writing", format: "photo", score: 88, art: "story" },
-  { id: "s4", name: { bn: "তাহমিদ", en: "Tahmid" }, cls: { bn: "প্রি-স্কুল", en: "Preschool" }, contest: { bn: "রঙ করো: সূর্যমুখী", en: "Colouring: Sunflower" }, place: "special", cat: "art", format: "photo", score: 82, art: "sunflower" },
-  { id: "s5", name: { bn: "নাবিলা", en: "Nabila" }, cls: { bn: "৯ম শ্রেণি", en: "Class 9" }, contest: { bn: "বিজয় দিবস আবৃত্তি", en: "Victory Day recitation" }, place: "1st", cat: "speech", format: "audio", score: 93, art: { bg: "#FFD3DD", ink: "#99133A", shape: "mic" } },
-  { id: "s6", name: { bn: "আদনান", en: "Adnan" }, cls: { bn: "৫ম শ্রেণি", en: "Class 5" }, contest: { bn: "প্রকৃতির ছবি: পাখি ও ফুল", en: "Nature photos: Birds and flowers" }, place: "2nd", cat: "nature", format: "photo", score: 87, art: { bg: "#CDEBDA", ink: "#1F5A3E", shape: "leaf" } },
-  { id: "s7", name: { bn: "মেহজাবিন", en: "Mehjabin" }, cls: { bn: "৮ম শ্রেণি", en: "Class 8" }, contest: { bn: "ছোটদের গান: দেশের গান", en: "Children's songs: Songs of the land" }, place: "1st", cat: "speech", format: "audio", score: 90, art: { bg: "#DCDBFD", ink: "#4846D2", shape: "note" } },
-  { id: "s8", name: { bn: "রাইয়ান", en: "Rayan" }, cls: { bn: "১০ম শ্রেণি", en: "Class 10" }, contest: { bn: "জুনিয়র সায়েন্স কুইজ", en: "Junior science quiz" }, place: "1st", cat: "sci", format: "quiz", score: 96, art: { bg: "#C9E8F4", ink: "#0B4F5C", shape: "atom" } },
-  { id: "s9", name: { bn: "ফাইজা", en: "Faiza" }, cls: { bn: "৪র্থ শ্রেণি", en: "Class 4" }, contest: { bn: "আমার স্কুল: রচনা", en: "My school: Essay" }, place: "3rd", cat: "writing", format: "photo", score: 84, art: { bg: "#FFE3A1", ink: "#5C4200", shape: "pen" } },
-  { id: "s10", name: { bn: "তানভীর", en: "Tanvir" }, cls: { bn: "এইচএসসি", en: "HSC" }, contest: { bn: "ফুটবল স্কিল ভিডিও", en: "Football skills video" }, place: "2nd", cat: "sports", format: "video", score: 86, art: { bg: "#E8F2EC", ink: "#166B46", shape: "ball" } },
+  { id: "s1", age: "p1", name: { bn: "আয়েশা", en: "Ayesha" }, cls: { bn: "২য় শ্রেণি", en: "Class 2" }, contest: { bn: "চিত্রাঙ্কন: আমার প্রিয় গ্রাম", en: "Drawing: My favourite village" }, place: "1st", cat: "art", format: "photo", score: 94, art: "village" },
+  { id: "s2", age: "p6", name: { bn: "সামির", en: "Samir" }, cls: { bn: "৭ম শ্রেণি", en: "Class 7" }, contest: { bn: "বিজ্ঞান মেলা: সৌর পাম্প", en: "Science fair: Solar pump" }, place: "1st", cat: "sci", format: "video", score: 91, art: "pump" },
+  { id: "s3", age: "ssc", name: { bn: "ঋতু", en: "Ritu" }, cls: { bn: "এইচএসসি", en: "HSC" }, contest: { bn: "গল্প: নদীর ওপারে", en: "Story: Across the river" }, place: "2nd", cat: "writing", format: "photo", score: 88, art: "story" },
+  { id: "s4", age: "pre", name: { bn: "তাহমিদ", en: "Tahmid" }, cls: { bn: "প্রি-স্কুল", en: "Preschool" }, contest: { bn: "রঙ করো: সূর্যমুখী", en: "Colouring: Sunflower" }, place: "special", cat: "art", format: "photo", score: 82, art: "sunflower" },
+  { id: "s5", age: "p6", name: { bn: "নাবিলা", en: "Nabila" }, cls: { bn: "৯ম শ্রেণি", en: "Class 9" }, contest: { bn: "বিজয় দিবস আবৃত্তি", en: "Victory Day recitation" }, place: "1st", cat: "speech", format: "audio", score: 93, art: { bg: "#FFD3DD", ink: "#99133A", shape: "mic" } },
+  { id: "s6", age: "p1", name: { bn: "আদনান", en: "Adnan" }, cls: { bn: "৫ম শ্রেণি", en: "Class 5" }, contest: { bn: "প্রকৃতির ছবি: পাখি ও ফুল", en: "Nature photos: Birds and flowers" }, place: "2nd", cat: "nature", format: "photo", score: 87, art: { bg: "#CDEBDA", ink: "#1F5A3E", shape: "leaf" } },
+  { id: "s7", age: "p6", name: { bn: "মেহজাবিন", en: "Mehjabin" }, cls: { bn: "৮ম শ্রেণি", en: "Class 8" }, contest: { bn: "ছোটদের গান: দেশের গান", en: "Children's songs: Songs of the land" }, place: "1st", cat: "speech", format: "audio", score: 90, art: { bg: "#DCDBFD", ink: "#4846D2", shape: "note" } },
+  { id: "s8", age: "p6", name: { bn: "রাইয়ান", en: "Rayan" }, cls: { bn: "১০ম শ্রেণি", en: "Class 10" }, contest: { bn: "জুনিয়র সায়েন্স কুইজ", en: "Junior science quiz" }, place: "1st", cat: "sci", format: "quiz", score: 96, art: { bg: "#C9E8F4", ink: "#0B4F5C", shape: "atom" } },
+  { id: "s9", age: "p1", name: { bn: "ফাইজা", en: "Faiza" }, cls: { bn: "৪র্থ শ্রেণি", en: "Class 4" }, contest: { bn: "আমার স্কুল: রচনা", en: "My school: Essay" }, place: "3rd", cat: "writing", format: "photo", score: 84, art: { bg: "#FFE3A1", ink: "#5C4200", shape: "pen" } },
+  { id: "s10", age: "ssc", name: { bn: "তানভীর", en: "Tanvir" }, cls: { bn: "এইচএসসি", en: "HSC" }, contest: { bn: "ফুটবল স্কিল ভিডিও", en: "Football skills video" }, place: "2nd", cat: "sports", format: "video", score: 86, art: { bg: "#E8F2EC", ink: "#166B46", shape: "ball" } },
 ];
 
 export const showcasePage = {
@@ -1175,7 +1200,11 @@ export const showcasePage = {
   play: { bn: "স্লাইড চালাও", en: "Play slides" },
   score: { bn: "নম্বর", en: "Score" },
   count: { bn: "টি কাজ", en: " entries" },
-  empty: { bn: "এই বিষয়ে এখনো কোনো কাজ নেই", en: "No entries in this subject yet" },
+  searchPh: { bn: "নাম, কনটেস্ট বা বিষয় লেখো", en: "Search by name, contest or subject" },
+  allFormats: { bn: "সব", en: "All" },
+  award: { bn: "পুরস্কার", en: "Award" },
+  type: { bn: "ধরন", en: "Type" },
+  empty: { bn: "এই ফিল্টারে কোনো কাজ পাওয়া যায়নি", en: "No entries match these filters" },
   emptyBtn: { bn: "সব কাজ দেখো", en: "Show all entries" },
   ctaTitle: { bn: "তোমার কাজও এখানে থাকতে পারে", en: "Your work could be here next" },
   ctaSub: { bn: "একটা কনটেস্টে যোগ দাও। প্রতিটি কনটেস্টের সেরা কাজগুলো এখানে দেখানো হয়।", en: "Join a contest. The top entries from every contest appear here." },

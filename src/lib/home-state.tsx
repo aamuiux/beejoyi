@@ -11,6 +11,9 @@ type HomeState = {
   setAge: (a: AgeKey | null) => void;
   cat: CatKey;
   setCat: (c: CatKey) => void;
+  /** Homepage contest tabs; the hero's "Running now" chip switches it */
+  tab: HomeTab;
+  setTab: (t: HomeTab) => void;
   query: string;
   setQuery: (q: string) => void;
   /** Prototype sign-in: no backend, kept in localStorage so every page agrees. */
@@ -18,6 +21,8 @@ type HomeState = {
   signIn: (u: User) => void;
   signOut: () => void;
 };
+
+export type HomeTab = "all" | "open" | "upcoming";
 
 export type User = { phone: string; role: "parent" | "student"; name?: string };
 
@@ -28,6 +33,7 @@ export function HomeProvider({ children }: { children: React.ReactNode }) {
   const [age, setAgeState] = useState<AgeKey | null>(null);
   const [cat, setCat] = useState<CatKey>("all");
   const [query, setQuery] = useState("");
+  const [tab, setTab] = useState<HomeTab>("all");
   const [user, setUser] = useState<User | null>(null);
 
   // Remember language and age choice between visits.
@@ -71,7 +77,7 @@ export function HomeProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <Ctx.Provider
-      value={{ lang, setLang, tr: (s) => s[lang], age, setAge, cat, setCat, query, setQuery, user, signIn, signOut }}
+      value={{ lang, setLang, tr: (s) => s[lang], age, setAge, cat, setCat, tab, setTab, query, setQuery, user, signIn, signOut }}
     >
       {children}
     </Ctx.Provider>

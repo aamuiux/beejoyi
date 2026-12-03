@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { ShowcasePage } from "@/components/pages/showcase-page";
 
 export const metadata: Metadata = {
@@ -7,5 +8,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ShowcasePage />;
+  // The page reads its filters from the URL, so it renders behind Suspense
+  return (
+    <Suspense>
+      <ShowcasePage />
+    </Suspense>
+  );
 }
