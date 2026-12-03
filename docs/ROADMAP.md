@@ -12,6 +12,7 @@ Last updated: 4 Dec 2026
 - Sticky tabs: Overview, Eligibility, Rounds, Details, Rules, Judging (finished contests add Winners first). The marked tab follows the scroll.
 - Overview: rounds completed, users enrolled, submissions, competition duration, enrollment period, and How to submit with a Submit button. Logged out goes to `/login?next=…`; logged in opens the form. Quiz and debate keep the join button. Dates and counts are samples (`contestFacts`).
 - Submission form follows the attached layout: title band, title, description, upload, Save draft and Publish for review, with a "Contest and round info" card. The learning card and guided prompts stay.
+- The "Whose entry?" step was removed; the form starts at the learning card. It no longer asks which child profile an entry is for.
 - Not built: rich-text toolbar in the description; real public voting; a payment check before the form on paid contests.
 
 ## Done ✅

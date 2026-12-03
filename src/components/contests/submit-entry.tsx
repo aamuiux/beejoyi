@@ -1,7 +1,6 @@
 "use client";
 
 import { Checkbox } from "@base-ui/react/checkbox";
-import { Select } from "@base-ui/react/select";
 import { Toggle } from "@base-ui/react/toggle";
 import { ToggleGroup } from "@base-ui/react/toggle-group";
 import Link from "next/link";
@@ -26,9 +25,7 @@ import {
 } from "@/components/icons";
 import { InfoCard, PageBand, type InfoRow } from "@/components/page-bits";
 import {
-  ages,
   cats,
-  childProfiles,
   contestFacts,
   contestPage,
   contests,
@@ -60,7 +57,6 @@ type Item = {
   origMB?: number;
 };
 type Draft = {
-  who: string;
   caption: string;
   about: string;
   text: string;
@@ -77,7 +73,6 @@ type Draft = {
 };
 type Entry = {
   receipt: string;
-  who: string;
   caption: string;
   files: { name: string; url: string; type: string }[];
   words: number;
@@ -130,14 +125,12 @@ export function SubmitEntry({ id }: { id: string }) {
   const c = contests.find((x) => x.id === id)!;
   const rule = uploadRules[c.format];
   const guide = formatGuides[c.format];
-  const eligible = childProfiles.filter((p) => c.ages.includes(p.age));
   // Round 2 and the finale ask what feedback you used (process capture; deters AI copy-paste)
   const needsReflect = !!c.round && c.round.now >= 2;
   const forKids = c.ages.some((a) => a === "pre" || a === "p1");
   const workRef = useRef<HTMLDivElement>(null);
 
   const [draft, setDraft] = useState<Draft>({
-    who: eligible[0]?.id ?? "",
     caption: "",
     about: "",
     text: "",
@@ -301,12 +294,9 @@ export function SubmitEntry({ id }: { id: string }) {
       : anyUploading
         ? tr(s.needs.wait)
         : null;
-  const noProfile = eligible.length === 0;
   const reflectLen = draft.reflect.trim().length;
   const reflectOk = !needsReflect || (reflectLen >= REFLECT.min && reflectLen <= REFLECT.max);
-  const blocker = noProfile
-    ? tr(s.needs.profile)
-    : !draft.learned
+  const blocker = !draft.learned
       ? tr(s.needs.learn)
       : !draft.caption.trim()
         ? tr(s.needs.title)
@@ -319,8 +309,6 @@ export function SubmitEntry({ id }: { id: string }) {
                 ? tr(s.needs.checks)
                 : null));
 
-  const person = childProfiles.find((p) => p.id === draft.who);
-  const isChild = draft.who !== "me";
   const set = (patch: Partial<Draft>) => setDraft((d) => ({ ...d, ...patch }));
 
   const doSubmit = () => {
@@ -328,7 +316,6 @@ export function SubmitEntry({ id }: { id: string }) {
     setTimeout(() => {
       const e: Entry = {
         receipt: `BJ-${id.toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`,
-        who: draft.who,
         caption: draft.caption,
         files: items.map(({ name, url, type }) => ({ name, url, type })),
         words: usesText ? words : 0,
@@ -366,7 +353,6 @@ export function SubmitEntry({ id }: { id: string }) {
 
   /* ---------- Success ---------- */
   if (entry) {
-    const who = childProfiles.find((p) => p.id === entry.who);
     const img = entry.files.find((f) => f.type.startsWith("image/") && f.url);
     return (
       <Shell c={c}>
@@ -401,7 +387,6 @@ export function SubmitEntry({ id }: { id: string }) {
                 entry.files[0]?.name ||
                 `${num(entry.words, lang)} ${tr(s.words)}`}
             </p>
-            <p className="text-sm text-ink-soft">{who && tr(who.name)}</p>
             <p className="mt-3 border-t border-line pt-3 text-sm">
               {tr(s.receipt)}:{" "}
               <span className="font-mono font-semibold">{entry.receipt}</span>
@@ -452,70 +437,8 @@ export function SubmitEntry({ id }: { id: string }) {
         }}
         className="space-y-6"
       >
-        {/* 1. Who */}
-        <Step n={1} title={tr(s.steps.who)}>
-          {noProfile ? (
-            <div className="rounded-2xl bg-honey-wash p-4">
-              <p className="text-honey-ink">
-                {fill(tr(s.noProfile), {
-                  ages: c.ages
-                    .map((a) => ages.find((x) => x.key === a)!.label[lang])
-                    .join(", "),
-                })}
-              </p>
-              <button
-                type="button"
-                className="mt-3 min-h-11 rounded-full bg-ink px-5 font-semibold text-white hover:bg-night"
-              >
-                + {tr(s.addProfile)}
-              </button>
-            </div>
-          ) : (
-            <>
-              <Select.Root
-                items={eligible.map((p) => ({
-                  value: p.id,
-                  label: `${tr(p.name)} (${tr(p.cls)})`,
-                }))}
-                value={draft.who}
-                onValueChange={(v) => v && set({ who: v as string })}
-              >
-                <Select.Trigger className="flex min-h-13 w-full max-w-sm items-center justify-between gap-3 rounded-2xl border border-line bg-white px-4 font-semibold hover:border-indigo">
-                  <Select.Value />
-                  <Select.Icon className="text-ink-soft">▾</Select.Icon>
-                </Select.Trigger>
-                <Select.Portal>
-                  <Select.Positioner
-                    sideOffset={6}
-                    alignItemWithTrigger={false}
-                    className="z-50"
-                  >
-                    <Select.Popup className="min-w-[var(--anchor-width)] rounded-2xl border border-line bg-white p-1.5 shadow-[0_16px_40px_-16px_rgba(30,30,46,0.35)]">
-                      <Select.List>
-                        {eligible.map((p) => (
-                          <Select.Item
-                            key={p.id}
-                            value={p.id}
-                            className="flex min-h-11 cursor-pointer items-center justify-between gap-4 rounded-xl px-3 outline-none data-[highlighted]:bg-indigo-wash"
-                          >
-                            <Select.ItemText>{`${tr(p.name)} (${tr(p.cls)})`}</Select.ItemText>
-                            <Select.ItemIndicator className="text-indigo">
-                              ✓
-                            </Select.ItemIndicator>
-                          </Select.Item>
-                        ))}
-                      </Select.List>
-                    </Select.Popup>
-                  </Select.Positioner>
-                </Select.Portal>
-              </Select.Root>
-              <p className="mt-2 text-sm text-ink-soft">{tr(s.whoNote)}</p>
-            </>
-          )}
-        </Step>
-
-        {/* 2. Learn first: a 3-minute card before creating (progressive disclosure) */}
-        <Step n={2} title={tr(s.learn.title)} done={draft.learned}>
+        {/* 1. Learn first: a 3-minute card before creating (progressive disclosure) */}
+        <Step n={1} title={tr(s.learn.title)} done={draft.learned}>
           <LearnCard
             points={guide.learn.map((l) => tr(l))}
             learned={draft.learned}
@@ -526,9 +449,9 @@ export function SubmitEntry({ id }: { id: string }) {
           />
         </Step>
 
-        {/* 3. Work */}
+        {/* 2. Work */}
         <div ref={workRef} className="scroll-mt-24">
-        <Step n={3} title={tr(s.steps.work)} locked={!draft.learned}>
+        <Step n={2} title={tr(s.steps.work)} locked={!draft.learned}>
           {!draft.learned ? (
             <p className="flex items-center gap-3 rounded-2xl bg-paper p-4 text-ink-soft">
               <LockIcon className="size-5 shrink-0" />
@@ -713,15 +636,15 @@ export function SubmitEntry({ id }: { id: string }) {
         </Step>
         </div>
 
-        {/* 4. Checks */}
-        <Step n={4} title={tr(s.steps.check)}>
+        {/* 3. Checks */}
+        <Step n={3} title={tr(s.steps.check)}>
           <div className="space-y-4">
             <Check
               checked={draft.own}
               onChange={(own) => set({ own })}
               required
             >
-              {fill(tr(s.checks.own), { name: person ? tr(person.name) : "" })}
+              {tr(s.checks.own)}
             </Check>
             <Check
               checked={draft.rules}
@@ -736,7 +659,7 @@ export function SubmitEntry({ id }: { id: string }) {
                 {tr(s.readRules)}
               </Link>
             </Check>
-            {isChild && (
+            {forKids && (
               <Check
                 checked={draft.consent}
                 onChange={(consent) => set({ consent })}
