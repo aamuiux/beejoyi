@@ -48,6 +48,11 @@ Since then (4 Dec 2026):
 - **Homepage contests:** tabs are All · Ongoing · Upcoming. "First time? Start here" is now a Level 1 block with three starter contests; `/contests?level=1` lists them all.
 - **Showcase:** search, type tabs and a filter drawer (age, subject, award), kept in the URL. Shared controls live in `src/components/filter-bits.tsx`.
 
+Also 4 Dec 2026:
+- **Homepage contests:** every tab is a two-row grid; the "Coming soon" row is gone. Five more upcoming sample contests added.
+- **For parents:** the sample account card is removed; the button reads "সাইন আপ করুন".
+- **Games:** "All Games" lists one wide card per game with a looping SVG preview (pausable). The leaderboard is sticky, with your own stats and vs Bot / PvP tabs (sample data).
+
 ## Next, in this order ⏭️
 
 Each step closes a loop the previous pages already point to. Placeholder buttons in the prototype mark where they connect.

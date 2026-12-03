@@ -29,21 +29,22 @@ function useSeeAllHref(status: "open" | "upcoming") {
   return `/contests${s ? `?${s}` : ""}`;
 }
 
-function Shelf({ title, items, status }: { title: string; items: Contest[]; status: "open" | "upcoming" }) {
+/** Always two rows: four across on desktop, a two-row swipe rail on phones and tablets */
+const SLOTS = 8;
+
+function TwoRows({ items, status }: { items: Contest[]; status: "open" | "upcoming" }) {
   const { tr } = useHome();
   const href = useSeeAllHref(status);
-  if (!items.length) return null;
   return (
-    <div className="mt-10 first:mt-8">
-      <div className="mb-4 flex items-baseline justify-between gap-4">
-        <h3 className="font-display text-2xl font-semibold">{title}</h3>
-        <a href={href} className="shrink-0 font-semibold text-indigo-ink hover:underline">
+    <div className="mt-6">
+      <div className="mb-3 flex justify-end">
+        <a href={href} className="inline-flex min-h-11 items-center font-semibold text-indigo-ink hover:underline">
           {tr(t.contests.seeAll)}
         </a>
       </div>
-      <ul className="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+      <ul className="no-scrollbar -mx-4 grid snap-x scroll-px-4 auto-cols-[78%] grid-flow-col grid-rows-2 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:scroll-px-0 sm:auto-cols-[46%] sm:px-0 lg:grid-flow-row lg:auto-cols-auto lg:grid-cols-4 lg:grid-rows-none lg:overflow-visible">
         {items.map((c) => (
-          <li key={c.id} className="w-[78%] shrink-0 snap-start sm:w-auto">
+          <li key={c.id} className="min-w-0 snap-start">
             <ContestCard c={c} />
           </li>
         ))}
@@ -55,9 +56,10 @@ function Shelf({ title, items, status }: { title: string; items: Contest[]; stat
 function Results({ tab }: { tab: HomeTab }) {
   const { tr, setAge, setCat, setTab, setQuery } = useHome();
   const { open, upcoming } = useFiltered();
-  const shownOpen = tab === "upcoming" ? [] : open.slice(0, tab === "open" ? 8 : 4);
-  const shownUpcoming = tab === "open" ? [] : upcoming.slice(0, 4);
-
+  // "All" keeps a couple of places for what's coming, and fills the rest with what can be joined today
+  const soon = tab === "open" ? 0 : tab === "upcoming" ? SLOTS : Math.min(upcoming.length, Math.max(2, SLOTS - open.length));
+  const shownOpen = tab === "upcoming" ? [] : open.slice(0, SLOTS - soon);
+  const shownUpcoming = upcoming.slice(0, soon);
   if (!shownOpen.length && !shownUpcoming.length) {
     return (
       <div className="mt-8 rounded-3xl border-2 border-dashed border-line bg-white px-6 py-12 text-center">
@@ -86,8 +88,7 @@ function Results({ tab }: { tab: HomeTab }) {
 
   return (
     <>
-      <Shelf title={tr(t.contests.ending)} items={shownOpen} status="open" />
-      <Shelf title={tr(t.contests.comingSoon)} items={shownUpcoming} status="upcoming" />
+      <TwoRows items={[...shownOpen, ...shownUpcoming]} status={tab === "upcoming" ? "upcoming" : "open"} />
       {tab !== "upcoming" && <FirstLevel skip={shownOpen.map((c) => c.id)} />}
     </>
   );

@@ -5,13 +5,16 @@ import Link from "next/link";
 import { useState } from "react";
 import { BotIcon, ClockIcon, SoloIcon, TeamIcon, TrophyIcon } from "@/components/icons";
 import { GameArt, ModeChips } from "@/components/home/sections";
-import { gamesPage as p, leaderboard, num, t } from "@/lib/content";
+import { GameBoard } from "@/components/pages/game-board";
+import { GameMotion } from "@/components/pages/game-motion";
+import { gameBoard, gamesPage as p, num, t } from "@/lib/content";
 import { useHome } from "@/lib/home-state";
 
 export function GamesPage() {
-  const { tr, lang, user } = useHome();
+  const { tr, lang } = useHome();
   const [open, setOpen] = useState<string | null>(null);
   const [mode, setMode] = useState<string | null>(null);
+  const [still, setStill] = useState(false);
   const game = t.games.list.find((g) => g.key === open);
 
   return (
@@ -69,28 +72,37 @@ export function GamesPage() {
         </ul>
       </section>
 
-      <div className="mx-auto mt-14 grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_22rem]">
-        {/* All games */}
+      <div className="mx-auto mt-14 grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        {/* All games: one wide card each, the game in motion beside what you need to know */}
         <section aria-labelledby="all-title">
-          <h2 id="all-title" className="font-display text-3xl font-semibold">
-            {tr(t.games.all)}
-          </h2>
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="all-title" className="font-display text-3xl font-semibold">
+              {tr(t.games.all)}
+            </h2>
+            <button
+              type="button"
+              onClick={() => setStill((x) => !x)}
+              className="min-h-11 rounded-full border border-line bg-white px-4 text-sm font-semibold hover:border-indigo"
+            >
+              {tr(still ? gameBoard.play : gameBoard.pause)}
+            </button>
+          </div>
+          <ul className={`mt-6 space-y-5 ${still ? "motion-paused" : ""}`}>
             {t.games.list.map((g) => (
-              <li key={g.key} className="flex gap-4 rounded-3xl border border-line bg-white p-4 hover:border-indigo">
-                <div className="grid w-28 shrink-0 place-items-center self-start rounded-2xl bg-paper p-3 sm:w-32">
-                  <div className="w-full">
-                    <GameArt k={g.key} />
+              <li key={g.key} className="grid grid-cols-1 overflow-hidden rounded-3xl border border-line bg-white hover:border-indigo sm:grid-cols-[18rem_minmax(0,1fr)]">
+                <div className="relative aspect-[4/3] sm:aspect-auto sm:min-h-56">
+                  <div className="absolute inset-0">
+                    <GameMotion k={g.key} />
                   </div>
                 </div>
-                <div className="flex min-w-0 flex-1 flex-col">
-                  <h3 className="font-display text-xl font-semibold">{tr(g.name)}</h3>
-                  <p className="text-sm text-ink-soft">{tr(g.d)}</p>
-                  <ModeChips k={g.key} />
-                  <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-soft">
-                    <span className="rounded-full bg-indigo-wash px-2 py-0.5 font-semibold text-indigo-ink">{tr(p.skills[g.key])}</span>
+                <div className="flex min-w-0 flex-col p-5 sm:p-6">
+                  <h3 className="font-display text-2xl font-semibold">{tr(g.name)}</h3>
+                  <p className="mt-1 text-ink-soft">{tr(g.d)}</p>
+                  <ModeChips k={g.key} className="mt-3" />
+                  <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-soft sm:mb-5">
+                    <span className="rounded-full bg-indigo-wash px-2.5 py-0.5 font-semibold text-indigo-ink">{tr(p.skills[g.key])}</span>
                     <span className="inline-flex items-center gap-1">
-                      <ClockIcon className="size-3.5" />
+                      <ClockIcon className="size-4" />
                       {num(p.length[g.key], lang)} {tr(p.minutes)}
                     </span>
                     <span>
@@ -100,7 +112,7 @@ export function GamesPage() {
                   <button
                     type="button"
                     onClick={() => setOpen(g.key)}
-                    className="mt-3 min-h-11 self-start rounded-full bg-indigo px-6 font-semibold text-white hover:bg-indigo-ink"
+                    className="mt-5 min-h-12 w-full rounded-full bg-indigo px-10 text-lg font-semibold text-white hover:bg-indigo-ink sm:mt-auto sm:w-auto sm:self-start"
                   >
                     {tr(t.games.play)}
                   </button>
@@ -110,35 +122,9 @@ export function GamesPage() {
           </ul>
         </section>
 
-        {/* Weekly leaderboard, with the one reason to sign up */}
-        <aside aria-labelledby="board-title" className="self-start rounded-3xl bg-ink p-6 text-white">
-          <h2 id="board-title" className="font-display text-xl font-semibold">
-            {tr(t.games.board)}
-          </h2>
-          <p className="text-sm text-white/60">{tr(t.games.resets)}</p>
-          <ol className="mt-5 space-y-3">
-            {leaderboard.map((r, i) => (
-              <li key={i} className="flex items-center gap-3">
-                <span className={`grid size-9 shrink-0 place-items-center rounded-full font-bold ${i === 0 ? "bg-honey text-ink" : "bg-white/10"}`}>
-                  {num(i + 1, lang)}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate font-semibold">{tr(r.name)}</span>
-                  <span className="block text-xs text-white/60">{tr(r.cls)}</span>
-                </span>
-                <span className="font-display font-semibold tabular-nums">{num(r.score, lang)}</span>
-              </li>
-            ))}
-          </ol>
-          {!user && (
-            <div className="mt-6 rounded-2xl bg-white/10 p-4">
-              <p className="font-semibold">{tr(p.saveTitle)}</p>
-              <p className="mt-1 text-sm text-white/70">{tr(p.saveBody)}</p>
-              <Link href="/signup" className="mt-3 inline-flex min-h-11 items-center rounded-full bg-white px-5 font-semibold text-ink hover:bg-indigo-wash">
-                {tr(t.nav.join)}
-              </Link>
-            </div>
-          )}
+        {/* Stays in view while the games scroll past */}
+        <aside className="self-start lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto">
+          <GameBoard />
         </aside>
       </div>
 

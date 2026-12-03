@@ -4,7 +4,7 @@ import { Accordion } from "@base-ui/react/accordion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { gamesPage, leaderboard, num, showcaseEntries, t, type L } from "@/lib/content";
-import { BotIcon, CheckIcon, ClockIcon, LockIcon, SoloIcon, TeamIcon } from "@/components/icons";
+import { BotIcon, SoloIcon, TeamIcon } from "@/components/icons";
 import { useHome } from "@/lib/home-state";
 import { LangToggle, Logo } from "./site-header";
 import { MissionArt } from "./mission-art";
@@ -317,7 +317,6 @@ const parentIcons = [
 
 export function ParentsSection() {
   const { tr } = useHome();
-  const m = t.parents.mock;
   return (
     <section id="parents" aria-labelledby="parents-title" className="scroll-mt-20 bg-[#E3F2E9] py-16 sm:py-24">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.15fr] lg:items-center">
@@ -326,36 +325,6 @@ export function ParentsSection() {
             {tr(t.parents.title)}
           </h2>
           <p className="mt-4 max-w-md text-xl text-ink/80">{tr(t.parents.sub)}</p>
-
-          {/* What a parent actually sees: their children, each with a status */}
-          <div className="mt-8 max-w-md rounded-3xl bg-white p-5 shadow-[0_20px_40px_-24px_rgba(31,90,62,0.45)]">
-            <p className="text-sm font-semibold text-ink-soft">{tr(m.title)}</p>
-            <ul className="mt-3 divide-y divide-line">
-              {m.kids.map((k, i) => (
-                <li key={i} className="flex items-center gap-3 py-3">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-leaf/15 font-bold text-leaf-ink">
-                    {tr(k.name).slice(0, 1)}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-semibold">{tr(k.name)}</span>
-                    <span className="block text-sm text-ink-soft">{tr(k.cls)}</span>
-                  </span>
-                  <span
-                    className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-semibold ${
-                      k.done ? "bg-leaf/10 text-leaf-ink" : "bg-alert/10 text-alert"
-                    }`}
-                  >
-                    {k.done ? <CheckIcon className="size-3.5" /> : <ClockIcon className="size-3.5" />}
-                    {tr(k.status)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-2 flex items-start gap-2 border-t border-line pt-3 text-sm text-ink-soft">
-              <LockIcon className="mt-0.5 size-4 shrink-0 text-leaf-ink" />
-              {tr(m.private)}
-            </p>
-          </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link href="/signup?as=parent" className="inline-flex min-h-13 items-center rounded-full bg-leaf-ink px-7 text-lg font-semibold text-white hover:bg-[#10543a]">

@@ -130,6 +130,75 @@ textarea {
   }
 }
 
+/* Game previews on /games: short loops that play like a GIF, drawn in SVG */
+.g-slide,
+.g-merge,
+.g-appear,
+.g-line,
+.g-hop,
+.g-frame,
+.g-shake {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-delay: var(--delay, 0s);
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+.g-slide { animation-name: g-slide; animation-duration: 3.6s; }
+.g-merge { animation-name: g-merge; animation-duration: 3.6s; }
+.g-appear { animation-name: g-appear; animation-duration: 5s; animation-fill-mode: backwards; }
+.g-line { animation-name: g-line; animation-duration: 5s; stroke-dasharray: 1; }
+.g-hop { animation-name: g-hop; animation-duration: 4s; }
+.g-frame { animation-name: g-frame; animation-duration: 3s; animation-timing-function: steps(1, end); }
+.g-shake { animation-name: g-shake; animation-duration: 1s; }
+@keyframes g-slide {
+  0%, 10% { transform: translateX(0); opacity: 1; }
+  40% { transform: translateX(var(--dx)); opacity: 1; }
+  41%, 88% { transform: translateX(var(--dx)); opacity: 0; }
+  89% { transform: translateX(0); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+@keyframes g-merge {
+  0%, 38% { transform: scale(0.6); opacity: 0; }
+  48% { transform: scale(1.18); opacity: 1; }
+  56%, 86% { transform: scale(1); opacity: 1; }
+  92%, 100% { transform: scale(0.6); opacity: 0; }
+}
+@keyframes g-appear {
+  0% { transform: scale(0.2); opacity: 0; }
+  6% { transform: scale(1.2); opacity: 1; }
+  10%, 70% { transform: scale(1); opacity: 1; }
+  76%, 100% { transform: scale(0.2); opacity: 0; }
+}
+@keyframes g-line {
+  0%, 52% { stroke-dashoffset: 1; opacity: 0; }
+  53% { opacity: 1; }
+  66%, 82% { stroke-dashoffset: 0; opacity: 1; }
+  88%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes g-hop {
+  0%, 8% { transform: translate(0, 0); }
+  24% { transform: translate(calc(var(--dx) / 2), -46px); }
+  40%, 76% { transform: translate(var(--dx), var(--dy, 0px)); }
+  88% { transform: translate(calc(var(--dx) / 2), -46px); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes g-frame {
+  0% { opacity: 1; }
+  33.4%, 100% { opacity: 0; }
+}
+@keyframes g-shake {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.motion-paused * {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-slide, .g-merge, .g-appear, .g-line, .g-hop, .g-frame, .g-shake { animation: none; }
+  .g-merge, .g-line, .g-frame.g-later { opacity: 0; }
+}
+
 .no-scrollbar {
   scrollbar-width: none;
 }
