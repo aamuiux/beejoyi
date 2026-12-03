@@ -240,6 +240,23 @@ function PlaceBadge({ i, label, big }: { i: number; label: string; big?: boolean
 
 const cardTone = (i: number) => (i === 0 ? "border-honey bg-honey-wash" : "border-line bg-white");
 
+/** The two numbers side by side: what viewers liked, and the judges' total that decides the place. */
+function Scores({ i, total }: { i: number; total: number }) {
+  const { tr, lang } = useHome();
+  return (
+    <dl className="grid w-full grid-cols-2 gap-2 text-center">
+      <div className="rounded-xl border border-line bg-white px-2 py-2.5">
+        <dt className="text-xs text-ink-soft">{tr(detail.publicScore)}</dt>
+        <dd className="font-display text-2xl font-semibold tabular-nums">{num(detail.publicScores[i], lang)}</dd>
+      </div>
+      <div className="rounded-xl bg-indigo px-2 py-2.5 text-white">
+        <dt className="text-xs text-white">{tr(detail.totalScore)}</dt>
+        <dd className="font-display text-2xl font-semibold tabular-nums">{num(total, lang)}</dd>
+      </div>
+    </dl>
+  );
+}
+
 /** Top three, side by side from tablet up so they compare at a glance; stacked on phones. */
 export function Winners({ c }: { c: Contest }) {
   const { tr, lang } = useHome();
@@ -252,14 +269,12 @@ export function Winners({ c }: { c: Contest }) {
         <ol className="grid gap-4 sm:grid-cols-3">
           {detail.winnerTeams.map((w, i) => (
             <li key={i} className={`flex flex-col gap-4 rounded-2xl border p-5 ${cardTone(i)}`}>
-              <div className="flex items-start justify-between gap-3">
-                <PlaceBadge i={i} label={tr(w.place)} />
-                <span className="font-display text-3xl font-semibold">{num(w.score, lang)}</span>
-              </div>
+              <PlaceBadge i={i} label={tr(w.place)} />
               <div>
                 <p className="display text-xl font-bold">{tr(w.team)}</p>
                 <p className="text-sm text-ink-soft">{tr(w.school)}</p>
               </div>
+              <Scores i={i} total={w.score} />
               <div className="mt-auto border-t border-ink/10 pt-3">
                 <ul className="flex items-center" aria-hidden>
                   {w.members.map((m, n) => (
@@ -279,7 +294,7 @@ export function Winners({ c }: { c: Contest }) {
             </li>
           ))}
         </ol>
-        <p className="mt-3 text-xs text-ink-soft">{tr(detail.winnersNote)}</p>
+        <p className="mt-3 text-xs text-ink-soft">{tr(detail.scoreNote)}</p>
       </>
     );
   }
@@ -290,22 +305,24 @@ export function Winners({ c }: { c: Contest }) {
       <>
         <ol className="grid gap-3 sm:grid-cols-3">
           {detail.winnersList.map((w, i) => (
-            <li key={i} className={`flex items-center gap-4 rounded-2xl border p-4 sm:flex-col sm:gap-2 sm:p-5 sm:text-center ${cardTone(i)}`}>
-              <PlaceBadge i={i} label={tr(w.place)} big />
-              <span className="min-w-0 flex-1 sm:mt-1">
-                <span className="block font-semibold leading-snug text-pretty break-words">{tr(w.name)}</span>
-                <span className="block text-sm text-ink-soft">{tr(w.cls)}</span>
-              </span>
-              <span className="text-right sm:mt-auto sm:pt-2 sm:text-center">
-                <span className="block font-display text-xl font-semibold sm:text-3xl">{num(w.score, lang)}</span>
-                <span className="block text-xs text-ink-soft tabular-nums">
-                  {tr(detail.quizTime)} {clock(detail.quizSecs[i], lang)}
+            <li key={i} className={`flex flex-col gap-4 rounded-2xl border p-4 sm:items-center sm:p-5 sm:text-center ${cardTone(i)}`}>
+              <div className="flex items-center gap-4 sm:flex-col sm:gap-3">
+                <PlaceBadge i={i} label={tr(w.place)} big />
+                <span className="min-w-0">
+                  <span className="block font-semibold leading-snug text-pretty break-words">{tr(w.name)}</span>
+                  <span className="block text-sm text-ink-soft">{tr(w.cls)}</span>
                 </span>
-              </span>
+              </div>
+              <div className="mt-auto w-full">
+                <Scores i={i} total={w.score} />
+                <p className="mt-2 text-xs text-ink-soft tabular-nums">
+                  {tr(detail.quizTime)} {clock(detail.quizSecs[i], lang)}
+                </p>
+              </div>
             </li>
           ))}
         </ol>
-        <p className="mt-3 text-xs text-ink-soft">{tr(detail.winnersNote)}</p>
+        <p className="mt-3 text-xs text-ink-soft">{tr(detail.scoreNote)}</p>
       </>
     );
   }
@@ -330,7 +347,9 @@ export function Winners({ c }: { c: Contest }) {
                 <span className="block font-semibold leading-snug text-pretty break-words">{tr(w.name)}</span>
                 <span className="block text-sm text-ink-soft">{tr(w.cls)}</span>
               </span>
-              <span className="font-display text-2xl font-semibold">{num(w.score, lang)}</span>
+            </div>
+            <div className="px-4 pb-4">
+              <Scores i={i} total={w.score} />
             </div>
             {/* The work and the thinking behind it, side by side (finalist gallery card) */}
             <div className="mt-auto border-t border-ink/10 px-4 pt-3 pb-4 text-sm">
@@ -340,7 +359,9 @@ export function Winners({ c }: { c: Contest }) {
           </li>
         ))}
       </ol>
-      <p className="mt-3 text-xs text-ink-soft">{tr(e.mediaNote)}</p>
+      <p className="mt-3 text-xs text-ink-soft">
+        {tr(detail.scoreNote)} {tr(e.mediaNote)}
+      </p>
     </>
   );
 }

@@ -18,6 +18,8 @@ type HomeState = {
   setQuery: (q: string) => void;
   /** Prototype sign-in: no backend, kept in localStorage so every page agrees. */
   user: User | null;
+  /** false until the saved session has been read, so pages don't treat a member as a visitor */
+  ready: boolean;
   signIn: (u: User) => void;
   signOut: () => void;
 };
@@ -35,6 +37,7 @@ export function HomeProvider({ children }: { children: React.ReactNode }) {
   const [query, setQuery] = useState("");
   const [tab, setTab] = useState<HomeTab>("all");
   const [user, setUser] = useState<User | null>(null);
+  const [ready, setReady] = useState(false);
 
   // Remember language and age choice between visits.
   useEffect(() => {
@@ -50,6 +53,7 @@ export function HomeProvider({ children }: { children: React.ReactNode }) {
     } catch {
       /* ignore a broken saved session */
     }
+    setReady(true);
   }, []);
 
   useEffect(() => {
@@ -77,7 +81,7 @@ export function HomeProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <Ctx.Provider
-      value={{ lang, setLang, tr: (s) => s[lang], age, setAge, cat, setCat, tab, setTab, query, setQuery, user, signIn, signOut }}
+      value={{ lang, setLang, tr: (s) => s[lang], age, setAge, cat, setCat, tab, setTab, query, setQuery, user, ready, signIn, signOut }}
     >
       {children}
     </Ctx.Provider>

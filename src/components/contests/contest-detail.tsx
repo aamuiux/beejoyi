@@ -3,12 +3,12 @@
 import { Accordion } from "@base-ui/react/accordion";
 import { Tabs } from "@base-ui/react/tabs";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ContestCard } from "@/components/home/contest-card";
 import { PosterArt } from "@/components/home/poster-art";
-import { ages, contests, detail, formats, num, roundInfo, statusOf, formatGuides, t, type Contest } from "@/lib/content";
+import { ages, contestFacts, contestPage as cp, contests, dateLabel, detail, formats, num, roundInfo, statusOf, formatGuides, submit as submitCopy, t, type Contest, type L } from "@/lib/content";
 import { useHome } from "@/lib/home-state";
-import { BookIcon, ClockIcon, FormatIcon, HandshakeIcon, HeadphonesIcon, PlayIcon, ScorecardIcon, TrophyIcon } from "@/components/icons";
+import { BookIcon, CalendarIcon, ClockIcon, DocIcon, FormatIcon, HandshakeIcon, HeadphonesIcon, LayersIcon, PlayIcon, ScorecardIcon, TeamIcon, TrophyIcon } from "@/components/icons";
 import { JoinDialog, joinLabel } from "./join-dialog";
 import { Scorecard } from "./scorecard";
 import { Winners } from "./winner-entry";
@@ -46,16 +46,26 @@ export function ContestDetail({ id }: { id: string }) {
     { label: tr(detail.facts.prize), value: tr(c.prize) },
   ];
 
+  const ended = status === "ended";
   const sections: (keyof typeof detail.sections)[] = [
-    ...(status === "ended" ? (["winners", "scorecard"] as const) : []),
+    ...(ended ? (["winners"] as const) : []),
     "overview",
-    // Multi-round contests show their rounds instead of a one-off timeline
-    c.round ? ("rounds" as const) : ("timeline" as const),
-    "how",
+    "eligibility",
+    "rounds",
+    "details",
     "rules",
     "judging",
-    "faq",
   ];
+  const active = useActiveSection(sections);
+  const tabRow = useRef<HTMLUListElement>(null);
+  // On a phone the row scrolls sideways; keep the marked tab in view
+  useEffect(() => {
+    const row = tabRow.current;
+    const tab = row?.querySelector<HTMLElement>("[aria-current]");
+    if (!row || !tab) return;
+    const offset = tab.getBoundingClientRect().left - row.getBoundingClientRect().left;
+    row.scrollTo({ left: row.scrollLeft + offset - (row.clientWidth - tab.offsetWidth) / 2 });
+  }, [active]);
 
   const primary =
     status === "open" ? (
@@ -75,11 +85,7 @@ export function ContestDetail({ id }: { id: string }) {
       >
         {reminded ? `✓ ${tr(detail.cta.reminded)}` : tr(detail.cta.remind)}
       </button>
-    ) : (
-      <a href="#winners" className="flex min-h-13 w-full items-center justify-center rounded-full bg-leaf-ink px-6 text-lg font-semibold text-white">
-        {tr(detail.cta.winners)}
-      </a>
-    );
+    ) : null;
 
   const similar = contests
     .filter((x) => x.id !== c.id && statusOf(x) === "open" && (x.cat === c.cat || x.ages.some((a) => c.ages.includes(a))))
@@ -87,7 +93,7 @@ export function ContestDetail({ id }: { id: string }) {
     .slice(0, 4);
 
   return (
-    <main className="pb-28 lg:pb-16">
+    <main className={ended ? "pb-16" : "pb-28 lg:pb-16"}>
       {/* ---------- Top: poster + the four answers ---------- */}
       <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
         <Link href="/contests" className="inline-flex min-h-11 items-center gap-1.5 font-medium text-ink-soft hover:text-ink">
@@ -148,10 +154,14 @@ export function ContestDetail({ id }: { id: string }) {
 
       {/* ---------- Section shortcuts ---------- */}
       <nav aria-label={tr(detail.sections.overview)} className="sticky top-16 z-30 mt-10 border-y border-line bg-paper/95 backdrop-blur">
-        <ul className="no-scrollbar mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 sm:px-6">
+        <ul ref={tabRow} className="no-scrollbar mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 sm:px-6">
           {sections.map((s) => (
             <li key={s}>
-              <a href={`#${s}`} className="flex min-h-12 shrink-0 items-center px-3 font-medium whitespace-nowrap text-ink-soft hover:text-ink">
+              <a
+                href={`#${s}`}
+                aria-current={active === s ? "true" : undefined}
+                className="flex min-h-12 shrink-0 items-center border-b-[3px] border-transparent px-3 font-medium whitespace-nowrap text-ink-soft hover:text-ink aria-[current]:border-indigo aria-[current]:font-semibold aria-[current]:text-indigo-ink"
+              >
                 {tr(detail.sections[s])}
               </a>
             </li>
@@ -159,20 +169,41 @@ export function ContestDetail({ id }: { id: string }) {
         </ul>
       </nav>
 
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 pt-10 sm:px-6 lg:grid-cols-[1fr_22rem]">
+      {/* A finished contest has nothing left to join, so the results get the full width */}
+      <div className={`mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 pt-10 sm:px-6 ${ended ? "" : "lg:grid-cols-[minmax(0,1fr)_22rem]"}`}>
         <div className="min-w-0 space-y-14">
-          {status === "ended" && (
+          {ended && (
             <Section id="winners" title={tr(detail.sections.winners)}>
               <Winners c={c} />
             </Section>
           )}
-          {status === "ended" && (
+          {ended && (
             <Section id="scorecard" title={tr(detail.scorecard.title)}>
               <Scorecard c={c} />
             </Section>
           )}
 
           <Section id="overview" title={tr(detail.sections.overview)}>
+            <Overview c={c} />
+            <HowToSubmit c={c} join={primary} />
+          </Section>
+
+          <Section id="eligibility" title={tr(detail.sections.eligibility)}>
+            <Eligibility c={c} ageLabel={ageLabel} fee={fee} />
+          </Section>
+
+          <Section id="rounds" title={tr(detail.sections.rounds)}>
+            {c.round ? (
+              <Rounds c={c} />
+            ) : (
+              <>
+                <p className="mb-6 text-ink-soft">{tr(cp.singleRound)}</p>
+                <Timeline c={c} />
+              </>
+            )}
+          </Section>
+
+          <Section id="details" title={tr(detail.sections.details)}>
             {/* Statement of inquiry: the real-world question the whole contest explores */}
             {c.inquiry && (
               <div className="mb-6 max-w-[65ch] rounded-3xl bg-night p-6 text-white">
@@ -181,34 +212,15 @@ export function ContestDetail({ id }: { id: string }) {
               </div>
             )}
             <p className="max-w-[65ch] text-lg">{tr(guide.overview)}</p>
-            <p className="mt-4 flex max-w-[65ch] gap-3 rounded-2xl bg-honey-wash p-4 text-honey-ink">
+            <Facts
+              rows={[
+                { label: detail.format, value: tr(guide.format) },
+                { label: cp.prize, value: tr(c.prize) },
+              ]}
+            />
+            <p className="mt-5 flex max-w-[65ch] gap-3 rounded-2xl bg-honey-wash p-4 text-honey-ink">
               <ScorecardIcon className="mt-1 size-5 shrink-0" />
               {tr(detail.everyone)}
-            </p>
-          </Section>
-
-          {c.round ? (
-            <Section id="rounds" title={tr(detail.sections.rounds)}>
-              <Rounds c={c} />
-            </Section>
-          ) : (
-            <Section id="timeline" title={tr(detail.sections.timeline)}>
-              <Timeline c={c} />
-            </Section>
-          )}
-
-          <Section id="how" title={tr(detail.sections.how)}>
-            <ol className="grid gap-4 sm:grid-cols-3">
-              {guide.steps.map((s, i) => (
-                <li key={i} className="flex gap-3 sm:flex-col">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-indigo font-display font-bold text-white">{num(i + 1, lang)}</span>
-                  <span className="font-medium">{tr(s)}</span>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-6 rounded-2xl border border-line bg-white p-4">
-              <span className="font-semibold">{tr(detail.format)}: </span>
-              {tr(guide.format)}
             </p>
           </Section>
 
@@ -250,23 +262,25 @@ export function ContestDetail({ id }: { id: string }) {
         </div>
 
         {/* ---------- Sticky action card (desktop) ---------- */}
-        <aside className="hidden lg:block">
-          <div className="sticky top-36 rounded-3xl border border-line bg-white p-6">
-            <div className="flex items-baseline justify-between">
-              <span className="font-display text-3xl font-bold">{fee}</span>
-              {status === "open" && (
-                <span className={urgent ? "font-semibold text-alert" : "text-ink-soft"}>{daysText(c.daysLeft)}</span>
+        {!ended && (
+          <aside className="hidden lg:block">
+            <div className="sticky top-36 rounded-3xl border border-line bg-white p-6">
+              <div className="flex items-baseline justify-between">
+                <span className="font-display text-3xl font-bold">{fee}</span>
+                {status === "open" && (
+                  <span className={urgent ? "font-semibold text-alert" : "text-ink-soft"}>{daysText(c.daysLeft)}</span>
+                )}
+              </div>
+              {c.joined > 0 && (
+                <p className="mt-1 text-sm text-ink-soft">
+                  {num(c.joined, lang)} {tr(detail.sidebar.joined)}
+                </p>
               )}
+              <div className="mt-5">{primary}</div>
+              <ShareRow title={tr(c.title)} />
             </div>
-            {c.joined > 0 && (
-              <p className="mt-1 text-sm text-ink-soft">
-                {num(c.joined, lang)} {tr(detail.sidebar.joined)}
-              </p>
-            )}
-            <div className="mt-5">{primary}</div>
-            <ShareRow title={tr(c.title)} />
-          </div>
-        </aside>
+          </aside>
+        )}
       </div>
 
       {similar.length > 0 && (
@@ -283,18 +297,166 @@ export function ContestDetail({ id }: { id: string }) {
       )}
 
       {/* ---------- Sticky action bar (mobile) ---------- */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
-        <div className="flex items-center gap-4">
-          <div className="shrink-0">
-            <p className="font-display text-xl leading-none font-bold">{fee}</p>
-            {status === "open" && <p className={`mt-1 text-sm ${urgent ? "font-semibold text-alert" : "text-ink-soft"}`}>{daysText(c.daysLeft)}</p>}
+      {!ended && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+          <div className="flex items-center gap-4">
+            <div className="shrink-0">
+              <p className="font-display text-xl leading-none font-bold">{fee}</p>
+              {status === "open" && <p className={`mt-1 text-sm ${urgent ? "font-semibold text-alert" : "text-ink-soft"}`}>{daysText(c.daysLeft)}</p>}
+            </div>
+            <div className="flex-1">{primary}</div>
           </div>
-          <div className="flex-1">{primary}</div>
         </div>
-      </div>
+      )}
 
       {status === "open" && <JoinDialog c={c} open={joinOpen} onOpenChange={setJoinOpen} />}
     </main>
+  );
+}
+
+/** Which section is under the sticky bar, so the matching tab can be marked. */
+function useActiveSection(ids: string[]) {
+  const [active, setActive] = useState(ids[0]);
+  const key = ids.join(" ");
+  useEffect(() => {
+    const list = key.split(" ");
+    const update = () => {
+      let current = list[0];
+      for (const id of list) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 160) current = id;
+      }
+      setActive(current);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [key]);
+  return active;
+}
+
+/** The contest at a glance: how far along it is, who's in, and the two date ranges. */
+function Overview({ c }: { c: Contest }) {
+  const { tr, lang } = useHome();
+  const f = contestFacts(c);
+  const counts = [
+    { Icon: LayersIcon, label: cp.roundsDone, value: `${num(f.done, lang)}/${num(f.of, lang)}` },
+    { Icon: TeamIcon, label: cp.enrolled, value: num(f.enrolled, lang) },
+    { Icon: DocIcon, label: cp.submissions, value: num(f.submissions, lang) },
+  ];
+  const periods = [
+    { Icon: CalendarIcon, label: cp.duration, from: dateLabel(f.start, lang, "00:00"), to: dateLabel(f.end, lang, "23:59"), extended: false },
+    { Icon: ClockIcon, label: cp.enrollment, from: dateLabel(f.start, lang, "00:00"), to: dateLabel(f.enrollEnd, lang, "14:00"), extended: f.extended },
+  ];
+  return (
+    <>
+      <dl className="grid grid-cols-3 gap-3">
+        {counts.map(({ Icon, label, value }) => (
+          <div key={label.en} className="rounded-2xl border border-line bg-white p-3 sm:p-5">
+            <Icon className="size-5 text-indigo-ink" />
+            <dt className="mt-2 text-sm leading-snug text-ink-soft">{tr(label)}</dt>
+            <dd className="font-display text-2xl font-bold tabular-nums sm:text-3xl">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <dl className="mt-3 grid gap-3 md:grid-cols-2">
+        {periods.map(({ Icon, label, from, to, extended }) => (
+          <div key={label.en} className="flex gap-3 rounded-2xl border border-line bg-white p-4 sm:p-5">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-indigo-wash text-indigo-ink">
+              <Icon className="size-5" />
+            </span>
+            <div className="min-w-0">
+              <dt className="flex flex-wrap items-center gap-2 text-sm text-ink-soft">
+                {tr(label)}
+                {extended && <span className="rounded-full bg-indigo-wash px-2 py-0.5 text-xs font-semibold text-indigo-ink">{tr(cp.extended)}</span>}
+              </dt>
+              <dd className="mt-1 font-semibold">
+                <span className="block">{from} –</span>
+                <span className="block">{to}</span>
+              </dd>
+            </div>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-2 text-xs text-ink-soft">{tr(cp.sample)}</p>
+    </>
+  );
+}
+
+/**
+ * The steps, then the one button that acts on them. Upload contests open the submission form
+ * (visitors log in first and come straight back to it); quizzes and debates have nothing to
+ * upload, so they keep the join button.
+ */
+function HowToSubmit({ c, join }: { c: Contest; join: React.ReactNode }) {
+  const { tr, lang, user } = useHome();
+  const guide = formatGuides[c.format];
+  const status = statusOf(c);
+  const form = `/contests/${c.id}/submit`;
+  return (
+    <div className="mt-6 rounded-3xl border border-line bg-white p-5 sm:p-7">
+      <h3 className="font-display text-2xl font-semibold">{tr(cp.howTitle)}</h3>
+      <ol className="mt-4 grid gap-4 sm:grid-cols-3">
+        {guide.steps.map((s, i) => (
+          <li key={i} className="flex gap-3 sm:flex-col">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-indigo font-display font-bold text-white">{num(i + 1, lang)}</span>
+            <span className="font-medium">{tr(s)}</span>
+          </li>
+        ))}
+      </ol>
+      <div className="mt-6 border-t border-line pt-5">
+        {status === "ended" ? (
+          <p className="font-medium text-ink-soft">{tr(cp.closed)}</p>
+        ) : status === "upcoming" ? (
+          <p className="font-medium text-ink-soft">{tr(cp.opensIn).replace("{n}", num(c.startsIn ?? 0, lang))}</p>
+        ) : c.format === "quiz" || c.format === "debate" ? (
+          <div className="max-w-sm">
+            <p className="mb-3 text-ink-soft">{tr(submitCopy.noUpload[c.format].body)}</p>
+            {join}
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Link
+              href={user ? form : `/login?next=${encodeURIComponent(form)}`}
+              className="flex min-h-13 w-full items-center justify-center rounded-full bg-indigo px-10 text-lg font-semibold text-white hover:bg-indigo-ink sm:w-auto"
+            >
+              {tr(cp.submitBtn)}
+            </Link>
+            {!user && <p className="text-sm text-ink-soft">{tr(cp.loginFirst)}</p>}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Eligibility({ c, ageLabel, fee }: { c: Contest; ageLabel: string; fee: string }) {
+  const { tr } = useHome();
+  const young = c.ages.some((a) => a === "pre" || a === "p1");
+  const older = c.ages.some((a) => a !== "pre" && a !== "p1");
+  return (
+    <Facts
+      rows={[
+        { label: cp.who, value: ageLabel },
+        { label: cp.fee, value: c.sponsor ? `${fee} · ${tr(detail.sponsor.by)} ${tr(c.sponsor)}` : fee },
+        { label: cp.take, value: tr(c.format === "debate" ? cp.team : cp.solo) },
+        { label: cp.account, value: [young && tr(cp.parentAccount), older && tr(cp.ownAccount)].filter(Boolean).join(" · ") },
+      ]}
+    />
+  );
+}
+
+function Facts({ rows }: { rows: { label: L; value: string }[] }) {
+  const { tr } = useHome();
+  return (
+    <dl className="mt-5 max-w-2xl divide-y divide-line border-y border-line first:mt-0">
+      {rows.map((x) => (
+        <div key={x.label.en} className="grid gap-1 py-3 sm:grid-cols-[11rem_1fr]">
+          <dt className="font-semibold">{tr(x.label)}</dt>
+          <dd>{x.value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 

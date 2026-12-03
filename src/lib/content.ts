@@ -850,7 +850,9 @@ export const detail = {
   inDays: { bn: "দিন পরে", en: "days from now" },
   sections: {
     winners: { bn: "বিজয়ী", en: "Winners" },
-    overview: { bn: "বিস্তারিত", en: "Overview" },
+    overview: { bn: "এক নজরে", en: "Overview" },
+    eligibility: { bn: "যোগ্যতা", en: "Eligibility" },
+    details: { bn: "বিস্তারিত", en: "Details" },
     how: { bn: "কীভাবে জমা দেবে", en: "How to submit" },
     rules: { bn: "নিয়ম", en: "Rules" },
     judging: { bn: "বিচার", en: "Judging" },
@@ -1016,6 +1018,11 @@ export const detail = {
     { place: { bn: "তৃতীয়", en: "3rd" }, name: { bn: "মিথিলা দাস", en: "Mithila Das" }, cls: { bn: "৮ম শ্রেণি", en: "Class 8" }, score: 89 },
   ],
   winnersNote: { bn: "নমুনা ফলাফল", en: "Sample results" },
+  publicScore: { bn: "পাবলিক স্কোর", en: "Public score" },
+  totalScore: { bn: "মোট স্কোর", en: "Total score" },
+  scoreNote: { bn: "স্থান ঠিক হয় বিচারকদের মোট স্কোরে। পাবলিক স্কোর দর্শকদের পছন্দ। (নমুনা)", en: "Places follow the judges' total score. The public score shows what viewers liked. (Sample)" },
+  /** Sample public scores for the top three; deliberately not in the same order as the totals. */
+  publicScores: [88, 93, 81],
   /** Length of each winner's recording, in seconds (video and audio contests). */
   recordingSecs: [134, 108, 122],
   /** Quiz: time each winner took; it breaks ties. */
@@ -1075,6 +1082,69 @@ export const detail = {
   similar: { bn: "এরকম আরো কনটেস্ট", en: "Similar contests" },
 } as const;
 
+/* ---------- Contest page: overview, eligibility, submit ---------- */
+
+export const contestPage = {
+  roundsDone: { bn: "রাউন্ড শেষ", en: "Rounds completed" },
+  enrolled: { bn: "যোগ দিয়েছে", en: "Users enrolled" },
+  submissions: { bn: "জমা পড়েছে", en: "Submissions" },
+  duration: { bn: "কনটেস্টের সময়", en: "Competition duration" },
+  enrollment: { bn: "যোগ দেওয়ার সময়", en: "Enrollment period" },
+  extended: { bn: "সময় বাড়ানো হয়েছে", en: "Extended" },
+  sample: { bn: "তারিখ আর সংখ্যা নমুনা", en: "Dates and numbers are samples" },
+  howTitle: { bn: "কীভাবে জমা দেবে", en: "How to submit" },
+  submitBtn: { bn: "জমা দাও", en: "Submit" },
+  loginFirst: { bn: "জমা দিতে আগে লগ ইন করতে হবে।", en: "You'll be asked to log in first." },
+  closed: { bn: "এই কনটেস্টে জমা নেওয়া শেষ হয়েছে।", en: "Submissions for this contest are closed." },
+  opensIn: { bn: "জমা নেওয়া শুরু হবে {n} দিন পরে।", en: "Submissions open in {n} days." },
+  who: { bn: "কারা পারবে", en: "Who can join" },
+  fee: { bn: "এন্ট্রি ফি", en: "Entry fee" },
+  take: { bn: "অংশ নেওয়ার ধরন", en: "How you take part" },
+  solo: { bn: "একা", en: "On your own" },
+  team: { bn: "৩ জনের দল, সবাই একই প্রতিষ্ঠানের", en: "A team of 3 from the same institution" },
+  account: { bn: "অ্যাকাউন্ট", en: "Account" },
+  parentAccount: { bn: "ছোটদের জন্য বাবা-মায়ের অ্যাকাউন্টে সন্তানের প্রোফাইল", en: "Younger children use a child profile in a parent's account" },
+  ownAccount: { bn: "৬ষ্ঠ শ্রেণি থেকে নিজের অ্যাকাউন্ট", en: "Class 6 and up use their own account" },
+  singleRound: { bn: "এই কনটেস্টে একটিই রাউন্ড।", en: "This contest has a single round." },
+  oneRound: { bn: "একটিই রাউন্ড", en: "Single round" },
+  prize: { bn: "পুরস্কার", en: "Prize" },
+};
+
+/** Sample dates are counted from a fixed day, so server and browser always agree. */
+const SAMPLE_TODAY = Date.UTC(2026, 11, 4);
+const monthNames: L[] = [
+  ["জানু", "Jan"], ["ফেব", "Feb"], ["মার্চ", "Mar"], ["এপ্রিল", "Apr"], ["মে", "May"], ["জুন", "Jun"],
+  ["জুলাই", "Jul"], ["আগস্ট", "Aug"], ["সেপ্টে", "Sep"], ["অক্টো", "Oct"], ["নভে", "Nov"], ["ডিসে", "Dec"],
+].map(([bn, en]) => ({ bn, en }));
+
+export function dateLabel(offset: number, lang: Lang, time?: string) {
+  const d = new Date(SAMPLE_TODAY + offset * 86400000);
+  const m = monthNames[d.getUTCMonth()][lang];
+  const day = lang === "bn" ? `${d.getUTCDate()} ${m} ${d.getUTCFullYear()}` : `${m} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+  return num(time ? `${day}, ${time}` : day, lang);
+}
+
+/** Sample figures for a contest's overview. Offsets are days from the sample "today". */
+export function contestFacts(c: Contest) {
+  const status = statusOf(c);
+  const startsIn = c.startsIn ?? 0;
+  const end = status === "open" ? c.daysLeft : status === "upcoming" ? startsIn + c.daysLeft : -12;
+  const start = status === "upcoming" ? startsIn : end - 17;
+  const of = c.round?.of ?? 1;
+  const done = status === "ended" ? of : status === "upcoming" || !c.round ? 0 : c.round.now - 1;
+  return {
+    done,
+    of,
+    enrolled: c.joined,
+    submissions: Math.round(c.joined * 0.62),
+    start,
+    end,
+    // New participants stop joining a little before submissions close
+    enrollEnd: status === "open" ? Math.max(0, end - 5) : end - 5,
+    extended: status === "open" && !!c.round,
+  };
+}
+
 /* ---------- Entry submission ---------- */
 
 export type UploadKind = "image" | "media" | "text" | "project" | "none";
@@ -1092,8 +1162,14 @@ export const WORDS = { min: 300, max: 800 };
 export const REFLECT = { min: 150, max: 300 };
 
 export const submit = {
-  title: { bn: "জমা দাও", en: "Submit your entry" },
+  title: { bn: "জমা দেওয়ার ফর্ম", en: "Submission form" },
+  sub: { bn: "কনটেস্টে তোমার কাজ জমা দাও।", en: "Submit your entry for the contest." },
   back: { bn: "কনটেস্টে ফিরে যাও", en: "Back to contest" },
+  entryTitle: { bn: "কাজের শিরোনাম", en: "Submission title" },
+  about: { bn: "কাজের বিবরণ", en: "Description" },
+  aboutPh: { bn: "কাজটা কী নিয়ে, আর কীভাবে বানালে?", en: "What is your work about, and how did you make it?" },
+  upload: { bn: "ফাইল আপলোড", en: "Upload file" },
+  saveDraft: { bn: "খসড়া রাখো", en: "Save draft" },
   notOpenTitle: { bn: "এই কনটেস্টে এখন জমা নেওয়া হচ্ছে না", en: "This contest isn't taking entries right now" },
   steps: {
     who: { bn: "কার জমা?", en: "Whose entry?" },
@@ -1156,7 +1232,6 @@ export const submit = {
   },
   nextRound: { bn: "রাউন্ড {now}-এর ১–৭ নম্বর আর মন্তব্য পাবে জমার শেষ দিনের ৫ দিন পরে। তারপর পরের রাউন্ডে আরো ভালো করার সুযোগ।", en: "Your round {now} scores (1–7) and comments arrive 5 days after the deadline. Then you get to improve in the next round." },
   feedbackSoon: { bn: "ফলাফলের সাথে পাবে স্কিল স্কোরকার্ড: প্রতিটি দিকে ১–৭ নম্বর আর বিচারকের মন্তব্য।", en: "With the results you'll get a Skill Scorecard: a 1–7 score on each criterion and the judges' comments." },
-  caption: { bn: "শিরোনাম বা ক্যাপশন", en: "Title or caption" },
   captionPh: { bn: "যেমন: আমাদের গ্রামের নদী", en: "e.g. The river in our village" },
   optional: { bn: "ঐচ্ছিক", en: "optional" },
   checks: {
@@ -1170,6 +1245,8 @@ export const submit = {
   addProfile: { bn: "নতুন প্রোফাইল যোগ করো", en: "Add a profile" },
   needs: {
     profile: { bn: "আগে একটা প্রোফাইল যোগ করো", en: "Add a profile first" },
+    title: { bn: "কাজের একটা শিরোনাম দাও", en: "Give your work a title" },
+    about: { bn: "কাজের বিবরণ লেখো", en: "Add a description" },
     file: { bn: "আগে ফাইল দাও", en: "Add your file first" },
     words: { bn: "লেখা ৩০০–৮০০ শব্দের মধ্যে রাখো", en: "Keep your writing to 300–800 words" },
     wait: { bn: "আপলোড শেষ হওয়া পর্যন্ত অপেক্ষা করো", en: "Wait for the upload to finish" },
@@ -1178,7 +1255,7 @@ export const submit = {
     reflect: { bn: "ফিডব্যাক নিয়ে ১৫০–৩০০ অক্ষর লেখো", en: "Write 150–300 characters about the feedback you used" },
   },
   ready: { bn: "সব ঠিক আছে, জমা দিতে পারো", en: "All set, ready to submit" },
-  submitBtn: { bn: "জমা দাও", en: "Submit entry" },
+  submitBtn: { bn: "রিভিউয়ের জন্য পাঠাও", en: "Publish for review" },
   sending: { bn: "জমা হচ্ছে…", en: "Submitting…" },
   draftSaved: { bn: "খসড়া সেভ হয়েছে", en: "Draft saved" },
   offline: { bn: "ইন্টারনেট নেই। লেখা ও টিক সেভ থাকছে; ফাইল আপলোড হবে নেট ফিরলে।", en: "You're offline. Text and ticks are saved; files upload when you're back online." },

@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { CalendarIcon, CheckIcon, ClockIcon, DocIcon, FormatIcon, HeartIcon, LayersIcon, ShareIcon, TagIcon, TeamIcon, TrophyIcon } from "@/components/icons";
 import { ArtView, bgOf, Medal } from "@/components/home/winner-card";
-import { cats, entryPage as p, formats, num, places, showcaseDetails, showcaseEntries, showcasePage, t, type L } from "@/lib/content";
+import { InfoCard, PageBand, type InfoRow } from "@/components/page-bits";
+import { cats, entryPage as p, formats, num, places, showcaseDetails, showcaseEntries, showcasePage, t } from "@/lib/content";
 import { useHome } from "@/lib/home-state";
 
 type Entry = (typeof showcaseEntries)[number];
@@ -22,7 +23,7 @@ export function EntryPage({ id }: { id: string }) {
     .sort((a, b) => Number(b.cat === e.cat) - Number(a.cat === e.cat) || Number(b.format === e.format) - Number(a.format === e.format))
     .slice(0, 6);
 
-  const info: { Icon: (props: { className?: string }) => React.ReactNode; label: L; value: string }[] = [
+  const info: InfoRow[] = [
     { Icon: TrophyIcon, label: p.contest, value: tr(e.contest) },
     { Icon: TagIcon, label: p.subject, value: tr(subject) },
     { Icon: TeamIcon, label: p.entry, value: d.fee ? `৳${num(d.fee, lang)}` : tr(t.contests.free) },
@@ -34,14 +35,7 @@ export function EntryPage({ id }: { id: string }) {
 
   return (
     <main className="pb-20">
-      <header className="relative overflow-hidden bg-indigo-wash px-4 py-10 text-center sm:py-14">
-        <span aria-hidden className="absolute -bottom-16 -left-10 size-44 rounded-full bg-[#DCDBFD]/60" />
-        <span aria-hidden className="absolute -top-20 -right-12 size-60 rounded-full bg-[#DCDBFD]/70" />
-        <div className="relative">
-          <h1 className="display text-4xl font-bold sm:text-5xl">{tr(p.title)}</h1>
-          <p className="mt-3 text-lg text-ink-soft">{tr(p.sub)}</p>
-        </div>
-      </header>
+      <PageBand title={tr(p.title)} sub={tr(p.sub)} />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <Link href="/showcase" className="mt-4 inline-flex min-h-11 items-center gap-1 font-semibold text-indigo-ink hover:underline">
@@ -129,29 +123,7 @@ export function EntryPage({ id }: { id: string }) {
             </div>
           </article>
 
-          <aside aria-labelledby="info-title" className="overflow-hidden rounded-3xl border border-line bg-white lg:sticky lg:top-20">
-            <div className="flex items-center gap-3 border-b border-line bg-indigo-wash p-5">
-              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-indigo text-white">
-                <TrophyIcon className="size-5" />
-              </span>
-              <h2 id="info-title" className="font-display text-xl font-semibold">
-                {tr(p.info)}
-              </h2>
-            </div>
-            <dl className="space-y-4 p-5">
-              {info.map(({ Icon, label, value }) => (
-                <div key={label.en} className="flex items-start gap-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-indigo-wash text-indigo-ink">
-                    <Icon className="size-5" />
-                  </span>
-                  <div className="min-w-0">
-                    <dt className="text-sm text-ink-soft">{tr(label)}</dt>
-                    <dd className="font-medium">{value}</dd>
-                  </div>
-                </div>
-              ))}
-            </dl>
-          </aside>
+          <InfoCard title={tr(p.info)} rows={info} />
         </div>
 
         <Related items={related} />

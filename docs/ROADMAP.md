@@ -2,6 +2,14 @@
 
 Last updated: 4 Dec 2026
 
+## Contest details and submission form (4 Dec 2026)
+- Finished contests: no side card or bottom bar; results use the full width.
+- Winner cards show two scores, public and total. Places follow the judges' total; the public score never adds to it (sample numbers).
+- Sticky tabs: Overview, Eligibility, Rounds, Details, Rules, Judging (finished contests add Winners first). The marked tab follows the scroll.
+- Overview: rounds completed, users enrolled, submissions, competition duration, enrollment period, and How to submit with a Submit button. Logged out goes to `/login?next=…`; logged in opens the form. Quiz and debate keep the join button. Dates and counts are samples (`contestFacts`).
+- Submission form follows the attached layout: title band, title, description, upload, Save draft and Publish for review, with a "Contest and round info" card. The learning card and guided prompts stay.
+- Not built: rich-text toolbar in the description; real public voting; a payment check before the form on paid contests.
+
 ## Done ✅
 
 | # | Page | Route | Strategy doc |

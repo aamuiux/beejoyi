@@ -5,23 +5,37 @@ import { Select } from "@base-ui/react/select";
 import { Toggle } from "@base-ui/react/toggle";
 import { ToggleGroup } from "@base-ui/react/toggle-group";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
   BookIcon,
+  CalendarIcon,
   CameraIcon,
   ClockIcon,
   DocIcon,
   FilmIcon,
   GalleryIcon,
   HeadphonesIcon,
+  LayersIcon,
   LockIcon,
   MicIcon,
   PlayIcon,
+  TagIcon,
+  TeamIcon,
+  TrophyIcon,
 } from "@/components/icons";
+import { InfoCard, PageBand, type InfoRow } from "@/components/page-bits";
 import {
   ages,
+  cats,
   childProfiles,
+  contestFacts,
+  contestPage,
   contests,
+  dateLabel,
+  detail,
+  entryPage,
+  formats,
   num,
   statusOf,
   formatGuides,
@@ -48,6 +62,7 @@ type Item = {
 type Draft = {
   who: string;
   caption: string;
+  about: string;
   text: string;
   mode: "write" | "upload";
   own: boolean;
@@ -110,7 +125,8 @@ const accepts = (accept: string, type: string) =>
     );
 
 export function SubmitEntry({ id }: { id: string }) {
-  const { tr, lang } = useHome();
+  const { tr, lang, user, ready } = useHome();
+  const router = useRouter();
   const c = contests.find((x) => x.id === id)!;
   const rule = uploadRules[c.format];
   const guide = formatGuides[c.format];
@@ -123,6 +139,7 @@ export function SubmitEntry({ id }: { id: string }) {
   const [draft, setDraft] = useState<Draft>({
     who: eligible[0]?.id ?? "",
     caption: "",
+    about: "",
     text: "",
     mode: "write",
     own: false,
@@ -166,6 +183,16 @@ export function SubmitEntry({ id }: { id: string }) {
       window.removeEventListener("offline", off);
     };
   }, [id]);
+
+  /* ---------- Visitors log in first, then land back on this form ---------- */
+  useEffect(() => {
+    if (ready && !user) router.replace(`/login?next=${encodeURIComponent(`/contests/${id}/submit`)}`);
+  }, [ready, user, router, id]);
+
+  const saveDraft = () => {
+    localStorage.setItem(`bj-draft-${id}`, JSON.stringify(draft));
+    setSavedAt(Date.now());
+  };
 
   /* ---------- Auto-save draft (debounced) ---------- */
   useEffect(() => {
@@ -281,12 +308,16 @@ export function SubmitEntry({ id }: { id: string }) {
     ? tr(s.needs.profile)
     : !draft.learned
       ? tr(s.needs.learn)
-      : (missing ??
-        (!reflectOk
-          ? tr(s.needs.reflect)
-          : !draft.own || !draft.rules
-            ? tr(s.needs.checks)
-            : null));
+      : !draft.caption.trim()
+        ? tr(s.needs.title)
+        : !draft.about.trim()
+          ? tr(s.needs.about)
+          : (missing ??
+            (!reflectOk
+              ? tr(s.needs.reflect)
+              : !draft.own || !draft.rules
+                ? tr(s.needs.checks)
+                : null));
 
   const person = childProfiles.find((p) => p.id === draft.who);
   const isChild = draft.who !== "me";
@@ -316,6 +347,7 @@ export function SubmitEntry({ id }: { id: string }) {
   };
 
   /* ---------- Guards ---------- */
+  if (!user) return <Shell c={c}>{null}</Shell>;
   if (statusOf(c) !== "open") {
     return (
       <Shell c={c}>
@@ -504,6 +536,32 @@ export function SubmitEntry({ id }: { id: string }) {
             </p>
           ) : (
           <>
+          <label className="block">
+            <Required>{tr(s.entryTitle)}</Required>
+            <input
+              value={draft.caption}
+              onChange={(e) => set({ caption: e.target.value })}
+              placeholder={tr(s.captionPh)}
+              maxLength={80}
+              required
+              className="mt-2 block min-h-12 w-full rounded-2xl border border-line bg-white px-4 outline-none focus:border-indigo"
+            />
+          </label>
+          <label className="mt-5 block">
+            <Required>{tr(s.about)}</Required>
+            <textarea
+              value={draft.about}
+              onChange={(e) => set({ about: e.target.value })}
+              placeholder={tr(s.aboutPh)}
+              maxLength={600}
+              rows={5}
+              required
+              className="mt-2 block w-full rounded-2xl border border-line bg-white p-4 leading-relaxed outline-none focus:border-indigo"
+            />
+          </label>
+          <p className="mt-5 mb-2">
+            <Required>{tr(s.upload)}</Required>
+          </p>
           {rule.kind === "text" && (
             <ToggleGroup
               value={[draft.mode]}
@@ -576,22 +634,6 @@ export function SubmitEntry({ id }: { id: string }) {
               ))}
             </ul>
           </div>
-
-          <label className="mt-6 block">
-            <span className="font-semibold">
-              {tr(s.caption)}{" "}
-              <span className="font-normal text-ink-soft">
-                ({tr(s.optional)})
-              </span>
-            </span>
-            <input
-              value={draft.caption}
-              onChange={(e) => set({ caption: e.target.value })}
-              placeholder={tr(s.captionPh)}
-              maxLength={80}
-              className="mt-2 block min-h-12 w-full max-w-lg rounded-2xl border border-line bg-white px-4 outline-none focus:border-indigo"
-            />
-          </label>
 
           {/* No blank page: three guided prompts instead of one empty box */}
           <fieldset className="mt-8">
@@ -711,7 +753,7 @@ export function SubmitEntry({ id }: { id: string }) {
         {/* Sticky submit bar: always says what's missing */}
         <div className="sticky bottom-0 z-20 -mx-4 border-t border-line bg-paper/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:mx-0 sm:rounded-2xl sm:border sm:px-5">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <p className="min-w-0 flex-1 text-sm" aria-live="polite">
+            <p className="min-w-0 basis-full text-sm sm:flex-1 sm:basis-0" aria-live="polite">
               {blocker ? (
                 <span className="text-ink-soft">{blocker}</span>
               ) : (
@@ -724,9 +766,16 @@ export function SubmitEntry({ id }: { id: string }) {
               )}
             </p>
             <button
+              type="button"
+              onClick={saveDraft}
+              className="min-h-13 rounded-full border-2 border-indigo px-5 font-semibold text-indigo-ink hover:bg-indigo-wash"
+            >
+              {tr(s.saveDraft)}
+            </button>
+            <button
               type="submit"
               disabled={!!blocker || sending}
-              className="min-h-13 rounded-full bg-indigo px-8 text-lg font-semibold text-white hover:bg-indigo-ink disabled:cursor-not-allowed disabled:bg-ink/20 disabled:text-ink/50"
+              className="min-h-13 flex-1 rounded-full bg-indigo px-4 font-semibold text-white sm:flex-none sm:px-8 sm:text-lg hover:bg-indigo-ink disabled:cursor-not-allowed disabled:bg-ink/20 disabled:text-ink/50"
             >
               {sending ? tr(s.sending) : tr(s.submitBtn)}
             </button>
@@ -742,6 +791,16 @@ export function SubmitEntry({ id }: { id: string }) {
 
 /* ---------- Pieces ---------- */
 
+function Required({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="font-semibold">
+      <span aria-hidden className="mr-1 text-alert">*</span>
+      {children}
+    </span>
+  );
+}
+
+/** The form's frame: title band, the form on the left, contest and round facts on the right. */
 function Shell({
   c,
   children,
@@ -750,32 +809,40 @@ function Shell({
   children: React.ReactNode;
 }) {
   const { tr, lang } = useHome();
-  const urgent = c.daysLeft <= 2;
+  const urgent = statusOf(c) === "open" && c.daysLeft <= 2;
+  const f = contestFacts(c);
+  const rows: InfoRow[] = [
+    { Icon: TrophyIcon, label: entryPage.contest, value: tr(c.title) },
+    { Icon: TagIcon, label: entryPage.subject, value: tr(cats.find((x) => x.key === c.cat)!.label) },
+    { Icon: TeamIcon, label: entryPage.entry, value: c.fee ? `৳${num(c.fee, lang)}` : tr(t.contests.free) },
+    { Icon: LayersIcon, label: entryPage.round, value: c.round ? tr(detail.rounds[c.round.now - 1].t) : tr(contestPage.oneRound) },
+    { Icon: DocIcon, label: entryPage.type, value: tr(formats[c.format].label) },
+    { Icon: CalendarIcon, label: entryPage.start, value: dateLabel(f.start, lang) },
+    { Icon: ClockIcon, label: entryPage.end, value: dateLabel(f.end, lang) },
+  ];
   return (
-    <main className="mx-auto max-w-3xl px-4 pt-6 pb-16 sm:px-6">
-      <Link
-        href={`/contests/${c.id}`}
-        className="inline-flex min-h-11 items-center gap-1.5 font-medium text-ink-soft hover:text-ink"
-      >
-        <span aria-hidden>‹</span> {tr(s.back)}
-      </Link>
-      <h1 className="display mt-3 text-4xl font-bold sm:text-5xl">
-        {tr(s.title)}
-      </h1>
-      <p className="mt-2 text-lg">
-        {tr(c.title)}
-        {statusOf(c) === "open" && (
-          <span
-            className={`ml-2 whitespace-nowrap text-base ${urgent ? "font-semibold text-alert" : "text-ink-soft"}`}
+    <main className="pb-16">
+      <PageBand title={tr(s.title)} sub={tr(s.sub)} />
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-8">
+        <div className="min-w-0">
+          <Link
+            href={`/contests/${c.id}`}
+            className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-semibold text-indigo-ink hover:underline"
           >
-            <ClockIcon className="mr-1 inline size-4 align-[-2px]" />
-            {c.daysLeft <= 1
-              ? tr(t.contests.lastDay)
-              : `${num(c.daysLeft, lang)} ${tr(t.contests.daysLeft)}`}
-          </span>
-        )}
-      </p>
-      <div className="mt-8">{children}</div>
+            <span aria-hidden>‹</span> {tr(s.back)}
+          </Link>
+          {urgent && (
+            <p className="font-semibold text-alert">
+              <ClockIcon className="mr-1 inline size-4 align-[-2px]" />
+              {c.daysLeft <= 1 ? tr(t.contests.lastDay) : `${num(c.daysLeft, lang)} ${tr(t.contests.daysLeft)}`}
+            </p>
+          )}
+          <div className="mt-3">{children}</div>
+        </div>
+        <div className="lg:pt-4">
+          <InfoCard title={tr(entryPage.info)} rows={rows} />
+        </div>
+      </div>
     </main>
   );
 }
