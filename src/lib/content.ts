@@ -1112,8 +1112,118 @@ export const contestPage = {
   ownAccount: { bn: "৬ষ্ঠ শ্রেণি থেকে নিজের অ্যাকাউন্ট", en: "Class 6 and up use their own account" },
   singleRound: { bn: "এই কনটেস্টে একটিই রাউন্ড।", en: "This contest has a single round." },
   oneRound: { bn: "একটিই রাউন্ড", en: "Single round" },
-  prize: { bn: "পুরস্কার", en: "Prize" },
 };
+
+/** The "about this contest" write-up. Organisers will write their own in the Studio. */
+export const aboutCopy = {
+  title: { bn: "এই কনটেস্ট সম্পর্কে", en: "About this contest" },
+  more: { bn: "আরো পড়ো", en: "Read more" },
+  less: { bn: "কম দেখাও", en: "Read less" },
+};
+
+export type AboutBlock = {
+  h: L;
+  note?: L;
+  items: L[];
+  /** venue-and-time style lines: bold and not indented */
+  strong?: boolean;
+};
+
+/** Extra blocks an organiser added to one contest (sample). */
+const aboutExtras: Record<string, AboutBlock[]> = {
+  c1: [
+    {
+      h: { bn: "বিশেষ আকর্ষণ", en: "Special attractions" },
+      items: [
+        { bn: "ফলাফলের দিন বিজয়ীদের নিয়ে লাইভ অনলাইন অনুষ্ঠান", en: "A live online ceremony for the winners on results day" },
+        { bn: "প্রতিটি অংশগ্রহণকারী পাবে একটা ডিজিটাল অংশগ্রহণকারী কার্ড", en: "Every participant gets a digital participant card" },
+      ],
+    },
+    {
+      h: { bn: "মিডিয়া কাভারেজ", en: "Media coverage" },
+      note: { bn: "এই আয়োজনটি কাভার করবে:", en: "This event will be covered by:" },
+      items: [
+        { bn: "নমুনা টেলিভিশন", en: "Sample Television" },
+        { bn: "নমুনা দৈনিক পত্রিকা", en: "Sample Daily newspaper" },
+      ],
+    },
+  ],
+};
+
+export function contestAbout(c: Contest): { intro: L[]; blocks: AboutBlock[] } {
+  const guide = formatGuides[c.format];
+  const f = contestFacts(c);
+  const both = (make: (lang: Lang) => string): L => ({ bn: make("bn"), en: make("en") });
+  const ageList = (lang: Lang) => c.ages.map((a) => ages.find((x) => x.key === a)!.label[lang]).join(", ");
+  const young = c.ages.some((a) => a === "pre" || a === "p1");
+  const uploads = c.format !== "quiz" && c.format !== "debate";
+
+  const intro: L[] = [
+    guide.overview,
+    ...(c.inquiry ? [c.inquiry] : []),
+    both((l) => (l === "bn" ? `${c.org.bn} আর বিজয়ী তোমাকে এই সুযোগটা দিচ্ছে।` : `${c.org.en} and Beejoyi bring you this chance.`)),
+    ...(c.sponsor ? [both((l) => (l === "bn" ? `সৌজন্যে ${c.sponsor!.bn}।` : `Sponsored by ${c.sponsor!.en}.`))] : []),
+  ];
+
+  const blocks: AboutBlock[] = [
+    {
+      h: { bn: "অংশগ্রহণ ও রেজিস্ট্রেশন", en: "Taking part and registration" },
+      items: [
+        { bn: "অংশ নিতে হলে আগে বিজয়ীতে এই কনটেস্টে যোগ দিতে হবে", en: "Join this contest on Beejoyi first" },
+        both((l) => (l === "bn" ? `যোগ দিতে পারবে: ${ageList(l)}` : `Open to: ${ageList(l)}`)),
+        both((l) => {
+          const fee = c.fee === 0 ? (l === "bn" ? "ফ্রি" : "free") : `৳${num(c.fee, l)}`;
+          return l === "bn" ? `এন্ট্রি ফি: ${fee}` : `Entry fee: ${fee}`;
+        }),
+        both((l) => (l === "bn" ? `যোগ দেওয়া যাবে ${dateLabel(f.enrollEnd, l, "14:00")} পর্যন্ত` : `Enrollment stays open until ${dateLabel(f.enrollEnd, l, "14:00")}`)),
+        ...(young ? [{ bn: "ছোটদের হয়ে বাবা-মা নিজের অ্যাকাউন্ট থেকে যোগ দেবেন", en: "Parents join from their own account for younger children" }] : []),
+      ],
+    },
+    {
+      h: { bn: "কাজের নির্দেশনা", en: "Guidelines for your work" },
+      items: [...guide.rules, guide.format],
+    },
+    {
+      h: { bn: "জমা দেওয়ার নিয়ম (খুবই গুরুত্বপূর্ণ)", en: "How entries are submitted (important)" },
+      items: [
+        ...guide.steps,
+        ...(uploads ? [{ bn: "শেষ সময়ের আগে যতবার খুশি বদলানো যাবে; শেষেরটাই গণ্য হবে", en: "Replace it as often as you like before the deadline; the last one counts" }] : []),
+      ],
+    },
+    {
+      h: { bn: "পুরস্কার ও সার্টিফিকেট", en: "Prizes and certificates" },
+      items: [
+        c.prize,
+        { bn: "বিচারকরা নাম-স্কুল না দেখে ১–৭ রুব্রিকে নম্বর দেবেন", en: "Judges score on the 1–7 rubric without seeing names or schools" },
+        { bn: "যে শেষ করবে, সবাই পাবে সার্টিফিকেট আর স্কিল স্কোরকার্ড", en: "Everyone who finishes gets a certificate and a Skill Scorecard" },
+      ],
+    },
+    ...(aboutExtras[c.id] ?? []),
+    {
+      h: { bn: "সংক্ষিপ্ত সময়সূচি", en: "Schedule at a glance" },
+      items: [
+        both((l) => `${dateLabel(f.start, l, "00:00")}: ${l === "bn" ? "যোগ দেওয়া ও জমা শুরু" : "enrollment and entries open"}`),
+        both((l) => `${dateLabel(f.enrollEnd, l, "14:00")}: ${l === "bn" ? "যোগ দেওয়া বন্ধ" : "enrollment closes"}`),
+        both((l) => `${dateLabel(f.end, l, "23:59")}: ${l === "bn" ? "জমার শেষ সময়" : "last time to submit"}`),
+        both((l) => `${dateLabel(f.end + 7, l)}: ${l === "bn" ? "ফলাফল প্রকাশ" : "results announced"}`),
+      ],
+    },
+    {
+      h: { bn: "স্থান ও সময়", en: "Venue and time" },
+      strong: true,
+      items: [
+        c.format === "debate"
+          ? { bn: "স্থান: অনলাইন, ভিডিও কলে লাইভ রাউন্ড", en: "Venue: online, live rounds on video call" }
+          : { bn: "স্থান: অনলাইন, যেখানে আছ সেখান থেকেই", en: "Venue: online, from wherever you are" },
+        c.quizAt
+          ? both((l) => `${l === "bn" ? "সময়" : "Time"}: ${c.quizAt![l]}`)
+          : both((l) => `${l === "bn" ? "সময়" : "Time"}: ${dateLabel(f.start, l)} – ${dateLabel(f.end, l)}`),
+      ],
+    },
+  ];
+
+  return { intro, blocks };
+}
 
 /** Sample dates are counted from a fixed day, so server and browser always agree. */
 const SAMPLE_TODAY = Date.UTC(2026, 11, 4);

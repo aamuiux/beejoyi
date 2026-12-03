@@ -2,6 +2,11 @@
 
 Last updated: 4 Dec 2026
 
+## Contest details write-up (4 Dec 2026)
+- The Details section is now one tinted "About this contest" card: opening lines, then headed blocks (registration, guidelines, submission, prizes, schedule, venue), folded behind Read more.
+- Text is built from each contest's data (`contestAbout`); c1 also shows sample special attractions and media coverage. Organisers will write their own in the Studio.
+- The reference's People's Choice voting prize was not added: judging is never by votes.
+
 ## Nine games on /games (4 Dec 2026)
 - Added Chess, Connect Four, Memory Match, Sudoku and Tic-Tac-Toe, each with a drawn moving preview. All Games lists nine; the homepage keeps its row of four.
 - New games offer vs bot (Sudoku and 2048 are solo). Minutes and "played today" counts are samples. Game screens are still not built.

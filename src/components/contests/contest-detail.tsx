@@ -6,9 +6,9 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ContestCard } from "@/components/home/contest-card";
 import { PosterArt } from "@/components/home/poster-art";
-import { ages, contestFacts, contestPage as cp, contests, dateLabel, detail, formats, num, roundInfo, statusOf, formatGuides, submit as submitCopy, t, type Contest, type L } from "@/lib/content";
+import { aboutCopy, ages, contestAbout, contestFacts, contestPage as cp, contests, dateLabel, detail, formats, num, roundInfo, statusOf, formatGuides, submit as submitCopy, t, type Contest, type L } from "@/lib/content";
 import { useHome } from "@/lib/home-state";
-import { BookIcon, CalendarIcon, ClockIcon, DocIcon, FormatIcon, HandshakeIcon, HeadphonesIcon, LayersIcon, PlayIcon, ScorecardIcon, TeamIcon, TrophyIcon } from "@/components/icons";
+import { BookIcon, CalendarIcon, ClockIcon, DocIcon, FormatIcon, HandshakeIcon, HeadphonesIcon, LayersIcon, PlayIcon, TeamIcon, TrophyIcon } from "@/components/icons";
 import { JoinDialog, joinLabel } from "./join-dialog";
 import { Scorecard } from "./scorecard";
 import { Winners } from "./winner-entry";
@@ -203,26 +203,7 @@ export function ContestDetail({ id }: { id: string }) {
             )}
           </Section>
 
-          <Section id="details" title={tr(detail.sections.details)}>
-            {/* Statement of inquiry: the real-world question the whole contest explores */}
-            {c.inquiry && (
-              <div className="mb-6 max-w-[65ch] rounded-3xl bg-night p-6 text-white">
-                <p className="text-sm font-semibold text-honey">{tr(detail.inquiry)}</p>
-                <p className="display mt-2 text-2xl font-bold sm:text-3xl">{tr(c.inquiry)}</p>
-              </div>
-            )}
-            <p className="max-w-[65ch] text-lg">{tr(guide.overview)}</p>
-            <Facts
-              rows={[
-                { label: detail.format, value: tr(guide.format) },
-                { label: cp.prize, value: tr(c.prize) },
-              ]}
-            />
-            <p className="mt-5 flex max-w-[65ch] gap-3 rounded-2xl bg-honey-wash p-4 text-honey-ink">
-              <ScorecardIcon className="mt-1 size-5 shrink-0" />
-              {tr(detail.everyone)}
-            </p>
-          </Section>
+          <About c={c} />
 
           <Section id="rules" title={tr(detail.sections.rules)}>
             <ul className="max-w-[65ch] space-y-3">
@@ -457,6 +438,69 @@ function Facts({ rows }: { rows: { label: L; value: string }[] }) {
         </div>
       ))}
     </dl>
+  );
+}
+
+/**
+ * The organiser's full write-up in one tinted card: a few opening lines, then headed blocks.
+ * It starts folded so the rules and judging below stay within reach.
+ */
+function About({ c }: { c: Contest }) {
+  const { tr, lang } = useHome();
+  const [open, setOpen] = useState(false);
+  const { intro, blocks } = contestAbout(c);
+  const toggle = () => {
+    // folding a long text would otherwise leave the reader far below the card
+    if (open) document.getElementById("details")?.scrollIntoView();
+    setOpen(!open);
+  };
+
+  return (
+    <section id="details" aria-labelledby="about-title" className="scroll-mt-32 rounded-3xl border border-indigo/15 bg-indigo-wash/70 p-5 sm:p-8">
+      <h2 id="about-title" className="flex items-center gap-3 font-display text-2xl font-semibold sm:text-3xl">
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white text-indigo-ink">
+          <DocIcon className="size-5" />
+        </span>
+        {tr(aboutCopy.title)}
+      </h2>
+
+      <div id="about-body" className={`relative mt-5 ${open ? "" : "max-h-80 overflow-hidden [mask-image:linear-gradient(#000_60%,transparent)]"}`}>
+        <p className="font-semibold">“{tr(c.title)}”</p>
+        {intro.map((line, i) => (
+          <p key={i} className={i === 0 ? "mt-1" : ""}>
+            {tr(line)}
+          </p>
+        ))}
+
+        {blocks.map((block) => (
+          <div key={block.h.en} className="mt-7">
+            <h3 className="font-display text-xl font-bold">{tr(block.h)}</h3>
+            {block.note && <p className="mt-1">{tr(block.note)}</p>}
+            <ul className={`mt-1.5 space-y-1 ${block.strong ? "font-semibold" : "pl-5 sm:pl-10"}`}>
+              {block.items.map((item, i) => (
+                <li key={i}>{num(tr(item), lang)}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <p className="mt-6 text-sm text-ink-soft">{tr(cp.sample)}</p>
+      </div>
+
+      <div className="mt-3 text-center">
+        <button
+          type="button"
+          onClick={toggle}
+          aria-expanded={open}
+          aria-controls="about-body"
+          className="inline-flex min-h-12 items-center gap-1.5 rounded-full px-5 font-semibold text-indigo-ink hover:bg-white"
+        >
+          {tr(open ? aboutCopy.less : aboutCopy.more)}
+          <svg viewBox="0 0 24 24" className={`size-4 ${open ? "rotate-180" : ""}`} aria-hidden>
+            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </section>
   );
 }
 
