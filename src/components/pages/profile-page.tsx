@@ -197,18 +197,18 @@ export function ProfilePage() {
         </button>
       </header>
 
-      <Tabs.Root value={tab} onValueChange={(v) => setTab(v as ProfileTab)} className="mt-6 grid gap-6 lg:grid-cols-[15rem_1fr]">
-        {/* Sidebar on desktop, a scrolling row on phones */}
+      <Tabs.Root value={tab} onValueChange={(v) => setTab(v as ProfileTab)} className="mt-4 lg:mt-6 lg:grid lg:grid-cols-[15rem_1fr] lg:gap-6">
+        {/* Sidebar on desktop; on phones an underlined tab bar that stays under the header */}
         <Tabs.List
           ref={tabRow}
           aria-label={lang === "bn" ? "প্রোফাইলের অংশ" : "Profile sections"}
-          className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 lg:sticky lg:top-24 lg:mx-0 lg:flex-col lg:self-start lg:overflow-visible lg:px-0"
+          className="no-scrollbar sticky top-16 z-20 -mx-4 flex gap-6 overflow-x-auto border-b border-line bg-paper/95 px-4 backdrop-blur sm:-mx-6 sm:px-6 lg:top-24 lg:mx-0 lg:flex-col lg:gap-2 lg:self-start lg:overflow-visible lg:border-0 lg:bg-transparent lg:px-0"
         >
           {TABS.map((k) => (
             <Tabs.Tab
               key={k}
               value={k}
-              className="flex min-h-12 shrink-0 items-center justify-between gap-3 rounded-2xl px-4 text-left font-semibold text-ink-soft ring-1 ring-line hover:text-ink data-[active]:bg-indigo data-[active]:text-white data-[active]:ring-indigo lg:bg-white lg:data-[active]:bg-indigo"
+              className="flex min-h-12 shrink-0 items-center justify-between gap-2 border-b-[3px] border-transparent font-semibold whitespace-nowrap text-ink-soft hover:text-ink focus-visible:-outline-offset-3 data-[active]:border-indigo data-[active]:text-ink lg:gap-3 lg:rounded-2xl lg:border-0 lg:bg-white lg:px-4 lg:text-left lg:ring-1 lg:ring-line lg:data-[active]:bg-indigo lg:data-[active]:text-white lg:data-[active]:ring-indigo"
             >
               {tr(p.tabs[k])}
               {k === "certificates" && (
@@ -221,7 +221,7 @@ export function ProfilePage() {
           ))}
         </Tabs.List>
 
-        <div className="min-w-0">
+        <div className="mt-5 min-w-0 lg:mt-0">
           <Tabs.Panel value="overview">
             <Overview pct={pct} missing={missing} goFix={goFix} setTab={setTab} />
           </Tabs.Panel>

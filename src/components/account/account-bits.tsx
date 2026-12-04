@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CheckIcon, LockIcon } from "@/components/icons";
-import { accountMenu as m, myInvitations, profilePage, type L } from "@/lib/content";
+import { accountMenu as m, myInvitations, num, profilePage, type L } from "@/lib/content";
 import { useHome } from "@/lib/home-state";
 
 /* ---------- Icons used in the account menu and pages ---------- */
@@ -134,28 +134,38 @@ export function AccountMenu() {
   );
 }
 
-/** Links between the signed-in pages, so each one is a tap away from the others. */
+/**
+ * Links between the signed-in pages, so each one is a tap away from the others.
+ * All five fit on the screen: icons over short names on phones, one row with full names on wider screens.
+ */
 export function AccountNav() {
-  const { tr } = useHome();
+  const { tr, lang } = useHome();
   const pathname = usePathname();
-  const items: { href: string; label: L; icon: AccountIcon }[] = [
-    { href: "/me/activities", label: m.activities, icon: "activities" },
-    { href: "/me/submissions", label: m.submissions, icon: "submissions" },
-    { href: "/me/invitations", label: m.invitations, icon: "invitations" },
-    { href: "/me", label: m.profile, icon: "profile" },
-    { href: "/studio", label: m.studio, icon: "studio" },
+  const items: { href: string; label: L; short: L; icon: AccountIcon; badge?: number }[] = [
+    { href: "/me", label: m.profile, short: m.profile, icon: "profile" },
+    { href: "/me/activities", label: m.activities, short: m.short.activities, icon: "activities" },
+    { href: "/me/submissions", label: m.submissions, short: m.short.submissions, icon: "submissions" },
+    { href: "/me/invitations", label: m.invitations, short: m.invitations, icon: "invitations", badge: pending },
+    { href: "/studio", label: m.studio, short: m.short.studio, icon: "studio" },
   ];
   return (
-    <nav aria-label={tr(m.open)} className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+    <nav aria-label={tr(m.open)} className="grid grid-cols-5 gap-1 rounded-3xl bg-white p-1.5 ring-1 ring-line lg:flex">
       {items.map((it) => (
         <Link
           key={it.href}
           href={it.href}
+          aria-label={tr(it.label)}
           aria-current={pathname === it.href ? "page" : undefined}
-          className="flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-white px-4 font-semibold text-ink-soft ring-1 ring-line hover:text-ink aria-[current=page]:bg-indigo aria-[current=page]:text-white aria-[current=page]:ring-indigo"
+          className="group flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-0.5 text-center font-semibold text-ink-soft hover:text-ink aria-[current=page]:bg-indigo aria-[current=page]:text-white lg:min-h-12 lg:flex-1 lg:flex-row lg:gap-2"
         >
-          <AIcon name={it.icon} className="size-4" />
-          {tr(it.label)}
+          <span className="relative">
+            <AIcon name={it.icon} className="size-6 lg:size-5" />
+            {!!it.badge && (
+              <span className="absolute -top-1.5 -right-2.5 grid size-4 place-items-center rounded-full bg-honey text-[10px] font-bold text-ink">{num(it.badge, lang)}</span>
+            )}
+          </span>
+          <span className="max-w-full truncate text-xs leading-snug lg:hidden">{tr(it.short)}</span>
+          <span className="hidden lg:inline">{tr(it.label)}</span>
         </Link>
       ))}
     </nav>
