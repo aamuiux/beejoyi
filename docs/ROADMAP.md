@@ -4,7 +4,7 @@ Last updated: 4 Dec 2026
 
 ## Profile menus (4 Dec 2026)
 - Account menu: five equal items in one white bar (icons over short names on phones, full names on desktop), Profile first. Used on all signed-in pages.
-- Profile sections on phones: underlined tabs that stick under the header, instead of a second row of pills. Desktop sidebar unchanged.
+- Profile sections on phones: the same filled buttons as the desktop sidebar, two per row (founder preferred this over underlined tabs). No sideways scrolling.
 
 ## Join without "Who is joining?" (4 Dec 2026)
 - The profile picker is gone from the join dialog: the logged-in account joins. Free contests confirm at once, paid ones open payment, debates still register a team.

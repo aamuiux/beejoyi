@@ -131,15 +131,6 @@ export function ProfilePage() {
     return () => clearTimeout(id);
   }, [toast]);
 
-  // Phones: the section row scrolls sideways, so keep the open section's tab in view
-  const tabRow = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const row = tabRow.current;
-    const active = row?.querySelector<HTMLElement>("[data-active]");
-    if (!row || !active || row.scrollWidth <= row.clientWidth) return;
-    row.scrollTo({ left: active.offsetLeft - row.clientWidth / 2 + active.offsetWidth / 2, behavior: "smooth" });
-  }, [tab, pr]);
-
   // Jump from a "still to add" item straight to the right field
   const goFix = (t: ProfileTab, field: string) => {
     setTab(t);
@@ -198,17 +189,16 @@ export function ProfilePage() {
       </header>
 
       <Tabs.Root value={tab} onValueChange={(v) => setTab(v as ProfileTab)} className="mt-4 lg:mt-6 lg:grid lg:grid-cols-[15rem_1fr] lg:gap-6">
-        {/* Sidebar on desktop; on phones an underlined tab bar that stays under the header */}
+        {/* The same filled buttons everywhere: a sidebar on desktop, a two-column block on phones with the last one full width */}
         <Tabs.List
-          ref={tabRow}
           aria-label={lang === "bn" ? "প্রোফাইলের অংশ" : "Profile sections"}
-          className="no-scrollbar sticky top-16 z-20 -mx-4 flex gap-6 overflow-x-auto border-b border-line bg-paper/95 px-4 backdrop-blur sm:-mx-6 sm:px-6 lg:top-24 lg:mx-0 lg:flex-col lg:gap-2 lg:self-start lg:overflow-visible lg:border-0 lg:bg-transparent lg:px-0"
+          className="grid grid-cols-2 gap-2 lg:sticky lg:top-24 lg:flex lg:flex-col lg:self-start"
         >
           {TABS.map((k) => (
             <Tabs.Tab
               key={k}
               value={k}
-              className="flex min-h-12 shrink-0 items-center justify-between gap-2 border-b-[3px] border-transparent font-semibold whitespace-nowrap text-ink-soft hover:text-ink focus-visible:-outline-offset-3 data-[active]:border-indigo data-[active]:text-ink lg:gap-3 lg:rounded-2xl lg:border-0 lg:bg-white lg:px-4 lg:text-left lg:ring-1 lg:ring-line lg:data-[active]:bg-indigo lg:data-[active]:text-white lg:data-[active]:ring-indigo"
+              className="flex min-h-12 min-w-0 items-center justify-between gap-2 rounded-2xl bg-white px-3 py-1.5 text-left leading-snug font-semibold text-ink-soft ring-1 ring-line last:col-span-2 hover:text-ink data-[active]:bg-indigo data-[active]:text-white data-[active]:ring-indigo lg:gap-3 lg:px-4"
             >
               {tr(p.tabs[k])}
               {k === "certificates" && (
