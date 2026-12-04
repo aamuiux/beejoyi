@@ -547,101 +547,83 @@ function Rubric({ guide }: { guide: (typeof formatGuides)[keyof typeof formatGui
 }
 
 /**
- * Multi-round journey: inquiry, then feedback and improvement, then the finale, read top to bottom.
- * A line joins the rounds; the one running now starts open and shows everything about it:
- * what to submit, the timeline, who moves on, learning resources and judges.
+ * Multi-round journey: inquiry, then feedback and improvement, then the finale, side by side so
+ * they compare at a glance. A line joins the markers and each kind of detail sits on the same row
+ * in every column. Phones swipe sideways and start on the round running now.
  */
 function Rounds({ c }: { c: Contest }) {
   const { tr, lang } = useHome();
   const status = statusOf(c);
   const now = c.round!.now;
   const stateOf = (n: number) => (status === "ended" || n < now ? "done" : n === now && status === "open" ? "now" : "next");
+  const rail = useRef<HTMLOListElement>(null);
+  const current = Math.min(now, detail.rounds.length) - 1;
+
+  useEffect(() => {
+    // moves only the sideways rail, never the page
+    const el = rail.current;
+    const card = el?.children[current] as HTMLElement | undefined;
+    if (el && card) el.scrollLeft = card.offsetLeft - el.offsetLeft - 16;
+  }, [current]);
+
+  const label = "text-sm font-semibold text-ink-soft";
 
   return (
-    <Accordion.Root multiple defaultValue={[Math.min(now, detail.rounds.length) - 1]}>
-      {detail.rounds.map((r, i) => {
-        const info = roundInfo.list[i];
-        const state = stateOf(i + 1);
-        return (
-          <Accordion.Item key={i} value={i} className="relative pb-4 pl-12 last:pb-0 sm:pl-16">
-            {i < detail.rounds.length - 1 && <span aria-hidden className={`absolute top-14 bottom-0 left-[1.1rem] w-1 rounded-full sm:left-[1.35rem] ${state === "done" ? "bg-indigo" : "bg-line"}`} />}
-            <span
-              aria-hidden
-              className={`absolute top-3 left-0 grid size-10 place-items-center rounded-full font-display text-lg font-bold sm:size-12 ${
-                state === "next" ? "border-2 border-line bg-white text-ink-soft" : "bg-indigo text-white"
-              }`}
-            >
-              {state === "done" ? "✓" : num(i + 1, lang)}
-            </span>
-            <div className="rounded-3xl border border-line bg-white has-[[data-panel-open]]:border-indigo/40">
-              <Accordion.Header>
-                <Accordion.Trigger className="group flex min-h-16 w-full items-center gap-3 rounded-3xl px-4 py-3 text-left sm:px-6">
-                  <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1">
-                    <span className="font-display text-lg font-semibold sm:text-xl">
-                      {tr(roundInfo.round)} {num(i + 1, lang)}: {tr(r.t)}
-                    </span>
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                        state === "now" ? "bg-honey text-ink" : state === "done" ? "bg-leaf/10 text-leaf-ink" : "bg-line text-ink-soft"
-                      }`}
-                    >
-                      {tr(detail.roundState[state])}
-                    </span>
-                  </span>
-                  <svg viewBox="0 0 24 24" className="size-5 shrink-0 text-indigo-ink group-data-[panel-open]:rotate-180" aria-hidden>
-                    <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </Accordion.Trigger>
-              </Accordion.Header>
-              <Accordion.Panel className="h-[var(--accordion-panel-height)] overflow-hidden transition-[height] duration-200 data-[ending-style]:h-0 data-[starting-style]:h-0">
-                <div className="border-t border-line px-4 py-5 sm:px-6">
-                  <p className="mb-3 flex flex-wrap gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-indigo-wash px-2.5 py-0.5 text-sm font-semibold text-indigo-ink">
-                      <FormatIcon format={c.format} className="size-3.5" />
-                      {tr(formats[c.format].label)}
-                    </span>
-                    <span className="rounded-full bg-paper px-2.5 py-0.5 text-sm font-semibold text-ink-soft">{tr(roundInfo.judgedHow)}</span>
-                  </p>
-            <p className="max-w-[65ch] text-ink-soft">{tr(r.d)}</p>
-
-            <div className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_1fr]">
-              <div className="space-y-5">
-                <div>
-                  <p className="text-sm font-semibold text-ink-soft">{tr(roundInfo.submitWhat)}</p>
-                  <p className="mt-1 text-lg font-medium">{tr(info.what)}</p>
-                </div>
-                <div className="flex items-center gap-3 rounded-2xl bg-honey-wash p-4">
-                  <TrophyIcon className="size-6 shrink-0 text-honey-ink" />
-                  <p>
-                    <span className="block text-sm text-honey-ink">{tr(roundInfo.advance)}</span>
-                    <span className="font-display text-xl font-semibold">{tr(info.advance)}</span>
-                  </p>
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-ink-soft">{tr(roundInfo.resources)}</p>
-                  <ul className="mt-2 space-y-2">
-                    {info.resources.map((res, k) => (
-                      <li key={k} className="flex items-center gap-3 rounded-xl border border-line p-3">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-indigo-wash text-indigo-ink">
-                          {res.kind === "video" ? <PlayIcon className="size-4" /> : <BookIcon className="size-4" />}
-                        </span>
-                        <span className="font-medium">{tr(res.t)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  {i === 1 && (
-                    <p className="mt-3 flex gap-2 rounded-xl bg-indigo-wash p-3 text-sm text-indigo-ink">
-                      <HeadphonesIcon className="mt-0.5 size-4 shrink-0" />
-                      {tr(detail.clinic)}
-                    </p>
-                  )}
-                </div>
+    <>
+      <ol
+        ref={rail}
+        tabIndex={0}
+        aria-label={tr(detail.sections.rounds)}
+        className="no-scrollbar relative -mx-4 grid snap-x snap-mandatory scroll-px-4 auto-cols-[82%] grid-flow-col grid-rows-[repeat(6,auto)] gap-x-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:scroll-px-0 sm:auto-cols-[47%] sm:px-0 md:auto-cols-fr md:overflow-visible"
+      >
+        {detail.rounds.map((r, i) => {
+          const info = roundInfo.list[i];
+          const state = stateOf(i + 1);
+          return (
+            <li key={i} aria-current={state === "now" ? "step" : undefined} className="row-span-6 grid snap-start grid-rows-subgrid">
+              <div aria-hidden className="relative flex justify-center pb-3">
+                {i > 0 && <span className={`absolute top-5 right-1/2 left-[-0.4rem] h-1 ${state === "next" ? "bg-line" : "bg-indigo"}`} />}
+                {i < detail.rounds.length - 1 && <span className={`absolute top-5 right-[-0.4rem] left-1/2 h-1 ${state === "done" ? "bg-indigo" : "bg-line"}`} />}
+                <span
+                  className={`relative grid size-11 place-items-center rounded-full font-display text-lg font-bold ring-4 ring-paper ${
+                    state === "next" ? "border-2 border-line bg-white text-ink-soft" : "bg-indigo text-white"
+                  }`}
+                >
+                  {state === "done" ? "✓" : num(i + 1, lang)}
+                </span>
               </div>
 
-              <div className="space-y-5">
-                <div>
-                  <p className="text-sm font-semibold text-ink-soft">{tr(roundInfo.timeline)}</p>
-                  <ol className="mt-2 space-y-2">
+              {/* one card, five rows shared with its neighbours */}
+              <div className={`row-span-5 grid grid-rows-subgrid overflow-hidden rounded-3xl border bg-white ${state === "now" ? "border-indigo shadow-[0_20px_40px_-30px_rgba(36,34,110,0.6)]" : "border-line"}`}>
+                <div className={`p-4 ${state === "now" ? "bg-indigo-wash" : ""}`}>
+                  <span
+                    className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                      state === "now" ? "bg-honey text-ink" : state === "done" ? "bg-leaf/10 text-leaf-ink" : "bg-line text-ink-soft"
+                    }`}
+                  >
+                    {tr(detail.roundState[state])}
+                  </span>
+                  <h3 className="mt-2 font-display text-lg leading-snug font-semibold">
+                    {tr(roundInfo.round)} {num(i + 1, lang)}: {tr(r.t)}
+                  </h3>
+                  <p className="mt-1 text-sm text-ink-soft">{tr(r.d)}</p>
+                </div>
+
+                <div className="border-t border-line p-4">
+                  <p className={label}>{tr(roundInfo.submitWhat)}</p>
+                  <p className="mt-1 font-medium">{tr(info.what)}</p>
+                  <p className="mt-3 flex items-center gap-2 rounded-xl bg-honey-wash px-3 py-2">
+                    <TrophyIcon className="size-5 shrink-0 text-honey-ink" />
+                    <span>
+                      <span className="block text-xs text-honey-ink">{tr(roundInfo.advance)}</span>
+                      <span className="font-display font-semibold">{tr(info.advance)}</span>
+                    </span>
+                  </p>
+                </div>
+
+                <div className="border-t border-line p-4">
+                  <p className={label}>{tr(roundInfo.timeline)}</p>
+                  <dl className="mt-2 space-y-1.5">
                     {(
                       [
                         [roundInfo.submit, info.submit],
@@ -649,47 +631,63 @@ function Rounds({ c }: { c: Contest }) {
                         [roundInfo.results, info.results],
                       ] as const
                     ).map(([k, v], j) => (
-                      <li
-                        key={j}
-                        className={`flex items-center gap-3 rounded-xl border-l-4 bg-paper px-3 py-2.5 ${
-                          state === "done" || (state === "now" && j === 0) ? "border-indigo" : "border-line"
-                        }`}
-                      >
-                        <ClockIcon className="size-4 shrink-0 text-indigo-ink" />
-                        <span>
-                          <span className="block text-xs text-ink-soft">{tr(k)}</span>
-                          <span className="font-semibold">{tr(v)}</span>
-                        </span>
+                      <div key={j} className={`border-l-4 pl-3 ${state === "done" || (state === "now" && j === 0) ? "border-indigo" : "border-line"}`}>
+                        <dt className="text-xs text-ink-soft">{tr(k)}</dt>
+                        <dd className="text-sm font-semibold">{tr(v)}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+
+                <div className="border-t border-line p-4">
+                  <p className={label}>{tr(roundInfo.resources)}</p>
+                  <ul className="mt-2 space-y-2 text-sm">
+                    {info.resources.map((res, k) => (
+                      <li key={k} className="flex gap-2">
+                        <span className="mt-0.5 text-indigo-ink">{res.kind === "video" ? <PlayIcon className="size-4" /> : <BookIcon className="size-4" />}</span>
+                        <span className="font-medium">{tr(res.t)}</span>
                       </li>
                     ))}
-                  </ol>
+                  </ul>
+                  {i === 1 && (
+                    <p className="mt-3 flex gap-2 rounded-xl bg-indigo-wash p-2.5 text-xs text-indigo-ink">
+                      <HeadphonesIcon className="mt-0.5 size-4 shrink-0" />
+                      {tr(detail.clinic)}
+                    </p>
+                  )}
                 </div>
-                <div>
-                  <p className="text-sm font-semibold text-ink-soft">{tr(roundInfo.judges)}</p>
+
+                <div className="border-t border-line p-4">
+                  <p className={label}>{tr(roundInfo.judges)}</p>
                   <ul className="mt-2 space-y-2">
                     {info.judges.map((j, k) => (
-                      <li key={k} className="flex items-center gap-3">
-                        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-indigo-wash font-display font-bold text-indigo-ink">
+                      <li key={k} className="flex items-center gap-2">
+                        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-indigo-wash font-display text-sm font-bold text-indigo-ink">
                           {tr(j.name).slice(0, 1)}
                         </span>
-                        <span>
+                        <span className="min-w-0 text-sm">
                           <span className="block font-semibold">{tr(j.name)}</span>
-                          <span className="block text-sm text-ink-soft">{tr(j.role)}</span>
+                          <span className="block text-xs text-ink-soft">{tr(j.role)}</span>
                         </span>
                       </li>
                     ))}
                   </ul>
                 </div>
               </div>
-            </div>
-            <p className="mt-5 text-xs text-ink-soft">{tr(roundInfo.sample)}</p>
-                </div>
-              </Accordion.Panel>
-            </div>
-          </Accordion.Item>
-        );
-      })}
-    </Accordion.Root>
+            </li>
+          );
+        })}
+      </ol>
+      {/* true for every round, so it is said once */}
+      <p className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+        <span className="inline-flex items-center gap-1 rounded-full bg-indigo-wash px-2.5 py-0.5 font-semibold text-indigo-ink">
+          <FormatIcon format={c.format} className="size-3.5" />
+          {tr(formats[c.format].label)}
+        </span>
+        <span className="font-semibold text-ink-soft">{tr(roundInfo.judgedHow)}</span>
+      </p>
+      <p className="mt-2 text-xs text-ink-soft">{tr(roundInfo.sample)}</p>
+    </>
   );
 }
 

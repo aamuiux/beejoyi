@@ -937,6 +937,9 @@ export const detail = {
     { bn: "প্রথমে আকাশ ফাঁকা ছিল। মেন্টরের কথায় আলো ডান দিকে সরিয়েছি, এখন চোখ মূল জিনিসে যায়।", en: "The sky was empty at first. After the mentor's tip I moved the light right, so the eye goes to the subject." },
     { bn: "প্রথম চেষ্টায় খুব দ্রুত বলছিলাম। ফিডব্যাক পেয়ে প্রতিটি লাইনের পরে থেমেছি।", en: "I spoke too fast at first. After the feedback I paused after every line." },
     { bn: "তিনবার নতুন করে করেছি। শেষবার রঙ কমিয়ে শুধু গল্পটা রেখেছি।", en: "I redid it three times. The last time I used fewer colours and kept just the story." },
+    { bn: "বাড়ির সবাইকে দেখিয়ে মত নিয়েছি, তারপর অপ্রয়োজনীয় অংশ বাদ দিয়েছি।", en: "I asked my family what they saw, then cut what was not needed." },
+    { bn: "রুব্রিক পড়ে বুঝলাম শুরুটা দুর্বল। প্রথম অংশটা আবার করেছি।", en: "The rubric showed my opening was weak, so I redid it." },
+    { bn: "প্রথমবার তাড়াহুড়া করেছিলাম। দ্বিতীয়বার দুই দিন সময় নিয়েছি।", en: "I rushed the first time and took two days for the second." },
   ],
   timeline: [
     { bn: "রেজিস্ট্রেশন ও জমা শুরু", en: "Registration and entries open" },
@@ -1023,17 +1026,20 @@ export const detail = {
     { place: { bn: "প্রথম", en: "1st" }, name: { bn: "সাদিয়া রহমান", en: "Sadia Rahman" }, cls: { bn: "৯ম শ্রেণি", en: "Class 9" }, score: 94 },
     { place: { bn: "দ্বিতীয়", en: "2nd" }, name: { bn: "আবদুল্লাহ আল মাহমুদ", en: "Abdullah Al Mahmud" }, cls: { bn: "এইচএসসি", en: "HSC" }, score: 91 },
     { place: { bn: "তৃতীয়", en: "3rd" }, name: { bn: "মিথিলা দাস", en: "Mithila Das" }, cls: { bn: "৮ম শ্রেণি", en: "Class 8" }, score: 89 },
+    { place: { bn: "চতুর্থ", en: "4th" }, name: { bn: "রাফি ইসলাম", en: "Rafi Islam" }, cls: { bn: "৭ম শ্রেণি", en: "Class 7" }, score: 86 },
+    { place: { bn: "পঞ্চম", en: "5th" }, name: { bn: "তাসনিম জাহান", en: "Tasnim Jahan" }, cls: { bn: "১০ম শ্রেণি", en: "Class 10" }, score: 84 },
+    { place: { bn: "বিশেষ", en: "Special" }, name: { bn: "অর্ণব সাহা", en: "Arnab Saha" }, cls: { bn: "৬ষ্ঠ শ্রেণি", en: "Class 6" }, score: 83 },
   ],
   winnersNote: { bn: "নমুনা ফলাফল", en: "Sample results" },
   publicScore: { bn: "পাবলিক স্কোর", en: "Public score" },
   totalScore: { bn: "মোট স্কোর", en: "Total score" },
   scoreNote: { bn: "স্থান ঠিক হয় বিচারকদের মোট স্কোরে। পাবলিক স্কোর দর্শকদের পছন্দ। (নমুনা)", en: "Places follow the judges' total score. The public score shows what viewers liked. (Sample)" },
-  /** Sample public scores for the top three; deliberately not in the same order as the totals. */
-  publicScores: [88, 93, 81],
+  /** Sample public scores for the winners; deliberately not in the same order as the totals. */
+  publicScores: [88, 93, 81, 79, 90, 76],
   /** Length of each winner's recording, in seconds (video and audio contests). */
-  recordingSecs: [134, 108, 122],
+  recordingSecs: [134, 108, 122, 96, 141, 115],
   /** Quiz: time each winner took; it breaks ties. */
-  quizSecs: [742, 815, 798],
+  quizSecs: [742, 815, 798, 861, 903, 944],
   quizTime: { bn: "সময়", en: "Time" },
   /** Debate: the whole team wins. */
   winnerTeams: [
@@ -1070,6 +1076,9 @@ export const detail = {
       ],
       score: 85,
     },
+    { place: { bn: "চতুর্থ", en: "4th" }, team: { bn: "দল পদ্মা", en: "Team Padma" }, school: { bn: "কাশবন উচ্চ বিদ্যালয় (নমুনা)", en: "Kashbon High School (sample)" }, members: [{ bn: "ইমন", en: "Emon" }, { bn: "সামিয়া", en: "Samia" }, { bn: "নাবিল", en: "Nabil" }], score: 82 },
+    { place: { bn: "পঞ্চম", en: "5th" }, team: { bn: "দল শাপলা", en: "Team Shapla" }, school: { bn: "মধুপুর মডেল স্কুল (নমুনা)", en: "Modhupur Model School (sample)" }, members: [{ bn: "প্রিয়া", en: "Priya" }, { bn: "সাকিব", en: "Sakib" }, { bn: "তুবা", en: "Tuba" }], score: 80 },
+    { place: { bn: "বিশেষ", en: "Special" }, team: { bn: "দল দিগন্ত", en: "Team Diganta" }, school: { bn: "সবুজবাগ কলেজ (নমুনা)", en: "Sobujbag College (sample)" }, members: [{ bn: "রাহাত", en: "Rahat" }, { bn: "ঐশী", en: "Oishi" }, { bn: "ফাহিম", en: "Fahim" }], score: 79 },
   ],
   teamOf: { bn: "দলের সদস্য", en: "Team members" },
   entry: {

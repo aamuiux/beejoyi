@@ -158,9 +158,9 @@ export function VideoEntry({ i, secs, name }: { i: number; secs: number; name: s
   const { playing, elapsed, toggle } = usePlayback(secs);
   const tint = stageTints[i % stageTints.length];
   return (
-    <div className="relative aspect-video w-full overflow-hidden" style={{ background: `radial-gradient(circle at 50% 30%, ${tint}, #12121C 75%)` }}>
+    <div className="relative aspect-[4/3] w-full overflow-hidden" style={{ background: `radial-gradient(circle at 50% 30%, ${tint}, #12121C 75%)` }}>
       {/* a child reciting at a mic, on stage */}
-      <svg viewBox="0 0 160 90" className="absolute inset-0 h-full w-full" aria-hidden>
+      <svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 h-full w-full" aria-hidden>
         {/* figure sits left of centre so the play button doesn't cover the face */}
         <g transform="translate(-34 0)">
         <ellipse cx="80" cy="86" rx="46" ry="6" fill="#FFFFFF" opacity="0.08" />
@@ -200,8 +200,8 @@ export function AudioEntry({ secs, name }: { secs: number; name: string }) {
   const { playing, elapsed, toggle } = usePlayback(secs);
   const done = Math.round((elapsed / secs) * wave.length);
   return (
-    <div className="flex w-full flex-col justify-center gap-1 bg-indigo-wash px-3 py-3 md:aspect-[4/3]">
-      <div className="flex items-center gap-3">
+    <div className="flex aspect-[4/3] w-full flex-col justify-center gap-2 bg-indigo-wash px-2.5 pt-6 sm:px-4">
+      <div className="flex items-center gap-2 sm:gap-3">
         <button
           type="button"
           onClick={toggle}
@@ -211,7 +211,7 @@ export function AudioEntry({ secs, name }: { secs: number; name: string }) {
         >
           <PlayIcon playing={playing} className="size-5" />
         </button>
-        <span className="flex h-10 min-w-0 flex-1 items-center gap-[3px]" aria-hidden>
+        <span className="flex h-10 min-w-0 flex-1 items-center gap-px sm:gap-[3px]" aria-hidden>
           {wave.map((h, n) => (
             <span key={n} className={`w-full rounded-full ${n < done ? "bg-indigo" : "bg-indigo/30"}`} style={{ height: `${(h / 26) * 100}%` }} />
           ))}
@@ -226,48 +226,40 @@ export function AudioEntry({ secs, name }: { secs: number; name: string }) {
 
 /* ---------- The winners block, shaped by the contest format ---------- */
 
-function PlaceBadge({ i, label }: { i: number; label: string }) {
+function PlaceBadge({ i, label, className = "" }: { i: number; label: string; className?: string }) {
   return (
-    <span
-      className={`grid size-12 shrink-0 place-items-center rounded-full font-display text-sm font-bold ${
-        i === 0 ? "bg-honey text-ink" : "bg-paper text-ink-soft"
-      }`}
-    >
+    <span className={`inline-block rounded-full px-3 py-1 font-display text-sm font-bold shadow-[0_4px_10px_-4px_rgba(36,34,110,0.4)] ${i === 0 ? "bg-honey text-ink" : "bg-white text-ink"} ${className}`}>
       {label}
     </span>
   );
 }
 
-/** The two numbers side by side: what viewers liked, and the judges' total that decides the place. */
+/** The judges' total that decides the place, then what viewers liked. Two lines, so it fits a narrow card. */
 function Scores({ i, total }: { i: number; total: number }) {
   const { tr, lang } = useHome();
+  const row = "flex items-center justify-between gap-2 rounded-lg px-2.5 py-1";
   return (
-    <dl className="grid grid-cols-2 gap-2 text-center md:w-52">
-      <div className="rounded-xl border border-line bg-white px-2 py-1.5">
-        <dt className="text-xs text-ink-soft">{tr(detail.publicScore)}</dt>
-        <dd className="font-display text-xl leading-tight font-semibold tabular-nums">{num(detail.publicScores[i], lang)}</dd>
+    <dl className="space-y-1">
+      <div className={`${row} bg-indigo text-white`}>
+        <dt className="text-xs">{tr(detail.totalScore)}</dt>
+        <dd className="font-display text-lg font-bold tabular-nums">{num(total, lang)}</dd>
       </div>
-      <div className="rounded-xl bg-indigo px-2 py-1.5 text-white">
-        <dt className="text-xs text-white">{tr(detail.totalScore)}</dt>
-        <dd className="font-display text-xl leading-tight font-semibold tabular-nums">{num(total, lang)}</dd>
+      <div className={`${row} border border-line bg-white`}>
+        <dt className="text-xs text-ink-soft">{tr(detail.publicScore)}</dt>
+        <dd className="font-display text-lg font-semibold tabular-nums">{num(detail.publicScores[i], lang)}</dd>
       </div>
     </dl>
   );
 }
 
-/**
- * One winner as a slim row: the work as a thumbnail, who made it, then the scores.
- * Three of them read as a ranking from top to bottom without filling the screen.
- * Phones: place, name and a small thumbnail on one line; scores and notes underneath.
- */
-function WinnerRow({
+/** One winner as a compact card: the work on top, who made it, then the scores. */
+function WinnerTile({
   i,
   place,
   title,
   sub,
   total,
   media,
-  wideMedia,
   note,
   children,
 }: {
@@ -277,39 +269,30 @@ function WinnerRow({
   sub: string;
   total: number;
   media?: React.ReactNode;
-  /** a player that needs the full width on phones */
-  wideMedia?: boolean;
-  /** folded extra that gets the full width on phones */
+  /** folded extra at the foot of the card */
   note?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
-    <li
-      className={`grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-2xl border p-3 md:gap-x-4 md:p-4 ${
-        media ? "md:grid-cols-[11rem_auto_minmax(0,1fr)_auto]" : ""
-      } ${i === 0 ? "border-honey bg-honey-wash" : "border-line bg-white"}`}
-    >
+    <li className={`flex min-w-0 flex-col overflow-hidden rounded-2xl border ${i === 0 ? "border-honey bg-honey-wash" : "border-line bg-white"}`}>
       {media && (
-        <div
-          className={`overflow-hidden rounded-xl md:col-span-1 md:col-start-1 md:row-span-2 md:row-start-1 md:w-44 ${
-            wideMedia ? "col-span-3 row-start-2" : "col-start-3 row-start-1 w-24"
-          }`}
-        >
+        <div className="relative">
           {media}
+          <PlaceBadge i={i} label={place} className="pointer-events-none absolute top-2 left-2" />
         </div>
       )}
-      <div className={`col-start-1 row-start-1 ${media ? "md:col-start-2" : ""} ${note ? "md:self-end" : ""}`}>
-        <PlaceBadge i={i} label={place} />
+      <div className="flex flex-1 flex-col gap-3 p-3">
+        <div>
+          {!media && <PlaceBadge i={i} label={place} className="mb-2 ring-1 ring-line" />}
+          <p className="font-display leading-snug font-semibold break-words sm:text-lg">{title}</p>
+          <p className="text-sm text-ink-soft">{sub}</p>
+          {children}
+        </div>
+        <div className="mt-auto">
+          <Scores i={i} total={total} />
+          {note}
+        </div>
       </div>
-      <div className={`col-start-2 row-start-1 min-w-0 ${media ? "md:col-start-3" : ""} ${media && !wideMedia ? "" : "col-span-2 md:col-span-1"} ${note ? "md:self-end" : ""}`}>
-        <p className="font-display text-lg leading-snug font-semibold break-words">{title}</p>
-        <p className="text-sm text-ink-soft">{sub}</p>
-        {children}
-      </div>
-      <div className={`col-span-3 md:col-span-1 md:row-start-1 ${media ? "md:col-start-4 md:row-span-2" : "md:col-start-3"}`}>
-        <Scores i={i} total={total} />
-      </div>
-      {note && <div className={`col-span-3 md:row-start-2 md:self-start ${media ? "md:col-span-2 md:col-start-2" : ""}`}>{note}</div>}
     </li>
   );
 }
@@ -330,7 +313,7 @@ function Process({ i }: { i: number }) {
   );
 }
 
-/** Top three as a ranked list, shaped by the contest format. */
+/** Every winner side by side in place order, two across on phones, shaped by the contest format. */
 export function Winners({ c }: { c: Contest }) {
   const { tr, lang } = useHome();
   const f = c.format;
@@ -339,25 +322,24 @@ export function Winners({ c }: { c: Contest }) {
 
   return (
     <>
-      <ol className="space-y-3">
+      <ol className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
         {f === "debate"
           ? detail.winnerTeams.map((w, i) => (
-              <WinnerRow key={i} i={i} place={tr(w.place)} title={tr(w.team)} sub={tr(w.school)} total={w.score}>
+              <WinnerTile key={i} i={i} place={tr(w.place)} title={tr(w.team)} sub={tr(w.school)} total={w.score}>
                 <p className="mt-1 text-sm">
                   <span className="sr-only">{tr(detail.teamOf)}: </span>
                   {w.members.map((m) => tr(m)).join(", ")}
                 </p>
-              </WinnerRow>
+              </WinnerTile>
             ))
           : detail.winnersList.map((w, i) => (
-              <WinnerRow
+              <WinnerTile
                 key={i}
                 i={i}
                 place={tr(w.place)}
                 title={tr(w.name)}
                 sub={tr(w.cls)}
                 total={w.score}
-                wideMedia={f === "audio"}
                 media={
                   f === "photo" ? (
                     <PhotoEntry kind={scene} i={i} name={tr(w.name)} place={tr(w.place)} />
@@ -374,7 +356,7 @@ export function Winners({ c }: { c: Contest }) {
                     {tr(detail.quizTime)} {clock(detail.quizSecs[i], lang)}
                   </p>
                 )}
-              </WinnerRow>
+              </WinnerTile>
             ))}
       </ol>
       <p className="mt-3 text-xs text-ink-soft">

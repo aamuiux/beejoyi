@@ -3,8 +3,8 @@
 Last updated: 4 Dec 2026
 
 ## Winners, rounds, showcase share, quiz form (4 Dec 2026)
-- Contest winners are slim ranked rows: thumbnail, name, two scores; the thinking behind the work folds open.
-- Rounds read top to bottom as a vertical timeline; the running round starts open.
+- Contest winners are compact cards side by side (2 on phones, 3–4 on desktop) so a long list fits; the thinking behind the work folds open. Samples now include 4th, 5th and a special mention.
+- Rounds are three columns side by side (founder chose this over the vertical timeline); phones swipe sideways, starting on the running round.
 - Showcase cards and monthly picks have a share button (phone share sheet, else copy link).
 - Quiz contests: step 2 of the form is the quiz (start, 20-minute clock, one question at a time, question map). Five sample questions per subject; no scoring, payment check or set-time lock yet. State in `bj-quiz-<id>`.
 
