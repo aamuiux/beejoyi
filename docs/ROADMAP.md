@@ -2,6 +2,12 @@
 
 Last updated: 4 Dec 2026
 
+## Winners, rounds, showcase share, quiz form (4 Dec 2026)
+- Contest winners are slim ranked rows: thumbnail, name, two scores; the thinking behind the work folds open.
+- Rounds read top to bottom as a vertical timeline; the running round starts open.
+- Showcase cards and monthly picks have a share button (phone share sheet, else copy link).
+- Quiz contests: step 2 of the form is the quiz (start, 20-minute clock, one question at a time, question map). Five sample questions per subject; no scoring, payment check or set-time lock yet. State in `bj-quiz-<id>`.
+
 ## Brands, education, 404, simpler sign-up (4 Dec 2026)
 - `/brands` and `/education` follow the live site's pages section by section, in the new design, bilingual. Contest cards, 1,000s of UGC, 92% sentiment, dashboard bars and "500+ institutions" are samples.
 - Changed from the live copy: "universities" dropped (audience stops at HSC), "voting or judging-based events" is now "judged events", the unfinished "Guess Price" line is now "ask about launch discounts".

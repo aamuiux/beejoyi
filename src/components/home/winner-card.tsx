@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FormatIcon, TrophyIcon } from "@/components/icons";
 import { formats, num, places, type Place, type ShowcaseArt, showcaseEntries } from "@/lib/content";
 import { useHome } from "@/lib/home-state";
+import { ShareButton } from "@/components/share-button";
 import { PosterArt } from "./poster-art";
 
 /** Background for each drawn sample artwork. */
@@ -82,7 +83,7 @@ export function Medal({ place, className = "" }: { place: Place; className?: str
 type Entry = (typeof showcaseEntries)[number];
 
 /** One winning entry: the work fills the card edge to edge, then who made it and for which contest. */
-export function WinnerCard({ e, showScore = false }: { e: Entry; showScore?: boolean }) {
+export function WinnerCard({ e, showScore = false, share = false }: { e: Entry; showScore?: boolean; share?: boolean }) {
   const { tr, lang } = useHome();
   return (
     <figure className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-[0_24px_40px_-28px_rgba(36,34,110,0.45)] ring-1 ring-line transition-transform duration-200 hover:-translate-y-1">
@@ -98,9 +99,14 @@ export function WinnerCard({ e, showScore = false }: { e: Entry; showScore?: boo
         <div className="absolute inset-0 px-5 pt-11 pb-4 sm:px-8 sm:pt-12 sm:pb-6">
           <ArtView art={e.art} />
         </div>
+        {share && (
+          <span className="absolute right-2 bottom-2 z-10 rounded-full bg-white shadow-sm">
+            <ShareButton compact path={`/showcase/${e.id}`} title={`${tr(e.name)} · ${tr(e.contest)}`} />
+          </span>
+        )}
       </div>
       <figcaption className="flex flex-1 flex-col p-4 sm:p-5">
-        <div className="flex items-start justify-between gap-2">
+        <div className="mb-3 flex items-start justify-between gap-2">
           <div className="min-w-0">
             <p className="font-display text-lg leading-tight font-semibold group-hover:text-indigo-ink sm:text-xl">
               {/* The whole card opens the entry (Fitts); the stretched link covers it */}
@@ -117,7 +123,7 @@ export function WinnerCard({ e, showScore = false }: { e: Entry; showScore?: boo
             </span>
           )}
         </div>
-        <p className="mt-3 border-t border-line pt-3 text-sm font-medium">{tr(e.contest)}</p>
+        <p className="mt-auto border-t border-line pt-3 text-sm font-medium">{tr(e.contest)}</p>
       </figcaption>
     </figure>
   );

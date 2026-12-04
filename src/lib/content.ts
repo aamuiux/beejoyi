@@ -1101,6 +1101,7 @@ export const contestPage = {
   sample: { bn: "তারিখ আর সংখ্যা নমুনা", en: "Dates and numbers are samples" },
   howTitle: { bn: "কীভাবে জমা দেবে", en: "How to submit" },
   submitBtn: { bn: "জমা দাও", en: "Submit" },
+  quizBtn: { bn: "কুইজ দাও", en: "Take the quiz" },
   loginFirst: { bn: "জমা দিতে আগে লগ ইন করতে হবে।", en: "You'll be asked to log in first." },
   closed: { bn: "এই কনটেস্টে জমা নেওয়া শেষ হয়েছে।", en: "Submissions for this contest are closed." },
   opensIn: { bn: "জমা নেওয়া শুরু হবে {n} দিন পরে।", en: "Submissions open in {n} days." },
@@ -1379,10 +1380,6 @@ export const submit = {
   replaceEntry: { bn: "জমা বদলাও", en: "Replace entry" },
   more: { bn: "আরো কনটেস্ট দেখো", en: "Find more contests" },
   noUpload: {
-    quiz: {
-      title: { bn: "এই কনটেস্টে কিছু আপলোড করতে হবে না", en: "Nothing to upload for this contest" },
-      body: { bn: "কুইজ হবে অনলাইনে, নির্ধারিত সময়ে। সময়টা এসএমএসে জানিয়ে দেব; তখন এখান থেকেই শুরু করবে।", en: "The quiz runs online at a set time. We'll text you the time, and you'll start it from here." },
-    },
     debate: {
       title: { bn: "এই কনটেস্টে কিছু আপলোড করতে হবে না", en: "Nothing to upload for this contest" },
       body: { bn: "বিতর্ক হবে লাইভ অনলাইন রাউন্ডে। বিষয় আর সময়সূচি দলের সবার ফোনে এসএমএসে যাবে।", en: "Debates happen in live online rounds. The motion and schedule go to every team member by SMS." },
@@ -2909,5 +2906,61 @@ export const notFoundPage = {
     { l: { bn: "গেম", en: "Games" }, href: "/games" },
     { l: { bn: "শোকেস", en: "Showcase" }, href: "/showcase" },
     { l: { bn: "মূল্য", en: "Pricing" }, href: "/pricing" },
+  ],
+};
+
+/* ---------- Taking a quiz (step 2 of the form) ---------- */
+export const quiz = {
+  pageTitle: { bn: "কুইজ", en: "Quiz" },
+  pageSub: { bn: "কনটেস্টের কুইজে অংশ নাও।", en: "Take the contest quiz." },
+  title: { bn: "কুইজ দাও", en: "Take the quiz" },
+  locked: { bn: "আগে শেখার কার্ডটা শেষ করো, তারপর কুইজ খুলবে।", en: "Finish the learning card first, then the quiz opens." },
+  questions: { bn: "প্রশ্ন", en: "Questions" },
+  time: { bn: "সময়", en: "Time" },
+  min: { bn: "মিনিট", en: "min" },
+  minutes: 20,
+  startNote: { bn: "শুরু করলেই ঘড়ি চলবে, পাতা বন্ধ করলেও থামবে না। ভুল উত্তরে নম্বর কাটে না।", en: "The clock starts when you do and keeps running if you close the page. Wrong answers cost nothing." },
+  start: { bn: "কুইজ শুরু করো", en: "Start the quiz" },
+  sample: { bn: "প্রোটোটাইপ: ৫টি নমুনা প্রশ্ন; আসল কুইজে থাকবে ৩০টি, নির্ধারিত সময়ে।", en: "Prototype: 5 sample questions; the real quiz has 30, at the set time." },
+  needStart: { bn: "জমা দিতে আগে কুইজ শুরু করো", en: "Start the quiz before you submit" },
+  question: { bn: "প্রশ্ন", en: "Question" },
+  timeLeft: { bn: "বাকি সময়", en: "Time left" },
+  prev: { bn: "আগের প্রশ্ন", en: "Previous" },
+  next: { bn: "পরের প্রশ্ন", en: "Next" },
+  map: { bn: "যে প্রশ্নে যেতে চাও, সেটায় চাপ দাও", en: "Jump to any question" },
+  answered: { bn: "উত্তর দেওয়া হয়েছে", en: "Answered" },
+  open: { bn: "উত্তর বাকি", en: "Not answered" },
+  unanswered: { bn: "{n}টি প্রশ্ন বাকি, তবু জমা দিতে পারো", en: "{n} unanswered; you can still submit" },
+  ready: { bn: "সব প্রশ্নের উত্তর দেওয়া হয়েছে", en: "All questions answered" },
+  timeUp: { bn: "সময় শেষ। যে উত্তর দিয়েছ, সেগুলোই জমা দাও।", en: "Time's up. Submit the answers you have." },
+  own: { bn: "আমি নিজে উত্তর দিয়েছি; ইন্টারনেট বা অন্যের সাহায্য নিইনি", en: "I answered on my own, without web search or help" },
+  submit: { bn: "উত্তর জমা দাও", en: "Submit answers" },
+  doneTitle: { bn: "উত্তর জমা হয়েছে!", en: "Answers submitted!" },
+  doneBody: { bn: "স্কোর জানা যাবে ফলাফল প্রকাশের দিনে। এসএমএসে জানিয়ে দেব।", en: "You'll see your score on results day. We'll text you." },
+  again: { bn: "আবার চেষ্টা (প্রোটোটাইপ)", en: "Try again (prototype)" },
+};
+
+/** Sample questions by subject; "all" covers subjects without a set of their own. */
+export const quizSets: Partial<Record<CatKey, { q: L; options: L[] }[]>> = {
+  sci: [
+    { q: { bn: "কোন গ্রহকে “লাল গ্রহ” বলা হয়?", en: "Which planet is called the Red Planet?" }, options: [{ bn: "শুক্র", en: "Venus" }, { bn: "মঙ্গল", en: "Mars" }, { bn: "বৃহস্পতি", en: "Jupiter" }, { bn: "বুধ", en: "Mercury" }] },
+    { q: { bn: "সমুদ্রপৃষ্ঠে পানি কত ডিগ্রি সেলসিয়াসে ফোটে?", en: "At sea level, water boils at what temperature?" }, options: [{ bn: "৫০°", en: "50°C" }, { bn: "৯০°", en: "90°C" }, { bn: "১০০°", en: "100°C" }, { bn: "১২০°", en: "120°C" }] },
+    { q: { bn: "সালোকসংশ্লেষণে গাছ বাতাস থেকে কোন গ্যাস নেয়?", en: "Which gas do plants take from the air in photosynthesis?" }, options: [{ bn: "অক্সিজেন", en: "Oxygen" }, { bn: "নাইট্রোজেন", en: "Nitrogen" }, { bn: "হাইড্রোজেন", en: "Hydrogen" }, { bn: "কার্বন ডাই-অক্সাইড", en: "Carbon dioxide" }] },
+    { q: { bn: "একজন পূর্ণবয়স্ক মানুষের শরীরে কয়টা হাড়?", en: "How many bones are in an adult human body?" }, options: [{ bn: "২০৬", en: "206" }, { bn: "১৫৬", en: "156" }, { bn: "৩০৬", en: "306" }, { bn: "১০৬", en: "106" }] },
+    { q: { bn: "কোন অঙ্গ সারা শরীরে রক্ত পাম্প করে?", en: "Which organ pumps blood around the body?" }, options: [{ bn: "ফুসফুস", en: "Lungs" }, { bn: "হৃৎপিণ্ড", en: "Heart" }, { bn: "যকৃৎ", en: "Liver" }, { bn: "বৃক্ক", en: "Kidney" }] },
+  ],
+  sports: [
+    { q: { bn: "ফুটবলে মাঠে এক দলের কয়জন খেলোয়াড় থাকে?", en: "How many players does a football team have on the field?" }, options: [{ bn: "৯", en: "9" }, { bn: "১০", en: "10" }, { bn: "১১", en: "11" }, { bn: "১২", en: "12" }] },
+    { q: { bn: "বাংলাদেশের জাতীয় খেলা কোনটি?", en: "What is the national sport of Bangladesh?" }, options: [{ bn: "ক্রিকেট", en: "Cricket" }, { bn: "কাবাডি", en: "Kabaddi" }, { bn: "ফুটবল", en: "Football" }, { bn: "হকি", en: "Hockey" }] },
+    { q: { bn: "ক্রিকেটে এক ওভারে কয়টা বৈধ বল?", en: "How many legal balls are in a cricket over?" }, options: [{ bn: "৬", en: "6" }, { bn: "৫", en: "5" }, { bn: "৮", en: "8" }, { bn: "১০", en: "10" }] },
+    { q: { bn: "বাংলাদেশ কোন সালে টেস্ট মর্যাদা পায়?", en: "In which year did Bangladesh get Test status?" }, options: [{ bn: "১৯৯৭", en: "1997" }, { bn: "১৯৯৯", en: "1999" }, { bn: "২০০০", en: "2000" }, { bn: "২০০৫", en: "2005" }] },
+    { q: { bn: "দাবার বোর্ডে মোট কয়টা ঘর?", en: "How many squares are on a chess board?" }, options: [{ bn: "৩৬", en: "36" }, { bn: "৪৯", en: "49" }, { bn: "৮১", en: "81" }, { bn: "৬৪", en: "64" }] },
+  ],
+  all: [
+    { q: { bn: "আন্তর্জাতিক মাতৃভাষা দিবস কবে?", en: "When is International Mother Language Day?" }, options: [{ bn: "২১ ফেব্রুয়ারি", en: "21 February" }, { bn: "২৬ মার্চ", en: "26 March" }, { bn: "১৬ ডিসেম্বর", en: "16 December" }, { bn: "১৪ এপ্রিল", en: "14 April" }] },
+    { q: { bn: "বাংলাদেশের জাতীয় ফুল কোনটি?", en: "What is the national flower of Bangladesh?" }, options: [{ bn: "গোলাপ", en: "Rose" }, { bn: "শাপলা", en: "Water lily" }, { bn: "বেলি", en: "Jasmine" }, { bn: "জবা", en: "Hibiscus" }] },
+    { q: { bn: "বাংলাদেশের জাতীয় সংগীত কার লেখা?", en: "Who wrote the national anthem of Bangladesh?" }, options: [{ bn: "কাজী নজরুল ইসলাম", en: "Kazi Nazrul Islam" }, { bn: "জসীমউদ্‌দীন", en: "Jasimuddin" }, { bn: "রবীন্দ্রনাথ ঠাকুর", en: "Rabindranath Tagore" }, { bn: "জীবনানন্দ দাশ", en: "Jibanananda Das" }] },
+    { q: { bn: "বাংলা বর্ণমালায় স্বরবর্ণ কয়টি?", en: "How many vowel letters are in the Bangla alphabet?" }, options: [{ bn: "৯", en: "9" }, { bn: "১০", en: "10" }, { bn: "১২", en: "12" }, { bn: "১১", en: "11" }] },
+    { q: { bn: "বাংলাদেশের জাতীয় পাখি কোনটি?", en: "What is the national bird of Bangladesh?" }, options: [{ bn: "দোয়েল", en: "Magpie robin" }, { bn: "ময়না", en: "Myna" }, { bn: "টিয়া", en: "Parrot" }, { bn: "শালিক", en: "Starling" }] },
   ],
 };

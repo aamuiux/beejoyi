@@ -1,7 +1,6 @@
 "use client";
 
 import { Accordion } from "@base-ui/react/accordion";
-import { Tabs } from "@base-ui/react/tabs";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ContestCard } from "@/components/home/contest-card";
@@ -390,9 +389,9 @@ function HowToSubmit({ c, join }: { c: Contest; join: React.ReactNode }) {
           <p className="font-medium text-ink-soft">{tr(cp.closed)}</p>
         ) : status === "upcoming" ? (
           <p className="font-medium text-ink-soft">{tr(cp.opensIn).replace("{n}", num(c.startsIn ?? 0, lang))}</p>
-        ) : c.format === "quiz" || c.format === "debate" ? (
+        ) : c.format === "debate" ? (
           <div className="max-w-sm">
-            <p className="mb-3 text-ink-soft">{tr(submitCopy.noUpload[c.format].body)}</p>
+            <p className="mb-3 text-ink-soft">{tr(submitCopy.noUpload.debate.body)}</p>
             {join}
           </div>
         ) : (
@@ -401,7 +400,7 @@ function HowToSubmit({ c, join }: { c: Contest; join: React.ReactNode }) {
               href={user ? form : `/login?next=${encodeURIComponent(form)}`}
               className="flex min-h-13 w-full items-center justify-center rounded-full bg-indigo px-10 text-lg font-semibold text-white hover:bg-indigo-ink sm:w-auto"
             >
-              {tr(cp.submitBtn)}
+              {tr(c.format === "quiz" ? cp.quizBtn : cp.submitBtn)}
             </Link>
             {!user && <p className="text-sm text-ink-soft">{tr(cp.loginFirst)}</p>}
           </div>
@@ -548,68 +547,62 @@ function Rubric({ guide }: { guide: (typeof formatGuides)[keyof typeof formatGui
 }
 
 /**
- * Multi-round journey: inquiry, then feedback and improvement, then the finale.
- * A stepper picks the round (it opens on the one running now); the panel shows everything
- * about that round: what to submit, the timeline, who moves on, learning resources and judges.
+ * Multi-round journey: inquiry, then feedback and improvement, then the finale, read top to bottom.
+ * A line joins the rounds; the one running now starts open and shows everything about it:
+ * what to submit, the timeline, who moves on, learning resources and judges.
  */
 function Rounds({ c }: { c: Contest }) {
   const { tr, lang } = useHome();
   const status = statusOf(c);
   const now = c.round!.now;
   const stateOf = (n: number) => (status === "ended" || n < now ? "done" : n === now && status === "open" ? "now" : "next");
-  const [value, setValue] = useState(String(Math.min(now, detail.rounds.length) - 1));
 
   return (
-    <Tabs.Root value={value} onValueChange={(v) => setValue(String(v))}>
-      <Tabs.List aria-label={tr(detail.sections.rounds)} className="relative grid grid-cols-3 gap-2">
-        {/* the track that joins the round markers */}
-        <span aria-hidden className="absolute top-5 right-[16.6%] left-[16.6%] h-1 rounded-full bg-line" />
-        <span
-          aria-hidden
-          className="absolute top-5 left-[16.6%] h-1 rounded-full bg-indigo transition-all"
-          style={{ width: `${(Math.min(status === "ended" ? 3 : now, 3) - 1) * 33.4}%` }}
-        />
-        {detail.rounds.map((r, i) => {
-          const state = stateOf(i + 1);
-          return (
-            <Tabs.Tab key={i} value={String(i)} className="group relative z-10 flex flex-col items-center gap-2 rounded-2xl px-1 pb-3 text-center outline-none">
-              <span
-                className={`grid size-11 place-items-center rounded-full font-display text-lg font-bold ring-4 ring-paper transition-transform group-data-[active]:scale-110 ${
-                  state === "next" ? "border-2 border-line bg-white text-ink-soft" : "bg-indigo text-white"
-                } group-data-[active]:shadow-[0_0_0_4px_rgba(101,99,241,0.25)]`}
-              >
-                {num(i + 1, lang)}
-              </span>
-              <span className="font-display leading-tight font-semibold group-data-[active]:text-indigo-ink">{tr(r.t)}</span>
-              <span
-                className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                  state === "now" ? "bg-honey text-ink" : state === "done" ? "bg-leaf/10 text-leaf-ink" : "bg-line text-ink-soft"
-                }`}
-              >
-                {tr(detail.roundState[state])}
-              </span>
-              <span aria-hidden className="absolute right-3 bottom-0 left-3 h-[3px] rounded-full bg-indigo opacity-0 group-data-[active]:opacity-100" />
-            </Tabs.Tab>
-          );
-        })}
-      </Tabs.List>
-
+    <Accordion.Root multiple defaultValue={[Math.min(now, detail.rounds.length) - 1]}>
       {detail.rounds.map((r, i) => {
         const info = roundInfo.list[i];
         const state = stateOf(i + 1);
         return (
-          <Tabs.Panel key={i} value={String(i)} className="mt-5 rounded-3xl border border-line bg-white p-5 sm:p-7">
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="mr-2 font-display text-2xl font-semibold">
-                {tr(roundInfo.round)} {num(i + 1, lang)}: {tr(r.t)}
-              </h3>
-              <span className="inline-flex items-center gap-1 rounded-full bg-indigo-wash px-2.5 py-0.5 text-sm font-semibold text-indigo-ink">
-                <FormatIcon format={c.format} className="size-3.5" />
-                {tr(formats[c.format].label)}
-              </span>
-              <span className="rounded-full bg-paper px-2.5 py-0.5 text-sm font-semibold text-ink-soft">{tr(roundInfo.judgedHow)}</span>
-            </div>
-            <p className="mt-2 max-w-[65ch] text-ink-soft">{tr(r.d)}</p>
+          <Accordion.Item key={i} value={i} className="relative pb-4 pl-12 last:pb-0 sm:pl-16">
+            {i < detail.rounds.length - 1 && <span aria-hidden className={`absolute top-14 bottom-0 left-[1.1rem] w-1 rounded-full sm:left-[1.35rem] ${state === "done" ? "bg-indigo" : "bg-line"}`} />}
+            <span
+              aria-hidden
+              className={`absolute top-3 left-0 grid size-10 place-items-center rounded-full font-display text-lg font-bold sm:size-12 ${
+                state === "next" ? "border-2 border-line bg-white text-ink-soft" : "bg-indigo text-white"
+              }`}
+            >
+              {state === "done" ? "✓" : num(i + 1, lang)}
+            </span>
+            <div className="rounded-3xl border border-line bg-white has-[[data-panel-open]]:border-indigo/40">
+              <Accordion.Header>
+                <Accordion.Trigger className="group flex min-h-16 w-full items-center gap-3 rounded-3xl px-4 py-3 text-left sm:px-6">
+                  <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1">
+                    <span className="font-display text-lg font-semibold sm:text-xl">
+                      {tr(roundInfo.round)} {num(i + 1, lang)}: {tr(r.t)}
+                    </span>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                        state === "now" ? "bg-honey text-ink" : state === "done" ? "bg-leaf/10 text-leaf-ink" : "bg-line text-ink-soft"
+                      }`}
+                    >
+                      {tr(detail.roundState[state])}
+                    </span>
+                  </span>
+                  <svg viewBox="0 0 24 24" className="size-5 shrink-0 text-indigo-ink group-data-[panel-open]:rotate-180" aria-hidden>
+                    <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </Accordion.Trigger>
+              </Accordion.Header>
+              <Accordion.Panel className="h-[var(--accordion-panel-height)] overflow-hidden transition-[height] duration-200 data-[ending-style]:h-0 data-[starting-style]:h-0">
+                <div className="border-t border-line px-4 py-5 sm:px-6">
+                  <p className="mb-3 flex flex-wrap gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-indigo-wash px-2.5 py-0.5 text-sm font-semibold text-indigo-ink">
+                      <FormatIcon format={c.format} className="size-3.5" />
+                      {tr(formats[c.format].label)}
+                    </span>
+                    <span className="rounded-full bg-paper px-2.5 py-0.5 text-sm font-semibold text-ink-soft">{tr(roundInfo.judgedHow)}</span>
+                  </p>
+            <p className="max-w-[65ch] text-ink-soft">{tr(r.d)}</p>
 
             <div className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_1fr]">
               <div className="space-y-5">
@@ -690,10 +683,13 @@ function Rounds({ c }: { c: Contest }) {
               </div>
             </div>
             <p className="mt-5 text-xs text-ink-soft">{tr(roundInfo.sample)}</p>
-          </Tabs.Panel>
+                </div>
+              </Accordion.Panel>
+            </div>
+          </Accordion.Item>
         );
       })}
-    </Tabs.Root>
+    </Accordion.Root>
   );
 }
 

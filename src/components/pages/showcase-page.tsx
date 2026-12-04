@@ -11,6 +11,7 @@ import { LockIcon } from "@/components/icons";
 import { ArtView, bgOf, Medal, WinnerCard } from "@/components/home/winner-card";
 import { ages, cats, formats, num, places, showcaseEntries, showcasePage as p, t, type AgeKey, type CatKey, type Format, type Place } from "@/lib/content";
 import { useHome } from "@/lib/home-state";
+import { ShareButton } from "@/components/share-button";
 
 type Entry = (typeof showcaseEntries)[number];
 
@@ -236,7 +237,7 @@ function Gallery({
         <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
           {results.map((e) => (
             <li key={e.id}>
-              <WinnerCard e={e} showScore />
+              <WinnerCard e={e} showScore share />
             </li>
           ))}
         </ul>
@@ -378,13 +379,16 @@ function FeaturedSlider() {
                   <blockquote className="mt-1 text-lg">{tr(p.notes[e.id])}</blockquote>
                 </figure>
               )}
+              <div className="mt-6 flex items-center gap-3">
               <Link
                 href={`/showcase/${e.id}`}
                 tabIndex={i === index ? 0 : -1}
-                className="mt-6 inline-flex min-h-12 items-center self-start rounded-full bg-indigo px-6 font-semibold text-white hover:bg-indigo-ink"
+                className="inline-flex min-h-12 items-center rounded-full bg-indigo px-6 font-semibold text-white hover:bg-indigo-ink"
               >
                 {tr(p.see)}
               </Link>
+                {i === index && <ShareButton compact path={`/showcase/${e.id}`} title={`${tr(e.name)} · ${tr(e.contest)}`} />}
+              </div>
             </div>
           </div>
         ))}
