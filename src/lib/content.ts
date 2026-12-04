@@ -2213,11 +2213,10 @@ export const accountMenu = {
   profile: { bn: "প্রোফাইল", en: "Profile" },
   signOut: { bn: "সাইন আউট", en: "Sign out" },
   guest: { bn: "বিজয়ী সদস্য", en: "Beejoyi member" },
-  /** One-word names for the phone menu, where five sit side by side */
+  /** One-word names for the phone menu, where the pages sit side by side */
   short: {
     activities: { bn: "অ্যাক্টিভিটি", en: "Activities" },
     submissions: { bn: "জমা", en: "Entries" },
-    studio: { bn: "স্টুডিও", en: "Studio" },
   },
 } as const;
 

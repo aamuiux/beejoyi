@@ -136,7 +136,7 @@ export function AccountMenu() {
 
 /**
  * Links between the signed-in pages, so each one is a tap away from the others.
- * All five fit on the screen: icons over short names on phones, one row with full names on wider screens.
+ * Studio is reached from the avatar menu. All four fit on the screen: icons over short names on phones, one row with full names on wider screens.
  */
 export function AccountNav() {
   const { tr, lang } = useHome();
@@ -146,10 +146,9 @@ export function AccountNav() {
     { href: "/me/activities", label: m.activities, short: m.short.activities, icon: "activities" },
     { href: "/me/submissions", label: m.submissions, short: m.short.submissions, icon: "submissions" },
     { href: "/me/invitations", label: m.invitations, short: m.invitations, icon: "invitations", badge: pending },
-    { href: "/studio", label: m.studio, short: m.short.studio, icon: "studio" },
   ];
   return (
-    <nav aria-label={tr(m.open)} className="grid grid-cols-5 gap-1 rounded-3xl bg-white p-1.5 ring-1 ring-line lg:flex">
+    <nav aria-label={tr(m.open)} className="grid grid-cols-4 gap-1 rounded-3xl bg-white p-1.5 ring-1 ring-line lg:flex">
       {items.map((it) => (
         <Link
           key={it.href}

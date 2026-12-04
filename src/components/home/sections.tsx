@@ -236,19 +236,20 @@ export function GamesSection() {
               {tr(t.games.all)}
             </Link>
           </div>
-          <ul className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
             {t.games.list.filter((g) => homeGames.includes(g.key)).map((g) => (
               <li key={g.key}>
-                <a href={`#play-${g.key}`} className="group flex h-full flex-col rounded-3xl border border-line bg-white p-4 hover:border-indigo">
-                  <div className="grid aspect-square place-items-center overflow-hidden rounded-2xl bg-paper p-3">
+                {/* Phones: one full-width card per game, art beside the words; wider screens: art on top */}
+                <a href={`#play-${g.key}`} className="group grid h-full grid-cols-[7rem_minmax(0,1fr)] content-start gap-x-4 rounded-3xl border border-line bg-white p-4 hover:border-indigo sm:flex sm:flex-col">
+                  <div className="row-span-3 grid aspect-square place-items-center self-start overflow-hidden rounded-2xl bg-paper p-2 sm:self-auto sm:p-3">
                     <div className="w-full">
                       <GameArt k={g.key} />
                     </div>
                   </div>
-                  <h3 className="mt-3 font-display text-lg font-semibold">{tr(g.name)}</h3>
+                  <h3 className="font-display text-lg font-semibold sm:mt-3">{tr(g.name)}</h3>
                   <p className="text-sm text-ink-soft">{tr(g.d)}</p>
                   <ModeChips k={g.key} />
-                  <span className="mt-3 inline-flex min-h-11 items-center justify-center rounded-full bg-honey font-semibold text-ink group-hover:bg-[#ffb800]">
+                  <span className="col-span-2 mt-3 inline-flex min-h-11 items-center justify-center rounded-full bg-honey font-semibold text-ink group-hover:bg-[#ffb800] sm:mt-auto">
                     {tr(t.games.play)}
                   </span>
                 </a>

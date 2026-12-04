@@ -2,6 +2,10 @@
 
 Last updated: 4 Dec 2026
 
+## Account menu and homepage games (4 Dec 2026)
+- Studio removed from the account menu on signed-in pages; it stays in the avatar menu.
+- Homepage game cards are full width on phones (art beside the words); tablet and desktop unchanged.
+
 ## Profile menus (4 Dec 2026)
 - Account menu: five equal items in one white bar (icons over short names on phones, full names on desktop), Profile first. Used on all signed-in pages.
 - Profile sections on phones: the same filled buttons as the desktop sidebar, two per row (founder preferred this over underlined tabs). No sideways scrolling.
