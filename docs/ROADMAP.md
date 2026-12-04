@@ -2,6 +2,10 @@
 
 Last updated: 4 Dec 2026
 
+## Join without "Who is joining?" (4 Dec 2026)
+- The profile picker is gone from the join dialog: the logged-in account joins. Free contests confirm at once, paid ones open payment, debates still register a team.
+- Nothing checks the entrant's age at join time any more.
+
 ## Winners, rounds, showcase share, quiz form (4 Dec 2026)
 - Contest winners are compact cards side by side (2 on phones, 3–4 on desktop) so a long list fits; the thinking behind the work folds open. Samples now include 4th, 5th and a special mention.
 - Rounds are three columns side by side (founder chose this over the vertical timeline); phones swipe sideways, starting on the running round.

@@ -837,12 +837,6 @@ export const formatGuides: Record<Format, SubjectGuide> = {
   },
 };
 
-export const childProfiles = [
-  { id: "k1", name: { bn: "আয়েশা", en: "Ayesha" }, age: "p1" as AgeKey, cls: { bn: "২য় শ্রেণি", en: "Class 2" } },
-  { id: "k2", name: { bn: "রাফি", en: "Rafi" }, age: "pre" as AgeKey, cls: { bn: "প্রি-স্কুল", en: "Preschool" } },
-  { id: "me", name: { bn: "আমি নিজে", en: "Myself" }, age: "ssc" as AgeKey, cls: { bn: "এইচএসসি", en: "HSC" } },
-];
-
 export const detail = {
   back: { bn: "সব কনটেস্ট", en: "All contests" },
   verified: { bn: "যাচাই করা আয়োজক", en: "Verified organiser" },
@@ -974,12 +968,7 @@ export const detail = {
     winners: { bn: "বিজয়ী দেখো", en: "See winners" },
   },
   join: {
-    title: { bn: "কে যোগ দিচ্ছে?", en: "Who is joining?" },
-    sample: { bn: "নমুনা প্রোফাইল", en: "Sample profiles" },
-    onlyFor: { bn: "শুধু এদের জন্য:", en: "Only for:" },
-    addChild: { bn: "নতুন সন্তান যোগ করো", en: "Add a child" },
     next: { bn: "পরের ধাপ", en: "Continue" },
-    confirm: { bn: "যোগ দেওয়া নিশ্চিত করো", en: "Confirm and join" },
     payTitle: { bn: "পেমেন্ট", en: "Payment" },
     payFor: { bn: "এন্ট্রি ফি", en: "Entry fee for" },
     pay: { bn: "দাও", en: "Pay" },
@@ -1940,7 +1929,7 @@ export const auth = {
 /** Join-and-pay: log in, pick who's joining, pay by bKash/Nagad Send Money, enter the TrxID, wait for approval. */
 export const joinFlow = {
   loginTitle: { bn: "আগে লগ ইন করো", en: "Log in first" },
-  loginBody: { bn: "কে যোগ দিচ্ছে আর কার নামে সার্টিফিকেট যাবে, তা মনে রাখতে অ্যাকাউন্ট লাগে।", en: "An account remembers who is joining and whose name goes on the certificate." },
+  loginBody: { bn: "তোমার জায়গা আর সার্টিফিকেট মনে রাখতে অ্যাকাউন্ট লাগে।", en: "An account keeps your place and your certificate." },
   method: { bn: "কোন মাধ্যমে পাঠাবে?", en: "How will you pay?" },
   how: [
     { bn: "{m} অ্যাপে “সেন্ড মানি” খোলো", en: "Open “Send Money” in the {m} app" },
@@ -1964,7 +1953,7 @@ export const joinFlow = {
   },
   status: { bn: "যাচাই চলছে", en: "Being verified" },
   rows: {
-    who: { bn: "কে যোগ দিচ্ছে", en: "Joining" },
+    who: { bn: "অংশগ্রহণকারী", en: "Participant" },
     contest: { bn: "কনটেস্ট", en: "Contest" },
     amount: { bn: "পরিমাণ", en: "Amount" },
     via: { bn: "মাধ্যম", en: "Paid with" },
