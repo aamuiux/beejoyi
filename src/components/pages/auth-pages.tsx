@@ -7,7 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { CheckIcon } from "@/components/icons";
 import { CertificateArt, JoinArt } from "@/components/home/step-art";
-import { ages, auth, num, t, type AgeKey } from "@/lib/content";
+import { auth, num, t } from "@/lib/content";
 import { useHome, type User } from "@/lib/home-state";
 import { Field } from "./form-bits";
 import { OrLine, PhoneOtp, SocialButtons } from "./phone-otp";
@@ -50,7 +50,7 @@ export function LoginPage() {
       <h1 className="display text-4xl font-bold sm:text-5xl">{tr(auth.login.title)}</h1>
       <p className="mt-2 text-lg text-ink-soft">{tr(auth.login.sub)}</p>
       <div className="mt-8">
-        <PhoneOtp idPrefix="login" submitLabel={tr(auth.login.submit)} onVerified={(phone) => done({ phone, role: "parent" })} />
+        <PhoneOtp idPrefix="login" submitLabel={tr(auth.login.submit)} onVerified={(phone) => done({ phone, role: "student" })} />
       </div>
       <div className="mt-6 space-y-6">
         <OrLine />
@@ -66,8 +66,8 @@ export function LoginPage() {
   );
 }
 
-type Role = "parent" | "student" | "org";
-const ROLES: Role[] = ["parent", "student", "org"];
+type Role = "student" | "org";
+const ROLES: Role[] = ["student", "org"];
 
 export function SignupPage() {
   const { tr, lang, signIn } = useHome();
@@ -76,17 +76,14 @@ export function SignupPage() {
   const as = sp.get("as") as Role;
   const s = auth.signup;
 
-  const [role, setRole] = useState<Role>(ROLES.includes(as) ? as : "parent");
-  const [step, setStep] = useState<"who" | "details" | "child" | "done">(ROLES.includes(as) ? "details" : "who");
+  const [role, setRole] = useState<Role>(ROLES.includes(as) ? as : "student");
+  const [step, setStep] = useState<"who" | "details" | "done">(ROLES.includes(as) ? "details" : "who");
   const [name, setName] = useState("");
   const [nameTried, setNameTried] = useState(false);
-  const [child, setChild] = useState({ name: "", age: "pre" as AgeKey });
-  const [childTried, setChildTried] = useState(false);
 
-  // Parents add a child, so they have one more step
-  const total = role === "parent" ? 3 : 2;
-  const index = step === "who" ? 1 : step === "details" ? 2 : 3;
-  const nameLabel = role === "org" ? s.orgName : role === "parent" ? s.parentName : s.name;
+  const total = 2;
+  const index = step === "who" ? 1 : 2;
+  const nameLabel = role === "org" ? s.orgName : s.name;
 
   return (
     <AuthShell
@@ -157,7 +154,7 @@ export function SignupPage() {
           <div className="mt-6">
             <PhoneOtp
               idPrefix="signup"
-              submitLabel={role === "parent" ? tr(s.next) : tr(s.finish)}
+              submitLabel={tr(s.finish)}
               canSend={() => {
                 setNameTried(true);
                 if (!name.trim()) {
@@ -177,8 +174,8 @@ export function SignupPage() {
                 />
               }
               onVerified={(phone) => {
-                signIn({ phone, role: role === "student" ? "student" : "parent", name: name.trim() });
-                setStep(role === "parent" ? "child" : "done");
+                signIn({ phone, role: "student", name: name.trim() });
+                setStep("done");
               }}
             />
           </div>
@@ -186,8 +183,8 @@ export function SignupPage() {
             <OrLine />
             <SocialButtons
               onSignIn={(pr) => {
-                signIn({ phone: "01700000000", role: role === "student" ? "student" : "parent", name: name.trim() || (pr === "google" ? "Google" : "Facebook") });
-                setStep(role === "parent" ? "child" : "done");
+                signIn({ phone: "01700000000", role: "student", name: name.trim() || (pr === "google" ? "Google" : "Facebook") });
+                setStep("done");
               }}
             />
           </div>
@@ -198,52 +195,6 @@ export function SignupPage() {
             </button>
           )}
         </>
-      )}
-
-      {step === "child" && (
-        <form
-          noValidate
-          onSubmit={(e) => {
-            e.preventDefault();
-            setChildTried(true);
-            if (!child.name.trim()) return document.getElementById("child-name")?.focus();
-            setStep("done");
-          }}
-        >
-          <h1 className="display mt-1 text-4xl font-bold">{tr(s.childTitle)}</h1>
-          <p className="mt-2 text-ink-soft">{tr(s.childSub)}</p>
-          <div className="mt-6 space-y-5">
-            <Field
-              id="child-name"
-              label={tr(s.childName)}
-              value={child.name}
-              onChange={(v) => setChild((c) => ({ ...c, name: v }))}
-              error={childTried && !child.name.trim() ? tr(s.errChild) : undefined}
-            />
-            <fieldset>
-              <legend className="font-semibold">{tr(s.childClass)}</legend>
-              <RadioGroup value={child.age} onValueChange={(v) => setChild((c) => ({ ...c, age: v as AgeKey }))} className="mt-2 grid grid-cols-2 gap-2">
-                {ages.map((a) => (
-                  <label
-                    key={a.key}
-                    className="flex min-h-12 cursor-pointer items-center justify-center rounded-xl border-2 border-line bg-white px-3 text-center font-medium has-[[data-checked]]:border-indigo has-[[data-checked]]:bg-indigo-wash has-[[data-checked]]:text-indigo-ink"
-                  >
-                    <Radio.Root value={a.key} className="sr-only">
-                      <Radio.Indicator />
-                    </Radio.Root>
-                    {tr(a.label)}
-                  </label>
-                ))}
-              </RadioGroup>
-            </fieldset>
-          </div>
-          <button type="submit" className="mt-6 min-h-13 w-full rounded-full bg-indigo text-lg font-semibold text-white hover:bg-indigo-ink">
-            {tr(s.finish)}
-          </button>
-          <button type="button" onClick={() => setStep("done")} className="mt-2 min-h-11 w-full font-semibold text-ink-soft hover:text-ink">
-            {tr(s.skip)}
-          </button>
-        </form>
       )}
 
       {step === "done" && (

@@ -148,7 +148,7 @@ export function JoinDialog({
                 submitLabel={tr(detail.join.next)}
                 onVerified={(phone) => {
                   setLoggedHere(true);
-                  signIn({ phone, role: "parent" });
+                  signIn({ phone, role: "student" });
                 }}
               />
             </div>

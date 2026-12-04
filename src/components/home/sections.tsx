@@ -336,7 +336,7 @@ export function ParentsSection() {
           <p className="mt-4 max-w-md text-xl text-ink/80">{tr(t.parents.sub)}</p>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link href="/signup?as=parent" className="inline-flex min-h-13 items-center rounded-full bg-leaf-ink px-7 text-lg font-semibold text-white hover:bg-[#10543a]">
+            <Link href="/signup" className="inline-flex min-h-13 items-center rounded-full bg-leaf-ink px-7 text-lg font-semibold text-white hover:bg-[#10543a]">
               {tr(t.parents.cta)}
             </Link>
             <a href="#faq" className="min-h-11 content-center font-semibold text-leaf-ink underline underline-offset-4">
@@ -393,9 +393,14 @@ export function B2BBand() {
                 </li>
               ))}
             </ul>
-            <Link href="/pricing?for=institutions" className="mt-8 inline-flex min-h-12 items-center rounded-full bg-indigo px-6 font-semibold text-white hover:bg-indigo-ink">
-              {tr(t.b2b.inst.cta)}
-            </Link>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link href="/pricing?for=institutions" className="inline-flex min-h-12 items-center rounded-full bg-indigo px-6 font-semibold text-white hover:bg-indigo-ink">
+                {tr(t.b2b.inst.cta)}
+              </Link>
+              <Link href="/education" className="inline-flex min-h-12 items-center font-semibold text-indigo-ink underline underline-offset-4">
+                {tr(t.b2b.inst.more)}
+              </Link>
+            </div>
           </div>
 
           <div className="rounded-3xl border border-white/20 p-7 sm:p-9">
@@ -408,9 +413,14 @@ export function B2BBand() {
                 </li>
               ))}
             </ul>
-            <Link href="/partners" className="mt-8 inline-flex min-h-12 items-center rounded-full bg-honey px-6 font-semibold text-ink hover:bg-[#ffb800]">
-              {tr(t.b2b.brand.cta)}
-            </Link>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link href="/partners" className="inline-flex min-h-12 items-center rounded-full bg-honey px-6 font-semibold text-ink hover:bg-[#ffb800]">
+                {tr(t.b2b.brand.cta)}
+              </Link>
+              <Link href="/brands" className="inline-flex min-h-12 items-center font-semibold text-white underline underline-offset-4">
+                {tr(t.b2b.brand.more)}
+              </Link>
+            </div>
           </div>
         </div>
       </div>
@@ -538,9 +548,9 @@ export function SiteFooter() {
             <ul className="mt-2 space-y-1 sm:mt-3">
               {c.links.map((l, j) => (
                 <li key={j}>
-                  <a href="#" className="block py-1 text-sm leading-snug text-ink-soft hover:text-ink sm:text-base">
+                  <Link href={"href" in l ? l.href : "#"} className="block py-1 text-sm leading-snug text-ink-soft hover:text-ink sm:text-base">
                     {tr(l)}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

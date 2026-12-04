@@ -9,7 +9,7 @@ Beejoyi (বিজয়ী) is Bangladesh's contest platform for students from 
 ## Locked decisions (from the founder; don't re-ask)
 - **Homepage serves students and parents first**; B2B and investors get one dark band plus their own pages.
 - **Bangla by default**, one-tap English toggle. Every string lives in `src/lib/content.ts` as `{ bn, en }`. Bangla numerals in BN mode (`num()`), and Bangla uses "।" not ".".
-- **Young children:** a parent account with child profiles. Teens (class 6 to HSC) have their own accounts.
+- **Young children:** a parent account with child profiles. Teens (class 6 to HSC) have their own accounts. Login and register have no parent option (founder, 4 Dec 2026): sign-up offers student or institution only.
 - **Audience stops at HSC:** no university age group or university-only contests (founder decision).
 - **Fees:** mixed free and paid; bKash, Nagad or card.
 - **Games:** casual, no sign-up, weekly leaderboard.

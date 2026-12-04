@@ -26,7 +26,7 @@ type HomeState = {
 
 export type HomeTab = "all" | "open" | "upcoming";
 
-export type User = { phone: string; role: "parent" | "student"; name?: string };
+export type User = { phone: string; role: "student"; name?: string };
 
 const Ctx = createContext<HomeState | null>(null);
 

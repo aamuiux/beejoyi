@@ -2,6 +2,13 @@
 
 Last updated: 4 Dec 2026
 
+## Brands, education, 404, simpler sign-up (4 Dec 2026)
+- `/brands` and `/education` follow the live site's pages section by section, in the new design, bilingual. Contest cards, 1,000s of UGC, 92% sentiment, dashboard bars and "500+ institutions" are samples.
+- Changed from the live copy: "universities" dropped (audience stops at HSC), "voting or judging-based events" is now "judged events", the unfinished "Guess Price" line is now "ask about launch discounts".
+- Linked from the footer and the homepage institutions band.
+- Branded 404 page (`app/not-found.tsx`): drawn art, contest search, home button, quick links.
+- Register: parent role and child-profile step removed; student or institution only. Child profiles still appear in the join dialog and pricing copy.
+
 ## Contest details write-up (4 Dec 2026)
 - The Details section is now one tinted "About this contest" card: opening lines, then headed blocks (registration, guidelines, submission, prizes, schedule, venue), folded behind Read more.
 - Text is built from each contest's data (`contestAbout`); c1 also shows sample special attractions and media coverage. Organisers will write their own in the Studio.

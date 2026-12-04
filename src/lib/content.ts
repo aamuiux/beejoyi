@@ -633,6 +633,7 @@ export const t = {
       en: "No more paper forms, Google Forms and spreadsheets. Registration to certificates, all in one dashboard.",
     },
     inst: {
+      more: { bn: "শিক্ষাপ্রতিষ্ঠানের জন্য", en: "For education" },
       t: { bn: "স্কুল, ক্লাব ও শিক্ষকদের জন্য", en: "For schools, clubs and teachers" },
       points: [
         { bn: "তৈরি ৩-রাউন্ড টেমপ্লেট আর ১–৭ রুব্রিক লাইব্রেরি", en: "Ready 3-round templates and a 1–7 rubric library" },
@@ -643,6 +644,7 @@ export const t = {
       cta: { bn: "প্রতিষ্ঠানের জন্য দেখুন", en: "See plans for institutions" },
     },
     brand: {
+      more: { bn: "ব্র্যান্ডের জন্য", en: "For brands" },
       t: { bn: "ব্র্যান্ড ও সিএসআর-এর জন্য", en: "For brands and CSR teams" },
       points: [
         { bn: "সারা দেশের যাচাই করা শিক্ষার্থীদের কাছে পৌঁছান", en: "Reach verified students across Bangladesh" },
@@ -671,8 +673,8 @@ export const t = {
   footer: {
     tag: { bn: "বাংলাদেশের শিক্ষার্থীদের কনটেস্ট প্ল্যাটফর্ম", en: "The contest platform for students in Bangladesh" },
     cols: [
-      { t: { bn: "শিক্ষার্থী", en: "Students" }, links: [{ bn: "কনটেস্ট", en: "Contests" }, { bn: "গেম", en: "Games" }, { bn: "শোকেস", en: "Showcase" }] },
-      { t: { bn: "প্রতিষ্ঠান", en: "Organisations" }, links: [{ bn: "প্রতিষ্ঠানের জন্য", en: "For institutions" }, { bn: "পার্টনার হোন", en: "Become a partner" }, { bn: "মূল্য", en: "Pricing" }, { bn: "ইমপ্যাক্ট ও বিনিয়োগকারী", en: "Impact & investors" }] },
+      { t: { bn: "শিক্ষার্থী", en: "Students" }, links: [{ bn: "কনটেস্ট", en: "Contests", href: "/contests" }, { bn: "গেম", en: "Games", href: "/games" }, { bn: "শোকেস", en: "Showcase", href: "/showcase" }] },
+      { t: { bn: "প্রতিষ্ঠান", en: "Organisations" }, links: [{ bn: "প্রতিষ্ঠানের জন্য", en: "For institutions", href: "/education" }, { bn: "ব্র্যান্ডের জন্য", en: "For brands", href: "/brands" }, { bn: "পার্টনার হোন", en: "Become a partner", href: "/partners" }, { bn: "মূল্য", en: "Pricing", href: "/pricing" }, { bn: "ইমপ্যাক্ট ও বিনিয়োগকারী", en: "Impact & investors" }] },
       { t: { bn: "বিজয়ী", en: "Beejoyi" }, links: [{ bn: "আমাদের সম্পর্কে", en: "About us" }, { bn: "শপ", en: "Shop" }, { bn: "প্রশ্নোত্তর", en: "FAQ" }, { bn: "যোগাযোগ", en: "Contact" }] },
     ],
     legal: { bn: "© ২০২৬ বিজয়ী ফাউন্ডেশন", en: "© 2026 Beejoyi Foundation" },
@@ -1905,21 +1907,13 @@ export const auth = {
     sub: { bn: "দুই মিনিট লাগবে। বাকি তথ্য পরে দিলেও চলবে।", en: "Takes two minutes. Everything else can wait." },
     whoTitle: { bn: "অ্যাকাউন্টটা কার জন্য?", en: "Who is this account for?" },
     roles: {
-      parent: { t: { bn: "আমি অভিভাবক", en: "I'm a parent" }, d: { bn: "প্রি-স্কুল থেকে ৫ম শ্রেণি: সন্তানের প্রোফাইল আপনি চালাবেন।", en: "Preschool to Class 5: you manage your child's profile." } },
-      student: { t: { bn: "আমি শিক্ষার্থী", en: "I'm a student" }, d: { bn: "৬ষ্ঠ শ্রেণি থেকে এইচএসসি: নিজের অ্যাকাউন্ট।", en: "Class 6 to HSC: your own account." } },
+      student: { t: { bn: "আমি শিক্ষার্থী", en: "I'm a student" }, d: { bn: "কনটেস্টে যোগ দাও, গেম খেলো, সার্টিফিকেট জমাও।", en: "Join contests, play games and collect certificates." } },
       org: { t: { bn: "আমরা প্রতিষ্ঠান", en: "We're an institution" }, d: { bn: "স্কুল, ক্লাব বা ব্র্যান্ড: কনটেস্ট আয়োজন করুন।", en: "School, club or brand: host contests." } },
     },
     name: { bn: "তোমার নাম", en: "Your name" },
-    parentName: { bn: "আপনার নাম", en: "Your name" },
     orgName: { bn: "প্রতিষ্ঠানের নাম", en: "Institution name" },
     errName: { bn: "নামটা লেখো।", en: "Please enter a name." },
     next: { bn: "পরের ধাপ", en: "Next" },
-    childTitle: { bn: "প্রথম সন্তানের প্রোফাইল", en: "Your first child's profile" },
-    childSub: { bn: "পরে আরও সন্তান যোগ করা যাবে।", en: "You can add more children later." },
-    childName: { bn: "সন্তানের নাম", en: "Child's name" },
-    childClass: { bn: "শ্রেণি", en: "Class" },
-    errChild: { bn: "সন্তানের নাম লিখুন।", en: "Please enter your child's name." },
-    skip: { bn: "পরে যোগ করব", en: "Add later" },
     finish: { bn: "অ্যাকাউন্ট খোলো", en: "Create account" },
     doneTitle: { bn: "অ্যাকাউন্ট তৈরি!", en: "You're all set!" },
     doneBody: { bn: "এবার প্রথম কনটেস্টটা খুঁজে নাও।", en: "Now find your first contest." },
@@ -1932,7 +1926,6 @@ export const auth = {
       { bn: "সব গেম আর সাপ্তাহিক লিডারবোর্ড", en: "All games and the weekly leaderboard" },
       { bn: "ফ্রি কনটেস্টে এক ট্যাপে যোগ", en: "Join free contests in one tap" },
       { bn: "সার্টিফিকেট আর স্কোরকার্ড এক জায়গায়", en: "Certificates and scorecards in one place" },
-      { bn: "একাধিক সন্তানের প্রোফাইল", en: "Profiles for several children" },
     ],
     step: { bn: "ধাপ", en: "Step" },
   },
@@ -2695,3 +2688,226 @@ export const testimonialsSection = {
   next: { bn: "পরের মন্তব্য", en: "Next quote" },
   goTo: { bn: "মন্তব্য {n}", en: "Quote {n}" },
 } as const;
+
+/* ---------- For brands, for education, and the 404 page (4 Dec 2026) ---------- */
+export const brandsPage = {
+  title: { before: { bn: "সীমানা", en: "Connect" }, accent: { bn: "পেরিয়ে", en: "Beyond" }, after: { bn: "যুক্ত হোন", en: "Boundaries" } },
+  sub: { bn: "কৃত্রিম হইচই বাদ দিন। বিজয়ী আপনাকে যুক্ত করে আসল মানুষ, আসল মুহূর্ত আর আসল অংশগ্রহণের সাথে।", en: "Cut through the artificial chaos. Beejoyi connects you with real people, real moments and real engagement." },
+  explore: { bn: "কনটেস্ট দেখুন", en: "Explore activities" },
+  launch: { bn: "কনটেস্ট চালু করুন", en: "Launch an activity" },
+  artAlt: { bn: "একটা ব্র্যান্ডকে ঘিরে ছবি, ভিডিও, অডিও, কুইজ আর বিতর্কের অংশগ্রহণকারীরা", en: "Photo, video, audio, quiz and debate entrants gathered around one brand" },
+  yourBrand: { bn: "আপনার ব্র্যান্ড", en: "Your brand" },
+  now: { title: { bn: "আসল সুযোগ, এখনই", en: "Real opportunities, right now" }, sub: { bn: "প্রতিভা দেখানোর নতুন সুযোগগুলো দেখুন।", en: "Discover the latest opportunities to show your talent." }, all: { bn: "সব কনটেস্ট", en: "All contests" } },
+  engine: {
+    title: { bn: "বড় পরিসরের জন্য বানানো অংশগ্রহণের ইঞ্জিন", en: "An engagement engine built for scale" },
+    body: { bn: "শুধু দেখে যাওয়া দর্শককে বানান সক্রিয় অংশগ্রহণকারী। বিজয়ী গোছানো কনটেস্ট আর প্রাণবন্ত কমিউনিটি একসাথে দেয়, যাতে ব্র্যান্ড সহজে খেলার ছলে সত্যিকারের সংযোগ গড়তে পারে।", en: "Turn passive reach into active participation. Beejoyi combines structured contests with a lively community, so brands can make engagement playful and build real connection." },
+    from: { bn: "নিষ্ক্রিয় দর্শক", en: "Passive reach" },
+    to: { bn: "সক্রিয় অংশগ্রহণ", en: "Active engagement" },
+    stat: { bn: "হাজারো", en: "1,000s" },
+    statLabel: { bn: "অংশগ্রহণকারীর বানানো কনটেন্ট (নমুনা)", en: "of user-made content (sample)" },
+    points: [
+      { t: { bn: "গোছানো পরিচালনা", en: "Structured governance" }, d: { bn: "শুধু আসল মানুষ। প্রতিটি কনটেস্ট যাচাই করা, যাতে প্রতিযোগীরা পায় ন্যায্য সুযোগ আর ব্র্যান্ড পায় খাঁটি তথ্য।", en: "Real people only. Every activity is vetted, for fair play for creators and honest data for brands." } },
+      { t: { bn: "দ্রুত প্রসার", en: "Room to grow" }, d: { bn: "পাড়ার কমিউনিটি থেকে দেশজুড়ে, একই আয়োজন সহজে বড় করুন।", en: "Scale an activity smoothly from a local community to a global audience." } },
+    ],
+  },
+  friction: {
+    title: { bn: "প্রচলিত প্রচারে যেখানে আটকায়", en: "The friction in traditional engagement" },
+    sub: { bn: "প্রচলিত প্ল্যাটফর্ম মানুষের চেয়ে অ্যালগরিদমকে আগে রাখে। ব্র্যান্ড পায় ফাঁপা সাড়া, আর প্রতিভার পরিশ্রম থাকে অদেখা।", en: "Traditional platforms put algorithms before people, leaving brands with hollow engagement and talent with unseen effort." },
+    items: [
+      { t: { bn: "ওপর-ওপর হিসাব", en: "Superficial metrics" }, d: { bn: "যে “ভিউ” কোনো সাড়া দেয় না, তার জন্যই টাকা দিচ্ছেন। বট আর ভুয়া লাইকের ভিড়ে আসল সংযোগ চাপা পড়ে।", en: "You pay for views that never talk back. In a sea of bots and fake likes, real connection gets buried." } },
+      { t: { bn: "যাচাইয়ের ঝামেলা", en: "The vetting vacuum" }, d: { bn: "হাতে হাতে প্রতিভা খোঁজা দুঃস্বপ্ন। আসল মেধা উদ্‌যাপনের বদলে সময় যায় ভিড় ছাঁকতে।", en: "Finding talent by hand is a nightmare. You filter noise instead of celebrating brilliance." } },
+      { t: { bn: "চোখে না পড়া", en: "The visibility gap" }, d: { bn: "ছড়ানো সোশ্যাল চ্যানেলে আয়োজন হারিয়ে যায়। নিজস্ব জায়গা না থাকলে ব্র্যান্ডের উদ্যোগ ফিডে তলিয়ে যায়।", en: "Scattered social channels bury your activity. Without a home for it, your initiative gets lost in the feed." } },
+    ],
+  },
+  solution: {
+    title: { bn: "প্রভাবের জন্য বানানো, চালানো সহজ", en: "Engineered for impact, managed with ease" },
+    items: [
+      { t: { bn: "সব এক জায়গায়", en: "One ecosystem" }, d: { bn: "আলাদা আলাদা ফিডের পেছনে ছুটতে হবে না। যোগদান থেকে চূড়ান্ত বাছাই, সব ধাপ চলে একটাই নিরাপদ জায়গা থেকে।", en: "Stop chasing engagement across separate feeds. Run every step, from entry to final selection, through one secure gateway." } },
+      { t: { bn: "যাচাইয়ের তৈরি কাঠামো", en: "A vetting framework" }, d: { bn: "হাতের কাজের জট কাটান। জমা নেওয়ার নিয়ম এক রকম থাকে, যোগ্যতা যাচাই হয় নিজে থেকে, বিচার হয় দ্রুত।", en: "Remove manual bottlenecks. Submissions follow one standard and eligibility is checked automatically, so review is quick." } },
+      { t: { bn: "খাঁটি বিশ্লেষণ", en: "Honest analytics" }, d: { bn: "ফাঁপা ক্লিক নয়, গভীর সংযোগ। যাচাই করা পারফরম্যান্স, অংশগ্রহণকারীদের বানানো কনটেন্ট আর কমিউনিটিতে প্রভাব দেখুন সরাসরি।", en: "Trade empty clicks for real connection. Follow audited performance, user-made content and community impact as it happens." } },
+    ],
+  },
+  how: {
+    title: { bn: "যেভাবে কাজ করে", en: "How it works" },
+    sub: { bn: "সৃজনশীল মানুষ আর ব্র্যান্ড, দুই পক্ষের জন্যই সহজ পথ।", en: "A smooth journey for every creative person and brand." },
+    sides: [
+      {
+        t: { bn: "অংশগ্রহণকারীদের জন্য", en: "For participants" },
+        steps: [
+          { t: { bn: "সুযোগ খুঁজুন", en: "Explore challenges" }, d: { bn: "নিজের দক্ষতার সাথে মেলে এমন যাচাই করা কনটেস্ট বেছে নিন, ছবি আঁকা থেকে নেতৃত্বের চ্যালেঞ্জ পর্যন্ত।", en: "Find vetted activities that fit your skills, from creative arts to leadership simulations." } },
+          { t: { bn: "মঞ্চে আসুন", en: "Enter the spotlight" }, d: { bn: "গোছানো ও নিরাপদ পোর্টালে কাজ জমা দিন, যেখানে ব্র্যান্ড আর প্রতিষ্ঠান সরাসরি প্রতিভা দেখে।", en: "Upload your work through a secure portal built to show talent to brands and institutions." } },
+          { t: { bn: "স্বীকৃতি অর্জন করুন", en: "Earn recognition" }, d: { bn: "পুরস্কার জিতুন, পরিচিতি পান আর গড়ে তুলুন যাচাই করা পোর্টফোলিও।", en: "Win prizes, get noticed and build a verified portfolio that stands out." } },
+        ],
+      },
+      {
+        t: { bn: "প্রতিষ্ঠানের জন্য", en: "For organisations" },
+        steps: [
+          { t: { bn: "নিজের কনটেস্ট সাজান", en: "Set up your activity" }, d: { bn: "লক্ষ্য, সময়সূচি আর নিয়ম সহজেই ঠিক করুন অ্যাক্টিভিটি বিল্ডারে।", en: "Set goals, timeline and rules easily with the activity builder." } },
+          { t: { bn: "ছড়িয়ে দিন ও দেখাশোনা করুন", en: "Amplify and moderate" }, d: { bn: "অংশগ্রহণকারীদের কনটেন্ট বাড়ান, আর এক অ্যাডমিন পোর্টাল থেকে জমা বাছাই করুন।", en: "Drive user-made content and filter submissions in one admin portal." } },
+          { t: { bn: "ফলাফল মাপুন", en: "Measure the return" }, d: { bn: "অংশগ্রহণের তথ্য সরাসরি দেখুন, দর্শক যাচাই করুন আর রিপোর্ট নামিয়ে নিন।", en: "Track engagement live, audit audience numbers and export full reports." } },
+        ],
+      },
+    ],
+  },
+  value: {
+    title: { bn: "ব্যবসার আসল লাভ", en: "Unlocking real business value" },
+    sub: { bn: "হইচইয়ের বাইরে বিজয়ী দেয় মাপা যায় এমন উন্নতি, যা অংশগ্রহণের ধরনই বদলে দেয়।", en: "Beyond the buzz, Beejoyi delivers measurable improvements that change how people engage." },
+    items: [
+      { t: { bn: "মাপা যায় এমন ব্র্যান্ড মূল্য", en: "Quantifiable brand value" }, d: { bn: "যাচাই করা হিসাব দেখায় কমিউনিটিতে বিনিয়োগের ফল।", en: "Audited metrics show the return on your community investment." } },
+      { t: { bn: "কম প্রশাসনিক খাটুনি", en: "Less admin work" }, d: { bn: "যাচাই, যোগদান, যোগ্যতা আর জমা সাজানো চলে নিজে থেকে।", en: "Vetting, enrollment, eligibility and sorting run automatically." } },
+      { t: { bn: "গ্রাহকের সাথে গভীর সংযোগ", en: "Deeper connection" }, d: { bn: "ফাঁকা ক্লিকের বদলে সক্রিয় অংশগ্রহণ, যা নতুন প্রজন্মের কাছে ব্র্যান্ডের প্রতি টান বাড়ায়।", en: "Active participation instead of empty clicks, building lasting loyalty with a Gen Z audience." } },
+    ],
+    stat: 92,
+    statLabel: { bn: "ব্র্যান্ড নিয়ে ইতিবাচক ধারণা", en: "Positive impact on brand sentiment" },
+    statNote: { bn: "নমুনা হিসাব, যাচাই করা সংখ্যা এলে বদলাবে", en: "Sample figure, to be replaced with verified data" },
+  },
+  cta: {
+    title: { bn: "প্রচারের ধরন বদলাতে প্রস্তুত?", en: "Ready to transform your marketing?" },
+    sub: { bn: "প্রথম কনটেস্টটা ফ্রিতে চালান, আর শুরুর ছাড় সম্পর্কে জেনে নিন।", en: "Claim your first activity free and ask about launch discounts." },
+    contact: { bn: "যোগাযোগ করুন", en: "Contact us" },
+  },
+};
+
+export const educationPage = {
+  title: { before: { bn: "সহশিক্ষা কার্যক্রম চালান", en: "Run co-curricular and" }, accent: { bn: "একদম সহজে", en: "extra-curricular activities with ease" } },
+  sub: { bn: "আধুনিক স্কুল আর কলেজের জন্য ঝামেলাহীন, খেলার ছলে সাজানো অ্যাক্টিভিটি প্ল্যাটফর্ম। শুরুর প্যাক চিরদিন ফ্রি।", en: "The zero-effort, playful activity platform for modern schools and colleges. The starter pack is free forever." },
+  start: { bn: "ফ্রিতে প্রথম কনটেস্ট শুরু করুন", en: "Start an activity free" },
+  assurances: [
+    { bn: "কার্ড লাগবে না", en: "No card needed" },
+    { bn: "২ মিনিটে সেট আপ", en: "Set up in 2 minutes" },
+  ],
+  what: {
+    title: { bn: "বিজয়ী কী?", en: "What is Beejoyi?" },
+    body: [
+      { bn: "বিজয়ী প্রতিযোগিতার মাধ্যমে শেখার একটা কেন্দ্র, যা প্রথাগত পড়াশোনাকে বানায় অংশ নেওয়ার মতো আনন্দের অভিজ্ঞতা।", en: "Beejoyi is a competitive learning and activity hub that turns traditional education into an engaging, playful experience." },
+      { bn: "রোজকার ছোট ক্লাস কুইজ থেকে পুরো প্রতিষ্ঠানের প্রতিভা অন্বেষণ, যা খুঁজে আনে আগামীর নেতা: বড় হওয়ার কাঠামোটা আমরা দিই।", en: "From quick classroom quizzes that spark daily interest to school-wide talent hunts that find tomorrow's leaders, we provide the structure for growth." },
+      { bn: "খেলার উত্তেজনার সাথে শিক্ষাবিজ্ঞানের যত্ন মেলাই, যাতে প্রত্যেক শিক্ষার্থী অংশ নেওয়ার কারণ পায় আর প্রত্যেক শিক্ষক পান পথ দেখানোর তথ্য।", en: "We join the thrill of games with sound teaching, so every student finds a reason to take part and every teacher the insight to guide them." },
+    ],
+    more: { bn: "পদ্ধতিটা দেখুন", en: "See the method" },
+  },
+  people: {
+    title: { bn: "সবার কথা ভেবে বানানো", en: "Designed for the whole ecosystem" },
+    sub: { bn: "শিক্ষাযাত্রার প্রত্যেকের জন্য বুদ্ধিমান টুল।", en: "Smart tools for everyone in the learning journey." },
+    items: [
+      { t: { bn: "প্রতিষ্ঠান", en: "Institutions" }, d: { bn: "শিক্ষার্থীদের প্রতিভা আর অগ্রগতির যাচাই করা, হালনাগাদ রেকর্ড। ছড়ানো স্প্রেডশিট বা আলগা সার্টিফিকেট নয়, কে কোথায় ভালো করছে তার জীবন্ত পোর্টফোলিও।", en: "A verified, current record of student talent and growth. No scattered spreadsheets or one-off certificates, just a living portfolio of who is excelling and where." }, cta: { bn: "প্ল্যান দেখুন", en: "See plans" }, href: "/pricing?for=institutions" },
+      { t: { bn: "শিক্ষক", en: "Teachers" }, d: { bn: "যেকোনো পাঠ, ক্লাব বা সহশিক্ষা আয়োজনকে কয়েক মিনিটে বানান আকর্ষণীয় অ্যাক্টিভিটি। বাড়তি কাগজপত্র ছাড়াই অংশগ্রহণ আর অগ্রগতি দেখুন।", en: "Turn any lesson, club or activity into an engaging event in minutes. Track participation and progress without extra paperwork." }, cta: { bn: "স্টুডিও দেখুন", en: "Explore the Studio" }, href: "/studio" },
+      { t: { bn: "শিক্ষার্থী", en: "Students" }, d: { bn: "দক্ষতা দেখানোর, বন্ধুদের সাথে প্রতিযোগিতার, স্বীকৃতি ও সার্টিফিকেট পাওয়ার মঞ্চ, আর সেমিস্টার শেষেও থেকে যাওয়া পোর্টফোলিও।", en: "A stage to show skills, compete with peers, get recognised and certified, and build a portfolio that outlasts the term." }, cta: { bn: "কনটেস্টে যোগ দিন", en: "Join activities" }, href: "/contests" },
+      { t: { bn: "অভিভাবক", en: "Parents" }, d: { bn: "বিস্তারিত রিপোর্ট আর অর্জনের খবরে সন্তানের শক্তির জায়গাগুলো পরিষ্কার দেখুন।", en: "See your child's strengths clearly through detailed talent reports and achievement updates." }, cta: { bn: "বিস্তারিত দেখুন", en: "See how" }, href: "/#parents" },
+    ],
+  },
+  why: {
+    title: { bn: "বিজয়ী কেন কাজ করে", en: "Why Beejoyi works" },
+    items: [
+      { t: { bn: "অর্থপূর্ণ প্রতিযোগিতা শিক্ষার্থীরা ভালোবাসে", en: "Students love competition when it means something" }, d: { bn: "খেলার নিয়মকে আসল দক্ষতা গড়ার সাথে জুড়ে আমরা পরীক্ষার ভয় সরাই, আনি জয় করার আগ্রহ।", en: "By tying game mechanics to real skill-building, we replace test anxiety with the drive to take on challenges." } },
+      { t: { bn: "প্রতিষ্ঠান পায় স্বচ্ছ ছবি", en: "Institutions get visibility and insight" }, d: { bn: "সরাসরি তথ্যচিত্রে বিভিন্ন বিভাগ আর বর্ষের লুকানো প্রতিভা ধরা পড়ে, কেউ চোখ এড়ায় না।", en: "Live data views help staff spot hidden talent across departments and years, so no star goes unnoticed." } },
+    ],
+    board: {
+      name: { bn: "বিজয়ী অ্যানালিটিক্স", en: "Beejoyi analytics" },
+      sub: { bn: "সরাসরি প্রতিভা ড্যাশবোর্ড (নমুনা)", en: "Live talent dashboard (sample)" },
+      bars: [
+        { l: { bn: "শিক্ষার্থীর অংশগ্রহণ", en: "Student participation" }, v: 87 },
+        { l: { bn: "লুকানো প্রতিভা খোঁজ", en: "Hidden talents found" }, v: 72 },
+        { l: { bn: "অ্যাক্টিভিটি শেষ করার হার", en: "Activity completion rate" }, v: 94 },
+      ],
+      chips: [
+        { bn: "ম্যাথ অলিম্পিয়াড", en: "Math Olympiad" },
+        { bn: "সেরা পারফর্মার", en: "Top performer" },
+        { bn: "সার্টিফাইড", en: "Certified" },
+      ],
+    },
+  },
+  scale: {
+    title: { bn: "গতি আর বড় পরিসরের জন্য তৈরি", en: "Built for performance and scale" },
+    items: [
+      { t: { bn: "বাড়তি খরচ-ঝামেলা নেই", en: "Zero overhead" }, points: [{ bn: "ইনস্টল বা রক্ষণাবেক্ষণ লাগে না, সব চলে ক্লাউডে", en: "Nothing to install or maintain; it runs in the cloud" }, { bn: "বিজ্ঞান থেকে শিল্পকলা, সব বিষয়ের এক ক্লিকের টেমপ্লেট", en: "One-click templates for every subject, STEM to arts" }] },
+      { t: { bn: "খেলার ছলে দক্ষতা", en: "Skill-building through play" }, points: [{ bn: "পাঠ্যক্রম অনুযায়ী পয়েন্ট ও পুরস্কার সাজানো যায়", en: "Points and rewards you can fit to your curriculum" }, { bn: "সরাসরি লিডারবোর্ড আর ধারাবাহিকতার হিসাব", en: "Live leaderboards and streaks that keep students coming back" }] },
+      { t: { bn: "সরাসরি প্রতিভা বিশ্লেষণ", en: "Real-time talent analytics" }, points: [{ bn: "নানা ক্ষেত্রে প্রত্যেক শিক্ষার্থীর পারফরম্যান্স দেখুন", en: "Drill into each student's performance across areas" }, { bn: "ক্যারিয়ার পরামর্শের জন্য এআই দিয়ে ঝোঁক চিহ্নিতকরণ", en: "AI-assisted spotting of aptitude clusters for career guidance" }] },
+      { t: { bn: "ফ্রি শুরুর প্যাক", en: "Free starter pack" }, points: [{ bn: "লুকানো খরচ, মাসিক ফি বা সীমিত ট্রায়াল নেই", en: "No hidden costs, recurring fees or time-limited trial" }, { bn: "ছোট দলের জন্য মূল ফিচার পুরোটাই", en: "Full access to the core tools for small groups" }] },
+    ],
+  },
+  shines: {
+    title: { bn: "যেখানে বিজয়ী সবচেয়ে কাজের", en: "Where Beejoyi shines" },
+    sub: { bn: "প্রতিষ্ঠানের প্রতিটি প্রয়োজনের জন্য আলাদা আয়োজন।", en: "Activities shaped for every institutional need." },
+    uses: [
+      { key: "eca", tab: { bn: "সহশিক্ষা ও প্রতিভা অন্বেষণ", en: "ECA and talent hunts" }, d: { bn: "গোছানো প্রতিযোগিতায় পুরো প্রতিষ্ঠানকে পড়ার বাইরের কাজে যুক্ত করুন।", en: "Build school-wide engagement through structured non-academic competition." }, items: [
+        { t: { bn: "প্রতিভা খুঁজে রাখা", en: "Talent management" }, d: { bn: "গতানুগতিক পরীক্ষায় ধরা না পড়া বিশেষ দক্ষতার শিক্ষার্থীদের চিনুন।", en: "Find students with niche skills that standard tests miss." } },
+        { t: { bn: "প্রতিষ্ঠানের প্রাণ", en: "School spirit events" }, d: { bn: "হাউস বা ক্লাবের মধ্যে দলীয় চ্যালেঞ্জে গড়ে ওঠে আপন ভাব।", en: "Team challenges between houses or clubs build belonging." } },
+        { t: { bn: "যাচাই করা পোর্টফোলিও", en: "Verified portfolios" }, d: { bn: "প্রতিটি অর্জন শিক্ষার্থীর ডিজিটাল রেকর্ডে যাচাই করা স্বীকৃতি হয়ে থাকে।", en: "Every achievement is logged as a verified credential in the student's record." } },
+      ] },
+      { key: "academic", tab: { bn: "পড়াশোনায় খেলার ছোঁয়া", en: "Academic gamification" }, d: { bn: "শিক্ষাবিজ্ঞানসম্মত খেলার নিয়মে ক্লাসকে আধুনিক করুন।", en: "Modernise the classroom with game mechanics that teach." }, items: [
+        { t: { bn: "পাঠ্যক্রমের সাথে মিল", en: "Curriculum integration" }, d: { bn: "প্রশ্নগুলো সহজেই শিখনফল আর জাতীয় মানের সাথে মেলান।", en: "Map questions to learning outcomes and national standards." } },
+        { t: { bn: "রোজকার অংশগ্রহণ", en: "Daily engagement" }, d: { bn: "ছোট কিন্তু জোরালো কুইজে বাড়ির পড়া ঝালানো হয়ে যায় অভ্যাস।", en: "Short quizzes turn homework revision into a daily habit." } },
+        { t: { bn: "ফলাফল বিশ্লেষণ", en: "Performance analytics" }, d: { bn: "বার্ষিক পরীক্ষার আগেই শেখার ঘাটতি ধরুন।", en: "Spot learning gaps before they affect final exams." } },
+      ] },
+      { key: "access", tab: { bn: "প্রাইভেট ও পাবলিক আয়োজন", en: "Private and public activities" }, d: { bn: "ক্লাসের ছোট পরীক্ষা থেকে আন্তর্জাতিক উন্মুক্ত প্রতিযোগিতা।", en: "Scale from a classroom test to an open international championship." }, items: [
+        { t: { bn: "নিয়ন্ত্রিত প্রবেশ", en: "Controlled access" }, d: { bn: "প্রতিষ্ঠানের দেওয়া নিরাপদ কোডে ঢোকা যায় এমন প্রাইভেট রুম বানান।", en: "Private activity rooms opened only with codes your institution gives out." } },
+        { t: { bn: "বড় মঞ্চ", en: "Wider exposure" }, d: { bn: "চাইলে সবার জন্য খুলে দিন, নিজের শিক্ষার্থীদের তুলনা করুন বিশ্বের সাথে।", en: "Open events to the public to benchmark your students against the world." } },
+        { t: { bn: "যৌথ আয়োজন", en: "Collaborative sprints" }, d: { bn: "একাধিক প্রতিষ্ঠান মিলে আয়োজন করুন, গড়ুন নেটওয়ার্ক।", en: "Run activities across institutions to build networks and shared growth." } },
+      ] },
+      { key: "stem", tab: { bn: "স্টেম অলিম্পিয়াড", en: "STEM olympiads" }, d: { bn: "যুক্তি আর বৈজ্ঞানিক অনুসন্ধানের বিশেষ মডিউল।", en: "Logic and scientific inquiry modules for technical excellence." }, items: [
+        { t: { bn: "যুক্তি আগে", en: "Logic-first design" }, d: { bn: "স্তরে স্তরে জটিল সমস্যা, যা বিশ্লেষণী চিন্তা যাচাই করে।", en: "Problem-solving tiers that stretch critical thinking." } },
+        { t: { bn: "বৈজ্ঞানিক পদ্ধতি", en: "Scientific method" }, d: { bn: "শুধু সঠিক উত্তর নয়, অনুসন্ধানের প্রক্রিয়াও পুরস্কৃত হয়।", en: "The process of inquiry counts as much as the right answer." } },
+        { t: { bn: "প্রযুক্তি প্রতিভার পথ", en: "Tech talent funnels" }, d: { bn: "আগেভাগে কারিগরি ঝোঁক চিনে পড়াশোনা আর শিল্পখাতের দূরত্ব কমান।", en: "Bridge education and industry by spotting technical aptitude early." } },
+      ] },
+      { key: "language", tab: { bn: "ভাষা প্রতিযোগিতা", en: "Language bowls" }, d: { bn: "ভাষার লড়াইয়ে প্রকাশ আর যোগাযোগের দক্ষতা।", en: "Mastery of expression through competitive language challenges." }, items: [
+        { t: { bn: "মাল্টিমিডিয়া রাউন্ড", en: "Multimedia rounds" }, d: { bn: "লেখার বাইরে শোনা, দেখা আর বলার চ্যালেঞ্জ।", en: "Go beyond text with listening, viewing and spoken-word challenges." } },
+        { t: { bn: "ভাষার বৈচিত্র্য", en: "Linguistic diversity" }, d: { bn: "একাধিক ভাষার সুবিধা, সবার জন্য শেখার পরিবেশ।", en: "Multiple languages for inclusive, multicultural learning." } },
+        { t: { bn: "বাগ্মিতা ও যুক্তি", en: "Rhetoric and logic" }, d: { bn: "বিতর্ক আর যুক্তিনির্ভর উপস্থাপনার বিশেষ মডিউল।", en: "Modules for debating and structured argument." } },
+      ] },
+      { key: "hack", tab: { bn: "আন্তঃকলেজ হ্যাকাথন", en: "Inter-college hackathons" }, d: { bn: "কারিগরি দক্ষ দলের জন্য বড় পরিসরের আয়োজন।", en: "Large events for strong technical teams." }, items: [
+        { t: { bn: "বাস্তব সমস্যা", en: "Real-world briefs" }, d: { bn: "শিল্পখাতের সাথে মিলে শিক্ষার্থীদের দিন আসল ব্যবসায়িক চ্যালেঞ্জ।", en: "Partner with industry to give students real business challenges." } },
+        { t: { bn: "দলের রসায়ন", en: "Team synergy" }, d: { bn: "উন্নত লিডারবোর্ডে দেখা যায় দলগত সহযোগিতা।", en: "Leaderboards that track teamwork and shared effort." } },
+        { t: { bn: "উদ্যোগের পথ", en: "Venture pathways" }, d: { bn: "সেরা আইডিয়াকে নিয়ে যান প্রতিষ্ঠানের ইনকিউবেশন প্রকল্পে।", en: "Turn winning ideas into incubation projects for future startups." } },
+      ] },
+      { key: "quiz", tab: { bn: "কুইজ ম্যারাথন", en: "Quiz marathons" }, d: { bn: "সব বয়সের জন্য দ্রুতগতিতে জানা আর মনে রাখা।", en: "Rapid-fire learning and recall for all ages." }, items: [
+        { t: { bn: "ছোট ছোট শেখা", en: "Micro-learning" }, d: { bn: "১৫ মিনিটের বিরতি বা ক্লাসের ফাঁকে মানিয়ে যায়।", en: "Bite-sized activities that fit a 15-minute break or homeroom." } },
+        { t: { bn: "মনে রাখার হিসাব", en: "Retention tracking" }, d: { bn: "ভুল করা বিষয় আবার ফিরে আসে, যাতে দীর্ঘদিন মনে থাকে।", en: "Missed ideas come back later so they stick." } },
+        { t: { bn: "বন্ধুসুলভ র‍্যাঙ্কিং", en: "Community ranking" }, d: { bn: "নিজের সেরাকে ছাড়িয়ে যেতে উৎসাহ দেয়।", en: "Friendly competition that pushes students past their personal best." } },
+      ] },
+    ],
+  },
+  steps: {
+    title: { bn: "তিন ধাপে শুরু", en: "Three steps to engagement" },
+    sub: { bn: "অল্প সময়ে আপনার প্রতিষ্ঠান চালু।", en: "Get your institution running in no time." },
+    items: [
+      { t: { bn: "বিজয়ী স্টুডিও খুলুন", en: "Create your Beejoyi Studio" }, d: { bn: "সাইন আপ করে কয়েক মিনিটে প্রতিষ্ঠানের ড্যাশবোর্ড সাজান। নিজের লোগো আর থিম যোগ করুন।", en: "Sign up and brand your institution's dashboard in minutes, with your logo and theme." } },
+      { t: { bn: "কনটেস্ট চালু করুন", en: "Launch an activity" }, d: { bn: "টেমপ্লেট বেছে প্রশ্ন সাজান, লিংক শেয়ার করুন শিক্ষার্থীদের সাথে। কারিগরি জ্ঞান লাগে না।", en: "Pick a template, customise the questions and share the link. No technical skills needed." } },
+      { t: { bn: "অগ্রগতি দেখুন", en: "Track growth" }, d: { bn: "ফলাফল আসতে দেখুন সরাসরি, বানান অগ্রগতির বিস্তারিত রিপোর্ট।", en: "Watch results arrive live and create detailed progress reports." } },
+    ],
+  },
+  faqTitle: { bn: "প্রায়ই করা প্রশ্ন", en: "Frequently asked questions" },
+  faqSub: { bn: "প্রতিষ্ঠানে বিজয়ী শুরু করার আগে যা জানা দরকার।", en: "What to know before starting with Beejoyi." },
+  faq: [
+    { q: { bn: "বিজয়ী দিয়ে আমাদের প্রতিষ্ঠান কী করতে পারবে?", en: "What can our institution do with Beejoyi?" }, a: { bn: "পড়াশোনার অ্যাক্টিভিটি, সহশিক্ষা প্রতিযোগিতা, প্রতিভা অন্বেষণ, প্রাইভেট ও পাবলিক আয়োজন, ফ্রি ও পেইড কনটেস্ট আর বিচারকভিত্তিক ইভেন্ট, সব এক প্ল্যাটফর্ম থেকে।", en: "Academic activities, extra-curricular competitions, talent hunts, private and public events, free and paid contests and judged events, all from one platform." } },
+    { q: { bn: "বাড়তি লোক বা কারিগরি দক্ষতা লাগবে?", en: "Do we need extra staff or technical expertise?" }, a: { bn: "না। বিজয়ী প্রশাসনিক কাজ কমাতে বানানো। বিজয়ী স্টুডিওতে এক জায়গা থেকেই বানানো, পরিচালনা, বিচার আর হিসাব রাখা যায়।", en: "No. Beejoyi is built to reduce admin work. Your team can create, manage, judge and track activities in Beejoyi Studio without separate tools." } },
+    { q: { bn: "স্কুলকে কি পুরস্কারের জন্য বাড়তি বাজেট রাখতে হবে?", en: "Does it need an extra reward budget?" }, a: { bn: "জরুরি নয়। সার্টিফিকেট, ব্যাজ, র‍্যাঙ্কিং, প্রকাশ্য স্বীকৃতি, প্রতিভা প্রোফাইল বা স্কুলের বিশেষ সুবিধার মতো টাকাবিহীন পুরস্কারেই উৎসাহ দেওয়া যায়।", en: "Not necessarily. Certificates, badges, rankings, public shout-outs, talent profiles and school privileges can motivate students without extra cost." } },
+    { q: { bn: "শিক্ষার্থীর অংশগ্রহণ আর শেখা কীভাবে বাড়ে?", en: "How does it improve participation and learning?" }, a: { bn: "বিজয়ী শেখাকে প্রতিযোগিতামূলক খেলার অভিজ্ঞতা বানায়, তাই শিক্ষার্থীরা বেশি অংশ নেয় আর উন্নতি করে। অ্যাক্টিভিটির তথ্য থেকে প্রতিষ্ঠান শক্তির জায়গা চিনতে পারে।", en: "It turns learning into a playful, competitive experience, so students take part, perform and improve more. Activity data helps institutions see strengths and support growth." } },
+    { q: { bn: "পুরোদমে চালুর আগে ছোট করে শুরু করা যাবে?", en: "Can we start small before a full rollout?" }, a: { bn: "যাবে। ফ্রি শুরুর প্যাকে এক-দুটো অ্যাক্টিভিটি চালিয়ে সাড়া আর কাজের ধারা দেখুন, প্রস্তুত হলে বাড়ান।", en: "Yes. Begin with the free starter pack and run one or a few activities, then expand when you're ready." } },
+  ],
+  cta: {
+    title: { bn: "শিক্ষার্থীদের অংশগ্রহণ নতুন উচ্চতায় নিতে প্রস্তুত?", en: "Ready to lift student engagement?" },
+    sub: { bn: "৫০০-র বেশি প্রতিষ্ঠানের সাথে যোগ দিন, যারা বিজয়ী দিয়ে প্রাণবন্ত শেখার পরিবেশ গড়ছে। (নমুনা সংখ্যা)", en: "Join 500+ institutions building lively, competitive learning with Beejoyi. (sample figure)" },
+    button: { bn: "প্রথম কনটেস্ট চালু করুন", en: "Host your first activity" },
+    badges: [
+      { bn: "আজীবন ফ্রি শুরুর প্যাক", en: "Lifetime free starter pack" },
+      { bn: "কিছু ইনস্টল করতে হয় না", en: "No installation needed" },
+    ],
+  },
+};
+
+export const notFoundPage = {
+  title: { bn: "এই পাতাটা খুঁজে পেলাম না", en: "We couldn't find that page" },
+  body: { bn: "লিংকটা পুরোনো হতে পারে, বা ঠিকানায় কোনো ভুল আছে। নিচ থেকে আবার শুরু করো।", en: "The link may be old, or the address has a typo. Start again from here." },
+  artAlt: { bn: "চারশো চার: মাঝের শূন্যটা একটা অবাক হওয়া মেডেল", en: "404: the zero in the middle is a puzzled medal" },
+  search: { bn: "কনটেস্ট খোঁজো", en: "Search contests" },
+  searchPh: { bn: "যেমন: ছবি আঁকা", en: "For example: drawing" },
+  searchBtn: { bn: "খোঁজো", en: "Search" },
+  home: { bn: "হোমে ফিরে যাও", en: "Back to home" },
+  or: { bn: "অথবা সোজা চলে যাও", en: "Or jump straight to" },
+  links: [
+    { l: { bn: "কনটেস্ট", en: "Contests" }, href: "/contests" },
+    { l: { bn: "গেম", en: "Games" }, href: "/games" },
+    { l: { bn: "শোকেস", en: "Showcase" }, href: "/showcase" },
+    { l: { bn: "মূল্য", en: "Pricing" }, href: "/pricing" },
+  ],
+};
