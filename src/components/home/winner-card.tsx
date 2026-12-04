@@ -105,10 +105,10 @@ export function WinnerCard({ e, showScore = false, share = false }: { e: Entry; 
           </span>
         )}
       </div>
-      <figcaption className="flex flex-1 flex-col p-4 sm:p-5">
+      <figcaption className="flex flex-1 flex-col p-3 sm:p-5">
         <div className="mb-3 flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="font-display text-lg leading-tight font-semibold group-hover:text-indigo-ink sm:text-xl">
+            <p className="font-display text-lg leading-tight font-semibold group-hover:text-indigo-ink max-sm:text-base sm:text-xl">
               {/* The whole card opens the entry (Fitts); the stretched link covers it */}
               <Link href={`/showcase/${e.id}`} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-3xl focus-visible:after:outline-3 focus-visible:after:-outline-offset-3 focus-visible:after:outline-indigo">
                 {tr(e.name)}
@@ -117,7 +117,7 @@ export function WinnerCard({ e, showScore = false, share = false }: { e: Entry; 
             <p className="text-sm text-ink-soft">{tr(e.cls)}</p>
           </div>
           {showScore && (
-            <span className="shrink-0 rounded-2xl bg-indigo-wash px-3 py-1.5 text-center font-display leading-none font-bold text-indigo-ink">
+            <span className="shrink-0 rounded-2xl bg-indigo-wash px-2 py-1.5 sm:px-3 text-center font-display leading-none font-bold text-indigo-ink">
               <span className="text-xl sm:text-2xl">{num(e.score, lang)}</span>
               <span className="block text-xs font-semibold opacity-70">/{num(100, lang)}</span>
             </span>

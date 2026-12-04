@@ -240,7 +240,7 @@ export function GamesSection() {
             {t.games.list.filter((g) => homeGames.includes(g.key)).map((g) => (
               <li key={g.key}>
                 {/* Phones: one full-width card per game, art beside the words; wider screens: art on top */}
-                <a href={`#play-${g.key}`} className="group grid h-full grid-cols-[7rem_minmax(0,1fr)] content-start gap-x-4 rounded-3xl border border-line bg-white p-4 hover:border-indigo sm:flex sm:flex-col">
+                <Link href="/games" className="group grid h-full grid-cols-[7rem_minmax(0,1fr)] content-start gap-x-4 rounded-3xl border border-line bg-white p-4 hover:border-indigo sm:flex sm:flex-col">
                   <div className="row-span-3 grid aspect-square place-items-center self-start overflow-hidden rounded-2xl bg-paper p-2 sm:self-auto sm:p-3">
                     <div className="w-full">
                       <GameArt k={g.key} />
@@ -252,7 +252,7 @@ export function GamesSection() {
                   <span className="col-span-2 mt-3 inline-flex min-h-11 items-center justify-center rounded-full bg-honey font-semibold text-ink group-hover:bg-[#ffb800] sm:mt-auto">
                     {tr(t.games.play)}
                   </span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

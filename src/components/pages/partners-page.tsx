@@ -54,8 +54,8 @@ export function PartnersPage() {
             </figcaption>
             <div className="mt-5 grid grid-cols-3 gap-3">
               {p.report.map((r, i) => (
-                <div key={i} className="rounded-2xl bg-paper p-3">
-                  <p className="display text-2xl font-bold text-indigo-ink">{tr(r.n)}</p>
+                <div key={i} className="rounded-2xl bg-paper p-2.5 sm:p-3">
+                  <p className="display text-xl font-bold whitespace-nowrap text-indigo-ink sm:text-2xl">{tr(r.n)}</p>
                   <p className="text-xs leading-snug text-ink-soft">{tr(r.l)}</p>
                 </div>
               ))}

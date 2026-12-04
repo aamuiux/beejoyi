@@ -2,6 +2,11 @@
 
 Last updated: 4 Dec 2026
 
+## Page check fixes (4 Dec 2026)
+- Homepage game cards now open /games (they pointed at sections that did not exist).
+- Partner report and Studio figures stay on one line on phones.
+- `html/` snapshot regenerated: tab highlights fit any width; /mentors captured logged out.
+
 ## Account menu and homepage games (4 Dec 2026)
 - Studio removed from the account menu on signed-in pages; it stays in the avatar menu.
 - Homepage game cards are full width on phones (art beside the words); tablet and desktop unchanged.
